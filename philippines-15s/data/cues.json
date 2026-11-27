@@ -1,0 +1,172 @@
+{
+ "duration": 15.723,
+ "cues": [
+  {
+   "t": 0.05,
+   "type": "whoosh"
+  },
+  {
+   "t": 1.687,
+   "type": "pop"
+  },
+  {
+   "t": 2.704,
+   "type": "whoosh"
+  },
+  {
+   "t": 3.004,
+   "type": "pop",
+   "gain": 0.35
+  },
+  {
+   "t": 3.144,
+   "type": "pop",
+   "gain": 0.35
+  },
+  {
+   "t": 3.284,
+   "type": "pop",
+   "gain": 0.35
+  },
+  {
+   "t": 3.29,
+   "type": "sparkle",
+   "dur": 1
+  },
+  {
+   "t": 3.424,
+   "type": "pop",
+   "gain": 0.35
+  },
+  {
+   "t": 3.564,
+   "type": "pop",
+   "gain": 0.35
+  },
+  {
+   "t": 3.704,
+   "type": "pop",
+   "gain": 0.35
+  },
+  {
+   "t": 3.844,
+   "type": "pop",
+   "gain": 0.35
+  },
+  {
+   "t": 3.984,
+   "type": "pop",
+   "gain": 0.35
+  },
+  {
+   "t": 4.354,
+   "type": "whoosh"
+  },
+  {
+   "t": 4.354,
+   "type": "slide",
+   "dur": 1.2,
+   "gain": 0.5
+  },
+  {
+   "t": 5.245,
+   "type": "pop",
+   "gain": 0.6
+  },
+  {
+   "t": 6.064,
+   "type": "whoosh"
+  },
+  {
+   "t": 6.388,
+   "type": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 7.531,
+   "type": "thud",
+   "gain": 0.6
+  },
+  {
+   "t": 8.02,
+   "type": "whoosh"
+  },
+  {
+   "t": 8.22,
+   "type": "pop",
+   "gain": 0.35
+  },
+  {
+   "t": 8.38,
+   "type": "pop",
+   "gain": 0.35
+  },
+  {
+   "t": 8.515,
+   "type": "pop"
+  },
+  {
+   "t": 8.54,
+   "type": "pop",
+   "gain": 0.35
+  },
+  {
+   "t": 8.7,
+   "type": "pop",
+   "gain": 0.35
+  },
+  {
+   "t": 8.86,
+   "type": "pop",
+   "gain": 0.35
+  },
+  {
+   "t": 9.02,
+   "type": "pop",
+   "gain": 0.35
+  },
+  {
+   "t": 10.53,
+   "type": "whoosh"
+  },
+  {
+   "t": 10.68,
+   "type": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 10.96,
+   "type": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 11.24,
+   "type": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 11.52,
+   "type": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 11.8,
+   "type": "pop",
+   "gain": 0.5
+  },
+  {
+   "t": 12.247,
+   "type": "thud",
+   "gain": 0.7
+  },
+  {
+   "t": 13.316,
+   "type": "whoosh"
+  },
+  {
+   "t": 14.068,
+   "type": "slam",
+   "gain": 0.6
+  }
+ ]
+}
