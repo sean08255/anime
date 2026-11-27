@@ -1,0 +1,26 @@
+{
+  "title": "Japan's Train Left 20 Seconds Early",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.26,
+  "music": "bed",
+  "sources": [
+    "BBC News, 16 Nov 2017: Tsukuba Express train left Minami-Nagareyama station 20 seconds early (9:44:20 instead of 9:44:40); the Metropolitan Intercity Railway Company apologised",
+    "JR East: Tohoku Shinkansen E5/H5 trains run at up to 320 km/h",
+    "Geospatial Information Authority of Japan, Feb 2023 recount: 14,125 islands",
+    "Tokyo Metropolitan Police Department lost-and-found statistics (reported by Japan Times / Kyodo): billions of yen in lost cash handed in each year, about three quarters returned to owners"
+  ],
+  "lines": [
+    { "text": "In Japan, a train once left twenty seconds early,", "caps": "A train left | *20 seconds | *early," },
+    { "text": "and the company said sorry.", "caps": "and they said | *sorry." },
+    { "text": "That's how seriously Japan takes being on time.", "caps": "That's how *seriously | Japan takes | being on *time." },
+    { "text": "Its bullet trains reach three hundred and twenty kilometres an hour,", "caps": "Bullet *trains | reach *320 km/h," },
+    { "text": "across a country of more than fourteen thousand islands.", "caps": "across *14,000+ | *islands." },
+    { "text": "But here's the wild part.", "caps": "But here's | the *wild part." },
+    { "text": "In Tokyo, people hand in billions of yen in lost cash every year,", "caps": "In *Tokyo, | people hand in | *billions of yen" },
+    { "text": "and most of it finds its way back to its owner.", "caps": "and most of it | comes *back!" },
+    { "text": "Which country should we visit next? Tell me in the comments.", "caps": "Which country | should we visit *next? | Tell me *below!", "gap": 0.2 }
+  ]
+}
