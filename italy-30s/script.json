@@ -1,0 +1,24 @@
+{
+  "title": "Venice Stands on a Hidden Forest",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.26,
+  "music": "bed",
+  "sources": [
+    "Encyclopaedia Britannica, 'Venice': the city's buildings rest on wooden piles driven into the mud of the lagoon; millions of piles support the historic centre",
+    "Encyclopaedia Britannica, 'Colosseum': could hold an estimated 50,000 spectators",
+    "Encyclopaedia Britannica, 'Leaning Tower of Pisa': construction began in 1173; the tower began to tilt after the third storey was added (c. 1178) because of soft, unstable subsoil"
+  ],
+  "lines": [
+    { "text": "Venice is a city built on millions of wooden posts,", "caps": "*Venice | is built on | millions of *wooden posts," },
+    { "text": "hammered deep into the mud of a lagoon.", "caps": "hammered into the *mud | of a *lagoon." },
+    { "text": "Centuries later, most of them are still holding it up.", "caps": "*Centuries later, | still *holding it up." },
+    { "text": "In Rome, the Colosseum once held around fifty thousand people.", "caps": "In *Rome, | the *Colosseum | held *50,000 people." },
+    { "text": "But here's the twist.", "caps": "But *here's | the *twist." },
+    { "text": "The Leaning Tower of Pisa started leaning before it was even finished,", "caps": "The *Leaning Tower | started *leaning | *before it was finished," },
+    { "text": "because the ground underneath was too soft.", "caps": "the ground was | too *soft." },
+    { "text": "Which country should we visit next? Tell me in the comments.", "caps": "Which country | should we visit *next? | Tell me *below!", "gap": 0.2 }
+  ]
+}
