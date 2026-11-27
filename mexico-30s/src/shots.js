@@ -34,8 +34,8 @@ export function buildShots() {
       ctx.save(); ctx.translate(0, drop * 160); for (let k = 0; k < 7; k++) bldg(60 + k * 160, 1250, 140, 260 + (k % 3) * 110, BCOL[k % 6]); ctx.restore();
       cut(P_rr(-300, 1250, W + 600, 900, 0), CLAY, { shadow: 0.3, edge: 4 });
       angel(540, 1250 + drop * 160, 0.95, drop);
-      ctx.save(); ctx.setLineDash([18, 12]); line([[-300, 1250], [W + 300, 1250]], P.crimson, 6); ctx.restore(); K.label('ORIGINAL STREET LEVEL', 760, 1222, 26, P.crimson);
-      for (let i = 0; i < 2; i++) person(200 + i * 680, 1600, 380, i, { dir: i ? -1 : 1, t, mood: lt > sk ? 'wow' : 'smile', arm: lt > sk + 0.2 ? 90 : 0 });
+      ctx.save(); ctx.setLineDash([18, 12]); line([[-300, 1250], [W + 300, 1250]], P.crimson, 6); ctx.restore(); K.label('ORIGINAL STREET LEVEL', 730, 1224, 22, P.crimson);
+      for (let i = 0; i < 2; i++) person(130 + i * 840, 1600, 380, i, { dir: i ? -1 : 1, t, mood: lt > sk ? 'wow' : 'smile', arm: lt > sk + 0.2 ? 90 : 0 });
       K.slip('MEXICO CITY', 540, 250, eob(seg(lt, 0.05, 0.35)), -0.03, 70);
       if (lt > hf - 0.1) K.slip('SINKING UP TO 50 CM A YEAR', 540, 420, eob(seg(lt, hf - 0.1, hf + 0.2)), 0.03, 44);
     } });
