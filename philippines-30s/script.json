@@ -1,0 +1,56 @@
+{
+  "title": "Seven Thousand Islands, One Big Bayanihan",
+  "voice": "bm_george",
+  "speed": 1.08,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.28,
+  "music": "bed",
+  "sources": [
+    "NAMRIA (National Mapping and Resource Information Authority, Philippines), 2017 island count: 7,641 islands",
+    "Encyclopaedia Britannica, 'Philippines' (archipelago in the western Pacific Ocean)",
+    "UNESCO World Heritage List, 'Rice Terraces of the Philippine Cordilleras' (built by hand by the Ifugao; still farmed today)",
+    "Bohol provincial government / Britannica, 'Chocolate Hills' (at least 1,260 cone-shaped hills whose grass turns brown in the dry season)",
+    "Britannica, 'jeepney' (developed from surplus US military jeeps after World War II; the most common public transport in the Philippines)",
+    "National Commission for Culture and the Arts (NCCA), 'bayanihan' (community spirit; traditionally neighbours carried a family's house to a new place)"
+  ],
+  "lines": [
+    {
+      "text": "The Philippines is more than seven thousand islands,",
+      "caps": "The *Philippines | is over *7,000 islands,"
+    },
+    {
+      "text": "strung across the western Pacific.",
+      "caps": "*across the | western *Pacific."
+    },
+    {
+      "text": "In the mountains, the Ifugao carved rice terraces by hand,",
+      "caps": "In the *mountains, | *Ifugao | carved *rice terraces"
+    },
+    {
+      "text": "and people still farm them today.",
+      "caps": "still *farmed | *today."
+    },
+    {
+      "text": "On Bohol, over a thousand hills turn brown each dry season,",
+      "caps": "On *Bohol, | over a *thousand hills | turn *brown"
+    },
+    {
+      "text": "so they're called the Chocolate Hills.",
+      "caps": "the *Chocolate | *Hills."
+    },
+    {
+      "text": "Jeepneys, first built from old army jeeps, still fill the streets.",
+      "caps": "*Jeepneys, | from old *army jeeps, | fill the *streets."
+    },
+    {
+      "text": "And when a family moves, neighbors may carry their whole house together.",
+      "caps": "When a family *moves, | neighbors *carry | the whole *house!"
+    },
+    {
+      "text": "It's called bayanihan.",
+      "caps": "It's *called | *bayanihan.",
+      "gap": 0.2
+    }
+  ]
+}
