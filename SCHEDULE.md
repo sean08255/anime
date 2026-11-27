@@ -17,7 +17,13 @@ with the title, description, tags, the script and the sources.
 | 9 | Netherlands | netherlands-30s |
 | 10 | Brazil | brazil-30s |
 | 11 | India | india-30s |
-| 12 | Philippines (15 s) | from the first zip |
+| 12 | Mexico | mexico-30s |
+| 13 | Greece | greece-30s |
+| 14 | Canada | canada-30s |
+| 15 | South Korea | korea-30s |
+| 16 | Peru | peru-30s |
+| 17 | China | china-30s |
+| 18 | Philippines (15 s) | from the first zip |
 
 ## Adding the captions file (.srt) on YouTube
 YouTube Studio > Content > click the video > Subtitles > Add language (English) > Add > Upload file > "With timing" > choose the .srt.

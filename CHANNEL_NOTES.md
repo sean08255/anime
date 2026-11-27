@@ -42,6 +42,12 @@ Read this together with VIDEO_RULES.md (how to write every video) and UPLOAD_KIT
 | Netherlands (28 s) "This Country Lives Below the Sea 🇳🇱" | ready, not uploaded | batch 2 |
 | Brazil (29 s) "Brazil Touches Almost Every Country in South America 🇧🇷" | ready, not uploaded | batch 2 |
 | India (27 s) "1 in 6 People on Earth Lives Here 🇮🇳" | ready, not uploaded | batch 2 |
+| Mexico (29 s) "Mexico City Is Sinking (Up to Half a Metre a Year) 🇲🇽" | ready, not uploaded | batch 3 |
+| Greece (29 s) "The Parthenon Has No Straight Lines 🇬🇷" | ready, not uploaded | batch 3 |
+| Canada (28 s) "Thieves Stole Canada's Maple Syrup Reserve 🇨🇦" | ready, not uploaded | batch 3 |
+| South Korea (29 s) "In Korea, Babies Were Born 1 Year Old 🇰🇷" | ready, not uploaded | batch 3 (voice af_heart) |
+| Peru (29 s) "Not Even a Knife Fits Between These Stones 🇵🇪" | ready, not uploaded | batch 3 (voice bf_emma) |
+| China (31 s) "China Is 5 Time Zones Wide… But Uses 1 Clock 🇨🇳" | ready, not uploaded | batch 3 |
 | Iceland | made by the owner (not in this repo) | |
 Batch 2 videos each have a youtube/ folder: thumbnail, .srt captions file, upload sheet (title, description, tags, script, sources).
 Thumbnails for all five: thumbnails/*.jpg (1080x1920, set in the YouTube phone app via the pencil icon).
@@ -57,7 +63,7 @@ Thumbnails for all five: thumbnails/*.jpg (1080x1920, set in the YouTube phone a
 - Uploading from the cloud session failed (files couldn't leave the container); upload from the owner's computer or the YouTube app.
 
 ## Next videos (ideas, not made yet)
-Mexico, Egypt-style deep dives (Greece, China, Peru), South Korea, Canada, France, Morocco, Kenya, Norway.
+France, Morocco, Kenya, Norway, Turkey, Thailand, Vietnam, Spain, UK, Nigeria, Argentina, New Zealand.
 Shared helpers for new videos: copy src/common.js and src/core/kit.js from any batch-2 project (japan-30s etc.).
 (Verify every hook fact before writing. Write 10 hooks, pick the best, offer 3 alternates.)
 
