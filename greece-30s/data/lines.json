@@ -1,0 +1,49 @@
+{
+ "duration": 29.199,
+ "voice": "bm_george",
+ "speed": 1.05,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Greece has around six thousand islands, but only about two hundred of them have people living on them.",
+   "start": 0.3,
+   "end": 6.396
+  },
+  {
+   "i": 1,
+   "text": "The first Olympic Games were held here, nearly three thousand years ago,",
+   "start": 6.656,
+   "end": 10.706
+  },
+  {
+   "i": 2,
+   "text": "and the marathon race is named after a Greek town.",
+   "start": 11.086,
+   "end": 14.272
+  },
+  {
+   "i": 3,
+   "text": "But here's the twist.",
+   "start": 14.532,
+   "end": 15.873
+  },
+  {
+   "i": 4,
+   "text": "The Parthenon has almost no straight lines.",
+   "start": 16.133,
+   "end": 19.049
+  },
+  {
+   "i": 5,
+   "text": "Its columns lean and bulge slightly, so from far away, they look perfectly straight.",
+   "start": 19.309,
+   "end": 24.59
+  },
+  {
+   "i": 6,
+   "text": "Which country should we visit next? Tell me in the comments.",
+   "start": 24.85,
+   "end": 27.999
+  }
+ ]
+}
