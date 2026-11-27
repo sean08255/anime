@@ -1,0 +1,49 @@
+{
+ "duration": 30.937,
+ "voice": "bm_george",
+ "speed": 1.05,
+ "lines": [
+  {
+   "i": 0,
+   "text": "China is as wide as five time zones, but the whole country runs on one clock.",
+   "start": 0.3,
+   "end": 5.727
+  },
+  {
+   "i": 1,
+   "text": "So in the far west, the sun can rise close to ten in the morning.",
+   "start": 5.987,
+   "end": 10.238
+  },
+  {
+   "i": 2,
+   "text": "The Great Wall, with all its branches, stretches over twenty thousand kilometres.",
+   "start": 10.498,
+   "end": 15.41
+  },
+  {
+   "i": 3,
+   "text": "And paper, printing and the compass were all invented here.",
+   "start": 15.67,
+   "end": 19.251
+  },
+  {
+   "i": 4,
+   "text": "But here's the twist.",
+   "start": 19.511,
+   "end": 20.853
+  },
+  {
+   "i": 5,
+   "text": "Despite the famous myth, you can't see the Great Wall from space with your own eyes.",
+   "start": 21.113,
+   "end": 26.329
+  },
+  {
+   "i": 6,
+   "text": "Which country should we visit next? Tell me in the comments.",
+   "start": 26.589,
+   "end": 29.737
+  }
+ ]
+}
