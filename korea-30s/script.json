@@ -1,0 +1,24 @@
+{
+  "title": "In Korea, Babies Were Born One Year Old",
+  "voice": "af_heart",
+  "speed": 1.05,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.26,
+  "music": "bed",
+  "sources": [
+    "Korea JoongAng Daily / Ministry of Government Legislation (Republic of Korea): under traditional 'Korean age', a newborn counted as one year old and everyone added a year on 1 January; the international age system became standard for legal and administrative use on 28 June 2023",
+    "Encyclopaedia Britannica, 'Hangul': the Korean alphabet was created under King Sejong (1443, promulgated 1446) so ordinary people could learn to read and write",
+    "Korea.net (Korean Culture and Information Service): Hangul Day, 9 October, is a national holiday celebrating the alphabet"
+  ],
+  "lines": [
+    { "text": "In South Korea, you used to turn one year old the day you were born.", "caps": "In *South Korea, | you turned *one | the day you were *born." },
+    { "text": "Then on New Year's Day, everyone got a year older together.", "caps": "On *New Year's Day, | *everyone | got a year *older!" },
+    { "text": "So a baby born in December could be two years old just days later.", "caps": "A baby born in *December | could be *two | days *later!" },
+    { "text": "The country finally switched to the international system in twenty twenty-three.", "caps": "It *switched | in *2023." },
+    { "text": "But here's the twist.", "caps": "But *here's | the *twist." },
+    { "text": "Korea's alphabet, Hangul, was invented by a king, so everyone could learn to read.", "caps": "*Hangul | was invented by a *king, | so everyone could *read." },
+    { "text": "And there's a national holiday just to celebrate it.", "caps": "a *holiday | just for the *alphabet!" },
+    { "text": "Which country should we visit next? Tell me in the comments.", "caps": "Which country | should we visit *next? | Tell me *below!", "gap": 0.2 }
+  ]
+}
