@@ -36,6 +36,14 @@ Read this together with VIDEO_RULES.md (how to write every video) and UPLOAD_KIT
 | Germany (31 s) "The Night the Berlin Wall Fell 🇩🇪" | not uploaded yet | old-style opening |
 | Philippines (30 s) "They Carried a Whole House! 🇵🇭" | not uploaded yet | old-style opening |
 | Philippines (15 s) "The Philippines Isn't One Island 🇵🇭" | not uploaded yet | post a week after the 30 s one |
+| Japan (31 s) "Japan's Train Left 20 Seconds Early… and Said Sorry 🇯🇵" | ready, not uploaded | batch 2 (built to VIDEO_RULES) |
+| Australia (29 s) "Australia Lost a War… to Emus 🇦🇺" | ready, not uploaded | batch 2 |
+| Italy (27 s) "Venice Is Standing on a Hidden Forest 🇮🇹" | ready, not uploaded | batch 2 |
+| Netherlands (28 s) "This Country Lives Below the Sea 🇳🇱" | ready, not uploaded | batch 2 |
+| Brazil (29 s) "Brazil Touches Almost Every Country in South America 🇧🇷" | ready, not uploaded | batch 2 |
+| India (27 s) "1 in 6 People on Earth Lives Here 🇮🇳" | ready, not uploaded | batch 2 |
+| Iceland | made by the owner (not in this repo) | |
+Batch 2 videos each have a youtube/ folder: thumbnail, .srt captions file, upload sheet (title, description, tags, script, sources).
 Thumbnails for all five: thumbnails/*.jpg (1080x1920, set in the YouTube phone app via the pencil icon).
 
 ## Upload & posting decisions
@@ -48,12 +56,9 @@ Thumbnails for all five: thumbnails/*.jpg (1080x1920, set in the YouTube phone a
 - Don't publish many at once (splits views, can look mass-produced). Verify the account by phone in YouTube Studio.
 - Uploading from the cloud session failed (files couldn't leave the container); upload from the owner's computer or the YouTube app.
 
-## Next videos (in this order)
-1. **Iceland**: "A country with no mosquitoes, and it's made of fire and ice."
-2. **Japan**: trains late by seconds, and they apologize.
-3. **Australia**: more kangaroos than people.
-4. **Italy**: one of the most UNESCO World Heritage sites on Earth.
-5. **Netherlands**: a big part of the land below sea level.
+## Next videos (ideas, not made yet)
+Mexico, Egypt-style deep dives (Greece, China, Peru), South Korea, Canada, France, Morocco, Kenya, Norway.
+Shared helpers for new videos: copy src/common.js and src/core/kit.js from any batch-2 project (japan-30s etc.).
 (Verify every hook fact before writing. Write 10 hooks, pick the best, offer 3 alternates.)
 
 ## Monetization (what we know)
