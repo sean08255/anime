@@ -1,0 +1,55 @@
+{
+ "duration": 29.218,
+ "voice": "bf_emma",
+ "speed": 1.05,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Machu Picchu was built without any mortar.",
+   "start": 0.3,
+   "end": 2.553
+  },
+  {
+   "i": 1,
+   "text": "Its stones fit so tightly that not even a knife blade can slip between them.",
+   "start": 2.813,
+   "end": 6.718
+  },
+  {
+   "i": 2,
+   "text": "It was built by the Inca, around fourteen fifty, high in the Andes mountains.",
+   "start": 6.978,
+   "end": 11.255
+  },
+  {
+   "i": 3,
+   "text": "Peru grows more than three thousand kinds of potatoes,",
+   "start": 11.515,
+   "end": 14.305
+  },
+  {
+   "i": 4,
+   "text": "because potatoes were first farmed in these very mountains.",
+   "start": 14.765,
+   "end": 17.68
+  },
+  {
+   "i": 5,
+   "text": "But here's the twist.",
+   "start": 17.94,
+   "end": 19.109
+  },
+  {
+   "i": 6,
+   "text": "In the desert, there are giant ancient drawings, like a hummingbird, that you can really only see from the sky.",
+   "start": 19.369,
+   "end": 24.897
+  },
+  {
+   "i": 7,
+   "text": "Which country should we visit next? Tell me in the comments.",
+   "start": 25.157,
+   "end": 28.018
+  }
+ ]
+}
