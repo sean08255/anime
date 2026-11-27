@@ -1,0 +1,26 @@
+{
+  "title": "Fifty States, One Big Story",
+  "voice": "am_michael",
+  "speed": 0.96,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.28,
+  "music": "bed",
+  "sources": [
+    "USA.gov / U.S. Census Bureau: 50 states, from the Atlantic to the Pacific",
+    "National Archives, 'Declaration of Independence' (adopted July 4, 1776 by the Continental Congress for the thirteen colonies; heading 'In Congress, July 4, 1776')",
+    "National Park Service, Grand Canyon (over a mile deep, carved by the Colorado River over about 5-6 million years)",
+    "NASA, Apollo 11 (Neil Armstrong and Buzz Aldrin walked on the Moon on July 20, 1969)",
+    "National Park Service, Statue of Liberty National Monument (dedicated October 28, 1886, in New York Harbor)"
+  ],
+  "lines": [
+    { "text": "The United States has fifty states,", "caps": "The United *States | has *50 states," },
+    { "text": "stretching from the Atlantic to the Pacific.", "caps": "from the *Atlantic | to the *Pacific." },
+    { "text": "In seventeen seventy-six, thirteen colonies declared independence,", "caps": "In *1776, | *13 colonies | declared *independence," },
+    { "text": "so every Fourth of July, the sky lights up.", "caps": "every *Fourth of July, | the sky *lights up!" },
+    { "text": "Out west, the Grand Canyon is over a mile deep.", "caps": "Out *west, | the *Grand Canyon | over a *mile deep." },
+    { "text": "In nineteen sixty-nine, Americans walked on the Moon.", "caps": "In *1969, | Americans *walked | on the *Moon." },
+    { "text": "And in New York, Lady Liberty has welcomed ships since eighteen eighty-six.", "caps": "In New *York, | Lady *Liberty | has *welcomed ships | since *1886." },
+    { "text": "Fifty states, one big story.", "caps": "*50 states, | one big *story.", "gap": 0.2 }
+  ]
+}
