@@ -1,0 +1,25 @@
+{
+  "title": "Australia Lost a War to Emus",
+  "voice": "am_michael",
+  "speed": 1.04,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.26,
+  "music": "bed",
+  "sources": [
+    "Australian Government, Department of Climate Change, Energy, the Environment and Water: commercial-harvest kangaroo population estimates in the tens of millions (e.g. about 40 million+), versus Australia's population of about 27 million (Australian Bureau of Statistics)",
+    "Great Barrier Reef Marine Park Authority / UNESCO: the world's largest coral reef system",
+    "Parks Australia, Uluru-Kata Tjuta National Park: Uluru is sacred to the Anangu, the traditional owners; the climb closed in October 2019",
+    "National Archives of Australia / Australian War Memorial: the 1932 'Emu War', when soldiers were sent to Western Australia to cull emus damaging wheat crops; the operation largely failed"
+  ],
+  "lines": [
+    { "text": "Australia has more kangaroos than people.", "caps": "*Australia | has more *kangaroos | than *people." },
+    { "text": "Tens of millions of them.", "caps": "Tens of *millions." },
+    { "text": "Off its coast lies the Great Barrier Reef, the biggest coral reef system on Earth,", "caps": "the Great Barrier *Reef, | the *biggest | coral reef on *Earth," },
+    { "text": "and in the desert stands Uluru, a giant rock sacred to its Anangu owners.", "caps": "in the *desert, | *Uluru, | *sacred to the Anangu." },
+    { "text": "But here's the strangest story.", "caps": "the *strangest | *story." },
+    { "text": "In nineteen thirty-two, soldiers were sent to stop emus from eating farmers' wheat,", "caps": "In *1932, | *soldiers | versus *emus" },
+    { "text": "and the emus won.", "caps": "and the emus *won." },
+    { "text": "Which country should we visit next? Tell me in the comments.", "caps": "Which country | should we visit *next? | Tell me *below!", "gap": 0.2 }
+  ]
+}

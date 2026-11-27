@@ -1,0 +1,55 @@
+{
+ "duration": 28.891,
+ "voice": "am_michael",
+ "speed": 1.04,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Australia has more kangaroos than people.",
+   "start": 0.3,
+   "end": 2.828
+  },
+  {
+   "i": 1,
+   "text": "Tens of millions of them.",
+   "start": 3.088,
+   "end": 4.604
+  },
+  {
+   "i": 2,
+   "text": "Off its coast lies the Great Barrier Reef, the biggest coral reef system on Earth,",
+   "start": 4.864,
+   "end": 10.034
+  },
+  {
+   "i": 3,
+   "text": "and in the desert stands Uluru, a giant rock sacred to its Anangu owners.",
+   "start": 10.474,
+   "end": 15.631
+  },
+  {
+   "i": 4,
+   "text": "But here's the strangest story.",
+   "start": 15.891,
+   "end": 17.512
+  },
+  {
+   "i": 5,
+   "text": "In nineteen thirty-two, soldiers were sent to stop emus from eating farmers' wheat,",
+   "start": 17.772,
+   "end": 22.822
+  },
+  {
+   "i": 6,
+   "text": "and the emus won.",
+   "start": 23.312,
+   "end": 24.349
+  },
+  {
+   "i": 7,
+   "text": "Which country should we visit next? Tell me in the comments.",
+   "start": 24.609,
+   "end": 27.691
+  }
+ ]
+}
