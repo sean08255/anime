@@ -1,0 +1,51 @@
+{
+  "title": "Cleopatra Is Closer to Us Than to the Pyramids",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "lead": 0.3,
+  "outro": 1.0,
+  "gap": 0.26,
+  "music": "bed",
+  "sources": [
+    "Encyclopaedia Britannica, 'Pyramids of Giza' (Great Pyramid built for Khufu, c. 2560 BCE; originally about 146 m / 481 ft tall; the tallest structure built by humans for nearly 3,800 years)",
+    "Encyclopaedia Britannica, 'Cleopatra' (Cleopatra VII, died 30 BCE)",
+    "NASA, Apollo 11 (Moon landing, 20 July 1969)",
+    "Ancient Egypt Research Associates (Mark Lehner) / Britannica: the pyramid builders were paid, organized labourers housed in a workers' town at Giza, not slaves",
+    "Britannica, 'Egypt' / 'Nile River': the vast majority of Egyptians live in the Nile valley and delta"
+  ],
+  "lines": [
+    {
+      "text": "Cleopatra lived closer to the Moon landing than to the building of the Great Pyramid.",
+      "caps": "*Cleopatra | lived closer to the *Moon landing | than to the Great *Pyramid."
+    },
+    {
+      "text": "That's how old Egypt really is.",
+      "caps": "That's how *old | Egypt *really is."
+    },
+    {
+      "text": "The Great Pyramid went up around twenty-five sixty B.C.,",
+      "caps": "The Great *Pyramid | around *2560 BC,"
+    },
+    {
+      "text": "and for almost four thousand years, nothing people built was taller.",
+      "caps": "for almost *4,000 years, | *nothing | was *taller."
+    },
+    {
+      "text": "But here's the twist.",
+      "caps": "But *here's | the *twist."
+    },
+    {
+      "text": "It wasn't built by slaves. It was built by paid workers, who lived in a town right next to it.",
+      "caps": "*Not slaves. | *Paid workers, | who lived *next to it."
+    },
+    {
+      "text": "And even today, almost every Egyptian lives along one river: the Nile.",
+      "caps": "*Almost every | *Egyptian lives | along the *Nile."
+    },
+    {
+      "text": "So which ancient wonder should we visit next? Tell me in the comments.",
+      "caps": "Which *wonder | should we visit *next? | Tell me *below!",
+      "gap": 0.2
+    }
+  ]
+}
