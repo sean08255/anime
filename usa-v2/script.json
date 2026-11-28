@@ -1,0 +1,49 @@
+{
+  "title": "The Statue of Liberty Used to Be Brown",
+  "voice": "am_michael",
+  "speed": 1.05,
+  "lead": 0.15,
+  "outro": 1.0,
+  "gap": 0.24,
+  "music": "bed",
+  "sources": [
+    "National Park Service, Statue of Liberty National Monument, 'Statue Statistics' and 'Why is the Statue of Liberty green?': the statue's copper skin was originally a shiny reddish-brown; a green patina formed naturally over roughly 20-30 years after its 1886 dedication",
+    "U.S. Census Bureau, 'State Area Measurements': Alaska (about 1,717,856 km²) is larger than Texas, California and Montana combined (about 1,500,000 km²)",
+    "City of Whittier, Alaska / Alaska Public Media: most of Whittier's roughly 270 residents live in the 14-storey Begich Towers, which also holds the post office, police station, a store, clinic and church"
+  ],
+  "lines": [
+    {
+      "text": "Did you know the Statue of Liberty used to be shiny brown?",
+      "caps": "Did you *know? | The *Statue of Liberty | was *brown!"
+    },
+    {
+      "text": "She's made of copper, and over the years, the salty air turned her green.",
+      "caps": "She's made of *copper, | and the salty *air | turned her *green."
+    },
+    {
+      "text": "America is full of surprises like that.",
+      "caps": "*America is full of | *surprises."
+    },
+    {
+      "text": "Alaska alone is bigger than Texas, California and Montana combined.",
+      "caps": "*Alaska alone | is bigger than *Texas, | *California | and *Montana!"
+    },
+    {
+      "text": "But here's the twist.",
+      "caps": "But *here's | the *twist."
+    },
+    {
+      "text": "In one Alaskan town, Whittier, almost everyone lives inside a single building,",
+      "caps": "In *Whittier, Alaska, | almost *everyone | lives in *one building,"
+    },
+    {
+      "text": "with the post office, the police and a store, all under the same roof.",
+      "caps": "the *post office, | the *police, | all under *one roof."
+    },
+    {
+      "text": "Which country should we visit next? Tell me in the comments.",
+      "caps": "Which country | should we visit *next? | Tell me *below!",
+      "gap": 0.2
+    }
+  ]
+}

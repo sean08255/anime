@@ -48,3 +48,16 @@ Slow intros, filler/repeating a point, flat pacing, weak ending, too much explai
   Next time open with a pattern interrupt or curiosity gap, and end with one call to action.
 - The Whisper model could not be downloaded (network proxy), so caption highlights are estimated per line.
 - GitHub push to sean08255/anime failed (Claude GitHub App not installed); videos are in each project's renders/ folder.
+
+## v2 style (from usa-v2 onward) — fixes "plain and boring"
+Feedback from experts: the animation felt plain. Every new video now uses the v2 engine and these rules:
+- **Open with "Did you know…?"** spoken in the first line, and a big DID YOU KNOW? stamp slamming in at 0.0 s on a
+  spinning burst (no fade-in). Cut to the surprising picture by ~1 s.
+- **Transitions:** torn-paper wipes between every shot (v2 main.js), not hard cuts.
+- **Camera:** stronger punch-in on each cut, drift + pan, and screen shake on impacts (shot.shake = [[time, amp]]).
+- **Transform, don't just pop:** things change colour, fly in and land, fill up, break, grow (e.g. statue copper → green,
+  states flying into Alaska, windows lighting up).
+- **One BIG text per shot** (the big() helper) instead of several small slips repeating the caption.
+- **Brighter colours:** saturated skies and flags, plus a colour grade on export (saturation 1.22, contrast 1.06).
+- **Bigger, bouncier captions** (v2 captions.js).
+- Mix wide shots and close-ups; something should move in every frame.
