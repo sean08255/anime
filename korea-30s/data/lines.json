@@ -1,55 +1,55 @@
 {
- "duration": 28.522,
+ "duration": 28.733,
  "voice": "af_heart",
  "speed": 1.05,
  "lines": [
   {
    "i": 0,
-   "text": "In South Korea, you used to turn one year old the day you were born.",
-   "start": 0.3,
-   "end": 3.779
+   "text": "Did you know that in South Korea, you used to turn one the day you were born?",
+   "start": 0.15,
+   "end": 3.99
   },
   {
    "i": 1,
    "text": "Then on New Year's Day, everyone got a year older together.",
-   "start": 4.039,
-   "end": 6.926
+   "start": 4.25,
+   "end": 7.137
   },
   {
    "i": 2,
    "text": "So a baby born in December could be two years old just days later.",
-   "start": 7.186,
-   "end": 10.535
+   "start": 7.397,
+   "end": 10.746
   },
   {
    "i": 3,
    "text": "The country finally switched to the international system in twenty twenty-three.",
-   "start": 10.796,
-   "end": 14.824
+   "start": 11.006,
+   "end": 15.035
   },
   {
    "i": 4,
    "text": "But here's the twist.",
-   "start": 15.084,
-   "end": 16.109
+   "start": 15.295,
+   "end": 16.32
   },
   {
    "i": 5,
    "text": "Korea's alphabet, Hangul, was invented by a king, so everyone could learn to read.",
-   "start": 16.369,
-   "end": 21.333
+   "start": 16.58,
+   "end": 21.544
   },
   {
    "i": 6,
    "text": "And there's a national holiday just to celebrate it.",
-   "start": 21.593,
-   "end": 24.179
+   "start": 21.803,
+   "end": 24.39
   },
   {
    "i": 7,
    "text": "Which country should we visit next? Tell me in the comments.",
-   "start": 24.439,
-   "end": 27.322
+   "start": 24.65,
+   "end": 27.533
   }
  ]
 }

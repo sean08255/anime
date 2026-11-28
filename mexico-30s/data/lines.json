@@ -1,49 +1,49 @@
 {
- "duration": 28.718,
+ "duration": 29.155,
  "voice": "am_michael",
  "speed": 1.04,
  "lines": [
   {
    "i": 0,
-   "text": "Mexico City is sinking, in some places by up to half a metre a year.",
-   "start": 0.3,
-   "end": 4.836
+   "text": "Did you know Mexico City is sinking, in some places by up to half a metre a year?",
+   "start": 0.15,
+   "end": 5.274
   },
   {
    "i": 1,
    "text": "That's because it was built on top of an ancient lake.",
-   "start": 5.096,
-   "end": 7.992
+   "start": 5.534,
+   "end": 8.43
   },
   {
    "i": 2,
    "text": "The Aztecs built their capital, Tenochtitlan, on an island in that lake,",
-   "start": 8.252,
-   "end": 12.572
+   "start": 8.69,
+   "end": 13.01
   },
   {
    "i": 3,
    "text": "and corn was first grown here, about nine thousand years ago.",
-   "start": 13.152,
-   "end": 17.043
+   "start": 13.59,
+   "end": 17.481
   },
   {
    "i": 4,
    "text": "But here's the twist.",
-   "start": 17.303,
-   "end": 18.453
+   "start": 17.741,
+   "end": 18.891
   },
   {
    "i": 5,
    "text": "Clap at the bottom of the pyramid at Chich\u00e9n Itz\u00e1, and the echo sounds like a bird's chirp.",
-   "start": 18.713,
-   "end": 24.176
+   "start": 19.151,
+   "end": 24.614
   },
   {
    "i": 6,
    "text": "Which country should we visit next? Tell me in the comments.",
-   "start": 24.436,
-   "end": 27.518
+   "start": 24.874,
+   "end": 27.955
   }
  ]
 }

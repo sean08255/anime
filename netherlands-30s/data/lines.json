@@ -1,55 +1,55 @@
 {
- "duration": 28.454,
+ "duration": 28.577,
  "voice": "am_michael",
  "speed": 1.02,
  "lines": [
   {
    "i": 0,
-   "text": "About a quarter of the Netherlands lies below sea level.",
-   "start": 0.3,
-   "end": 3.603
+   "text": "Did you know a quarter of the Netherlands lies below sea level?",
+   "start": 0.15,
+   "end": 3.726
   },
   {
    "i": 1,
    "text": "So the Dutch built their own land,",
-   "start": 3.883,
-   "end": 5.663
+   "start": 4.006,
+   "end": 5.786
   },
   {
    "i": 2,
    "text": "with dikes to hold back the sea, and windmills to pump the water out.",
-   "start": 6.103,
-   "end": 10.141
+   "start": 6.226,
+   "end": 10.264
   },
   {
    "i": 3,
    "text": "Today, there are more bikes than people.",
-   "start": 10.421,
-   "end": 12.448
+   "start": 10.544,
+   "end": 12.571
   },
   {
    "i": 4,
    "text": "And Amsterdam alone has more than a hundred kilometres of canals.",
-   "start": 12.728,
-   "end": 16.925
+   "start": 12.851,
+   "end": 17.048
   },
   {
    "i": 5,
    "text": "But here's the wild part.",
-   "start": 17.205,
-   "end": 18.684
+   "start": 17.328,
+   "end": 18.807
   },
   {
    "i": 6,
    "text": "In sixteen thirty-seven, a single tulip bulb could cost as much as a house.",
-   "start": 18.964,
-   "end": 23.819
+   "start": 19.087,
+   "end": 23.942
   },
   {
    "i": 7,
    "text": "Which country should we visit next? Tell me in the comments.",
-   "start": 24.099,
-   "end": 27.254
+   "start": 24.222,
+   "end": 27.377
   }
  ]
 }

@@ -1,55 +1,55 @@
 {
- "duration": 26.513,
+ "duration": 26.925,
  "voice": "am_michael",
  "speed": 1.03,
  "lines": [
   {
    "i": 0,
-   "text": "One in every six people on Earth lives in India.",
-   "start": 0.3,
-   "end": 3.237
+   "text": "Did you know one in every six people on Earth lives in India?",
+   "start": 0.15,
+   "end": 3.648
   },
   {
    "i": 1,
    "text": "That's more than any other country.",
-   "start": 3.497,
-   "end": 5.222
+   "start": 3.908,
+   "end": 5.634
   },
   {
    "i": 2,
    "text": "Its trains carry millions of passengers every single day,",
-   "start": 5.482,
-   "end": 9.012
+   "start": 5.894,
+   "end": 9.424
   },
   {
    "i": 3,
    "text": "and the Taj Mahal was built by an emperor in memory of his wife.",
-   "start": 9.642,
-   "end": 13.58
+   "start": 10.054,
+   "end": 13.991
   },
   {
    "i": 4,
    "text": "But here's the twist.",
-   "start": 13.84,
-   "end": 15.012
+   "start": 14.251,
+   "end": 15.424
   },
   {
    "i": 5,
    "text": "The number zero, the way we use it today, was developed in India,",
-   "start": 15.272,
-   "end": 19.192
+   "start": 15.684,
+   "end": 19.604
   },
   {
    "i": 6,
    "text": "and so was the game that became chess.",
-   "start": 19.682,
-   "end": 21.95
+   "start": 20.094,
+   "end": 22.362
   },
   {
    "i": 7,
    "text": "Which country should we visit next? Tell me in the comments.",
-   "start": 22.21,
-   "end": 25.313
+   "start": 22.622,
+   "end": 25.725
   }
  ]
 }
