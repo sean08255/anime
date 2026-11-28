@@ -23,7 +23,7 @@ Sources: Chaussard et al. 2021 / NASA Earth Observatory, Encyclopaedia Britannic
 mexico, mexico city, sinking city, aztec, tenochtitlan, chichen itza, corn, history, fun facts, paper animation
 
 ## Script (what the narrator says)
-- Mexico City is sinking, in some places by up to half a metre a year.
+- Did you know Mexico City is sinking, in some places by up to half a metre a year?
 - That's because it was built on top of an ancient lake.
 - The Aztecs built their capital, Tenochtitlan, on an island in that lake,
 - and corn was first grown here, about nine thousand years ago.

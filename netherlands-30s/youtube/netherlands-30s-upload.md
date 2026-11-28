@@ -1,6 +1,6 @@
 # This Country Lives Below the Sea 🇳🇱
 
-- **Video file:** `netherlands-30s.mp4` (28 s, 1080x1920)
+- **Video file:** `netherlands-30s.mp4` (29 s, 1080x1920)
 - **Thumbnail:** `netherlands-30s-thumb.jpg` (YouTube app: pencil icon on the preview)
 - **Captions file:** `netherlands-30s.srt` (YouTube Studio > Subtitles > Add > Upload file > With timing)
 - **Settings:** Unlisted first, then Schedule 8:00 AM PH time · Not made for kids · No age restriction · Category: Education
@@ -23,7 +23,7 @@ Sources: Statistics Netherlands (CBS), Rijkswaterstaat, BOVAG/RAI, City of Amste
 netherlands, holland, amsterdam, below sea level, windmills, tulip mania, bikes, fun facts, paper animation, shorts
 
 ## Script (what the narrator says)
-- About a quarter of the Netherlands lies below sea level.
+- Did you know a quarter of the Netherlands lies below sea level?
 - So the Dutch built their own land,
 - with dikes to hold back the sea, and windmills to pump the water out.
 - Today, there are more bikes than people.

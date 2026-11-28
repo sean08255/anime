@@ -23,7 +23,7 @@ Sources: Encyclopaedia Britannica (Brazil, Amazon Rainforest, Brasília), WWF, I
 brazil, brasil, amazon rainforest, brasilia, coffee, south america, geography, fun facts, paper animation, shorts
 
 ## Script (what the narrator says)
-- Brazil is so big, it touches every country in South America except two.
+- Did you know Brazil is so big, it touches every country in South America except two?
 - Chile and Ecuador.
 - It holds most of the Amazon, the largest rainforest on Earth,
 - and for over a century, it has grown more coffee than any other country.

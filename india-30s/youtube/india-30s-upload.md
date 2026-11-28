@@ -23,7 +23,7 @@ Sources: United Nations World Population Prospects 2024, Indian Railways (Minist
 india, taj mahal, population, indian railways, zero, chess, history, fun facts, paper animation, shorts
 
 ## Script (what the narrator says)
-- One in every six people on Earth lives in India.
+- Did you know one in every six people on Earth lives in India?
 - That's more than any other country.
 - Its trains carry millions of passengers every single day,
 - and the Taj Mahal was built by an emperor in memory of his wife.

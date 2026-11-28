@@ -1,32 +1,32 @@
 1
-00:00:00,300 --> 00:00:03,387
-One in every six people on Earth lives in India.
+00:00:00,150 --> 00:00:03,798
+Did you know one in every six people on Earth lives in India?
 
 2
-00:00:03,497 --> 00:00:05,372
+00:00:03,908 --> 00:00:05,784
 That's more than any other country.
 
 3
-00:00:05,482 --> 00:00:09,162
+00:00:05,894 --> 00:00:09,574
 Its trains carry millions of passengers every single day,
 
 4
-00:00:09,642 --> 00:00:13,730
+00:00:10,054 --> 00:00:14,141
 and the Taj Mahal was built by an emperor in memory of his wife.
 
 5
-00:00:13,840 --> 00:00:15,162
+00:00:14,251 --> 00:00:15,574
 But here's the twist.
 
 6
-00:00:15,272 --> 00:00:19,342
+00:00:15,684 --> 00:00:19,754
 The number zero, the way we use it today, was developed in India,
 
 7
-00:00:19,682 --> 00:00:22,100
+00:00:20,094 --> 00:00:22,512
 and so was the game that became chess.
 
 8
-00:00:22,210 --> 00:00:25,463
+00:00:22,622 --> 00:00:25,875
 Which country should we visit next? Tell me in the comments.
 
