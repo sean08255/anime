@@ -1,0 +1,47 @@
+{
+  "title": "Germany: Together Again (Paper Diorama)",
+  "voice": "bm_george",
+  "speed": 1.12,
+  "lead": 0.15,
+  "outro": 0.9,
+  "gap": 0.28,
+  "music": "bounce",
+  "sources": [
+    "Federal Government of Germany (bundesregierung.de): 16 federal states (Länder)",
+    "Encyclopaedia Britannica, 'Johannes Gutenberg' (movable-type printing press in Mainz, about 1450)",
+    "German Bread Institute (Deutsches Brotinstitut) bread register: more than 3,000 bread varieties; German bread culture on the UNESCO intangible heritage list (Germany, 2014)",
+    "City of Munich (muenchen.de), 'History of the Oktoberfest' (first held October 1810 to celebrate the wedding of Crown Prince Ludwig and Princess Therese)",
+    "Bavarian Palace Department (neuschwanstein.de): Neuschwanstein Castle, Bavaria, built for King Ludwig II",
+    "Berlin Wall Memorial / Britannica: the Berlin Wall fell on 9 November 1989 after dividing Berlin since 1961; Germany reunified on 3 October 1990"
+  ],
+  "lines": [
+    {
+      "text": "Did you know Germany has sixteen states, right in the heart of Europe?"
+    },
+    {
+      "text": "Around fourteen fifty, Johannes Gutenberg built a printing press in Mainz,"
+    },
+    {
+      "text": "and soon books were everywhere."
+    },
+    {
+      "text": "Germans bake more than three thousand kinds of bread."
+    },
+    {
+      "text": "Oktoberfest began in eighteen ten, as a royal wedding party."
+    },
+    {
+      "text": "In Bavaria, Neuschwanstein Castle looks like a fairy tale."
+    },
+    {
+      "text": "And in nineteen eighty-nine, the Berlin Wall fell,"
+    },
+    {
+      "text": "so families split for decades could hug again."
+    },
+    {
+      "text": "One country, together again.",
+      "gap": 0.2
+    }
+  ]
+}

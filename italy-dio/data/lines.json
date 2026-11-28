@@ -1,0 +1,55 @@
+{
+ "duration": 27.385,
+ "voice": "bm_george",
+ "speed": 1.05,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Did you know Venice is built on millions of wooden posts,",
+   "start": 0.15,
+   "end": 3.63
+  },
+  {
+   "i": 1,
+   "text": "hammered deep into the mud of a lagoon.",
+   "start": 3.99,
+   "end": 6.296
+  },
+  {
+   "i": 2,
+   "text": "Centuries later, most of them are still holding it up.",
+   "start": 6.556,
+   "end": 9.912
+  },
+  {
+   "i": 3,
+   "text": "In Rome, the Colosseum once held around fifty thousand people.",
+   "start": 10.172,
+   "end": 14.078
+  },
+  {
+   "i": 4,
+   "text": "But here's the twist.",
+   "start": 14.338,
+   "end": 15.679
+  },
+  {
+   "i": 5,
+   "text": "The Leaning Tower of Pisa started leaning before it was even finished,",
+   "start": 15.939,
+   "end": 19.729
+  },
+  {
+   "i": 6,
+   "text": "because the ground underneath was too soft.",
+   "start": 20.149,
+   "end": 22.776
+  },
+  {
+   "i": 7,
+   "text": "Which country should we visit next? Tell me in the comments.",
+   "start": 23.036,
+   "end": 26.185
+  }
+ ]
+}

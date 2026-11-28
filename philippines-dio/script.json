@@ -1,0 +1,47 @@
+{
+  "title": "Seven Thousand Islands, One Big Bayanihan (Paper Diorama)",
+  "voice": "bm_george",
+  "speed": 1.08,
+  "lead": 0.15,
+  "outro": 1.0,
+  "gap": 0.28,
+  "music": "bounce",
+  "sources": [
+    "NAMRIA (National Mapping and Resource Information Authority, Philippines), 2017 island count: 7,641 islands",
+    "Encyclopaedia Britannica, 'Philippines' (archipelago in the western Pacific Ocean)",
+    "UNESCO World Heritage List, 'Rice Terraces of the Philippine Cordilleras' (built by hand by the Ifugao; still farmed today)",
+    "Bohol provincial government / Britannica, 'Chocolate Hills' (at least 1,260 cone-shaped hills whose grass turns brown in the dry season)",
+    "Britannica, 'jeepney' (developed from surplus US military jeeps after World War II; the most common public transport in the Philippines)",
+    "National Commission for Culture and the Arts (NCCA), 'bayanihan' (community spirit; traditionally neighbours carried a family's house to a new place)"
+  ],
+  "lines": [
+    {
+      "text": "Did you know the Philippines is more than seven thousand islands,"
+    },
+    {
+      "text": "strung across the western Pacific."
+    },
+    {
+      "text": "In the mountains, the Ifugao carved rice terraces by hand,"
+    },
+    {
+      "text": "and people still farm them today."
+    },
+    {
+      "text": "On Bohol, over a thousand hills turn brown each dry season,"
+    },
+    {
+      "text": "so they're called the Chocolate Hills."
+    },
+    {
+      "text": "Jeepneys, first built from old army jeeps, still fill the streets."
+    },
+    {
+      "text": "And when a family moves, neighbors may carry their whole house together."
+    },
+    {
+      "text": "It's called bayanihan.",
+      "gap": 0.2
+    }
+  ]
+}

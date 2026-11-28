@@ -1,0 +1,61 @@
+{
+ "duration": 31.245,
+ "voice": "bm_george",
+ "speed": 1.12,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Did you know Germany has sixteen states, right in the heart of Europe?",
+   "start": 0.15,
+   "end": 4.012
+  },
+  {
+   "i": 1,
+   "text": "Around fourteen fifty, Johannes Gutenberg built a printing press in Mainz,",
+   "start": 4.292,
+   "end": 8.622
+  },
+  {
+   "i": 2,
+   "text": "and soon books were everywhere.",
+   "start": 8.942,
+   "end": 10.5
+  },
+  {
+   "i": 3,
+   "text": "Germans bake more than three thousand kinds of bread.",
+   "start": 10.78,
+   "end": 13.638
+  },
+  {
+   "i": 4,
+   "text": "Oktoberfest began in eighteen ten, as a royal wedding party.",
+   "start": 13.918,
+   "end": 18.127
+  },
+  {
+   "i": 5,
+   "text": "In Bavaria, Neuschwanstein Castle looks like a fairy tale.",
+   "start": 18.407,
+   "end": 22.172
+  },
+  {
+   "i": 6,
+   "text": "And in nineteen eighty-nine, the Berlin Wall fell,",
+   "start": 22.452,
+   "end": 25.112
+  },
+  {
+   "i": 7,
+   "text": "so families split for decades could hug again.",
+   "start": 25.382,
+   "end": 27.984
+  },
+  {
+   "i": 8,
+   "text": "One country, together again.",
+   "start": 28.264,
+   "end": 30.145
+  }
+ ]
+}

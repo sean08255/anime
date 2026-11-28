@@ -1,0 +1,61 @@
+{
+ "duration": 29.778,
+ "voice": "bm_george",
+ "speed": 1.08,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Did you know the Philippines is more than seven thousand islands,",
+   "start": 0.15,
+   "end": 3.65
+  },
+  {
+   "i": 1,
+   "text": "strung across the western Pacific.",
+   "start": 4.0,
+   "end": 6.235
+  },
+  {
+   "i": 2,
+   "text": "In the mountains, the Ifugao carved rice terraces by hand,",
+   "start": 6.515,
+   "end": 10.285
+  },
+  {
+   "i": 3,
+   "text": "and people still farm them today.",
+   "start": 10.655,
+   "end": 12.457
+  },
+  {
+   "i": 4,
+   "text": "On Bohol, over a thousand hills turn brown each dry season,",
+   "start": 12.737,
+   "end": 16.637
+  },
+  {
+   "i": 5,
+   "text": "so they're called the Chocolate Hills.",
+   "start": 16.977,
+   "end": 18.634
+  },
+  {
+   "i": 6,
+   "text": "Jeepneys, first built from old army jeeps, still fill the streets.",
+   "start": 18.914,
+   "end": 22.778
+  },
+  {
+   "i": 7,
+   "text": "And when a family moves, neighbors may carry their whole house together.",
+   "start": 23.058,
+   "end": 26.684
+  },
+  {
+   "i": 8,
+   "text": "It's called bayanihan.",
+   "start": 26.964,
+   "end": 28.578
+  }
+ ]
+}
