@@ -1,32 +1,32 @@
 1
-00:00:00,300 --> 00:00:02,978
-Australia has more kangaroos than people.
+00:00:00,150 --> 00:00:03,528
+Did you know Australia has more kangaroos than people?
 
 2
-00:00:03,088 --> 00:00:04,754
+00:00:03,638 --> 00:00:05,304
 Tens of millions of them.
 
 3
-00:00:04,864 --> 00:00:10,184
+00:00:05,414 --> 00:00:10,734
 Off its coast lies the Great Barrier Reef, the biggest coral reef system on Earth,
 
 4
-00:00:10,474 --> 00:00:15,781
+00:00:11,024 --> 00:00:16,330
 and in the desert stands Uluru, a giant rock sacred to its Anangu owners.
 
 5
-00:00:15,891 --> 00:00:17,662
+00:00:16,440 --> 00:00:18,211
 But here's the strangest story.
 
 6
-00:00:17,772 --> 00:00:22,972
+00:00:18,321 --> 00:00:23,521
 In nineteen thirty-two, soldiers were sent to stop emus from eating farmers' wheat,
 
 7
-00:00:23,312 --> 00:00:24,499
+00:00:23,861 --> 00:00:25,049
 and the emus won.
 
 8
-00:00:24,609 --> 00:00:27,841
+00:00:25,159 --> 00:00:28,390
 Which country should we visit next? Tell me in the comments.
 

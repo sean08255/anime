@@ -1,55 +1,55 @@
 {
- "duration": 33.993,
+ "duration": 34.446,
  "voice": "bm_george",
  "speed": 1.05,
  "lines": [
   {
    "i": 0,
-   "text": "Cleopatra lived closer to the Moon landing than to the building of the Great Pyramid.",
-   "start": 0.3,
-   "end": 5.642
+   "text": "Did you know Cleopatra lived closer to the Moon landing than to the building of the Great Pyramid?",
+   "start": 0.15,
+   "end": 6.095
   },
   {
    "i": 1,
    "text": "That's how old Egypt really is.",
-   "start": 5.902,
-   "end": 8.15
+   "start": 6.355,
+   "end": 8.603
   },
   {
    "i": 2,
    "text": "The Great Pyramid went up around twenty-five sixty B.C.,",
-   "start": 8.41,
-   "end": 11.96
+   "start": 8.863,
+   "end": 12.413
   },
   {
    "i": 3,
    "text": "and for almost four thousand years, nothing people built was taller.",
-   "start": 12.42,
-   "end": 16.198
+   "start": 12.873,
+   "end": 16.651
   },
   {
    "i": 4,
    "text": "But here's the twist.",
-   "start": 16.458,
-   "end": 17.8
+   "start": 16.911,
+   "end": 18.253
   },
   {
    "i": 5,
    "text": "It wasn't built by slaves. It was built by paid workers, who lived in a town right next to it.",
-   "start": 18.06,
-   "end": 23.756
+   "start": 18.513,
+   "end": 24.209
   },
   {
    "i": 6,
    "text": "And even today, almost every Egyptian lives along one river: the Nile.",
-   "start": 24.016,
-   "end": 28.678
+   "start": 24.469,
+   "end": 29.131
   },
   {
    "i": 7,
    "text": "So which ancient wonder should we visit next? Tell me in the comments.",
-   "start": 28.938,
-   "end": 32.793
+   "start": 29.391,
+   "end": 33.246
   }
  ]
 }

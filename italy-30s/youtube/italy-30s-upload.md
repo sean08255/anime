@@ -23,7 +23,7 @@ Sources: Encyclopaedia Britannica (Venice, Colosseum, Leaning Tower of Pisa).
 italy, venice, leaning tower of pisa, colosseum, rome, history, fun facts, paper animation, shorts, travel
 
 ## Script (what the narrator says)
-- Venice is a city built on millions of wooden posts,
+- Did you know Venice is built on millions of wooden posts,
 - hammered deep into the mud of a lagoon.
 - Centuries later, most of them are still holding it up.
 - In Rome, the Colosseum once held around fifty thousand people.

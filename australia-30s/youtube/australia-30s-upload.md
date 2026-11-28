@@ -23,7 +23,7 @@ Sources: Australian Government kangaroo population estimates & Australian Bureau
 australia, kangaroo, emu war, emus, great barrier reef, uluru, fun facts, history, paper animation, shorts
 
 ## Script (what the narrator says)
-- Australia has more kangaroos than people.
+- Did you know Australia has more kangaroos than people?
 - Tens of millions of them.
 - Off its coast lies the Great Barrier Reef, the biggest coral reef system on Earth,
 - and in the desert stands Uluru, a giant rock sacred to its Anangu owners.

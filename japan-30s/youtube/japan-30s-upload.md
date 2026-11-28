@@ -1,6 +1,6 @@
 # Japan's Train Left 20 Seconds Early… and Said Sorry 🇯🇵
 
-- **Video file:** `japan-30s.mp4` (31 s, 1080x1920)
+- **Video file:** `japan-30s.mp4` (32 s, 1080x1920)
 - **Thumbnail:** `japan-30s-thumb.jpg` (YouTube app: pencil icon on the preview)
 - **Captions file:** `japan-30s.srt` (YouTube Studio > Subtitles > Add > Upload file > With timing)
 - **Settings:** Unlisted first, then Schedule 8:00 AM PH time · Not made for kids · No age restriction · Category: Education
@@ -23,7 +23,7 @@ Sources: BBC News (Tsukuba Express, 2017), JR East (Shinkansen speeds), Geospati
 japan, tokyo, bullet train, shinkansen, japan facts, fun facts, travel, paper animation, shorts, lost and found
 
 ## Script (what the narrator says)
-- In Japan, a train once left twenty seconds early,
+- Did you know a train in Japan once left twenty seconds early?
 - and the company said sorry.
 - That's how seriously Japan takes being on time.
 - Its bullet trains reach three hundred and twenty kilometres an hour,
