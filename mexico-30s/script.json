@@ -2,7 +2,7 @@
   "title": "Mexico City Is Sinking",
   "voice": "am_michael",
   "speed": 1.04,
-  "lead": 0.3,
+  "lead": 0.15,
   "outro": 1.0,
   "gap": 0.26,
   "music": "bed",
@@ -13,12 +13,38 @@
     "Declercq, Degrieck, Briers & Leroy (2004), Journal of the Acoustical Society of America: a handclap at the stairs of El Castillo, Chichén Itzá, returns a chirped echo often compared to the call of the quetzal bird"
   ],
   "lines": [
-    { "text": "Mexico City is sinking, in some places by up to half a metre a year.", "caps": "Mexico City | is *sinking, | up to *half a metre | a *year." },
-    { "text": "That's because it was built on top of an ancient lake.", "caps": "built on top of | an ancient *lake." },
-    { "text": "The Aztecs built their capital, Tenochtitlan, on an island in that lake,", "caps": "The *Aztecs | built *Tenochtitlan | on an *island," },
-    { "text": "and corn was first grown here, about nine thousand years ago.", "caps": "and *corn | was first grown *here, | *9,000 years ago." },
-    { "text": "But here's the twist.", "caps": "But *here's | the *twist." },
-    { "text": "Clap at the bottom of the pyramid at Chichén Itzá, and the echo sounds like a bird's chirp.", "caps": "*Clap | at the *pyramid, | and the echo | sounds like a *bird!" },
-    { "text": "Which country should we visit next? Tell me in the comments.", "caps": "Which country | should we visit *next? | Tell me *below!", "gap": 0.2 }
+    {
+      "text": "Did you know Mexico City is sinking, in some places by up to half a metre a year?",
+      "caps": "Did you *know? | Mexico City is *sinking, | up to *half a metre a year!"
+    },
+    {
+      "text": "That's because it was built on top of an ancient lake.",
+      "caps": "built on top of | an ancient *lake."
+    },
+    {
+      "text": "The Aztecs built their capital, Tenochtitlan, on an island in that lake,",
+      "caps": "The *Aztecs | built *Tenochtitlan | on an *island,"
+    },
+    {
+      "text": "and corn was first grown here, about nine thousand years ago.",
+      "caps": "and *corn | was first grown *here, | *9,000 years ago."
+    },
+    {
+      "text": "But here's the twist.",
+      "caps": "But *here's | the *twist."
+    },
+    {
+      "text": "Clap at the bottom of the pyramid at Chichén Itzá, and the echo sounds like a bird's chirp.",
+      "caps": "*Clap | at the *pyramid, | and the echo | sounds like a *bird!"
+    },
+    {
+      "text": "Which country should we visit next? Tell me in the comments.",
+      "caps": "Which country | should we visit *next? | Tell me *below!",
+      "gap": 0.2
+    }
+  ],
+  "introColors": [
+    "#2F7A4E",
+    "#C0392B"
   ]
 }

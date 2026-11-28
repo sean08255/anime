@@ -2,7 +2,7 @@
   "title": "One in Six People on Earth Lives Here",
   "voice": "am_michael",
   "speed": 1.03,
-  "lead": 0.3,
+  "lead": 0.15,
   "outro": 1.0,
   "gap": 0.26,
   "music": "bed",
@@ -14,13 +14,42 @@
     "Encyclopaedia Britannica, 'chess': originated in India as chaturanga, around the 6th century CE"
   ],
   "lines": [
-    { "text": "One in every six people on Earth lives in India.", "caps": "*One in six | people on *Earth | lives in *India." },
-    { "text": "That's more than any other country.", "caps": "More than *any | other *country." },
-    { "text": "Its trains carry millions of passengers every single day,", "caps": "Its *trains carry | *millions of passengers | every single *day," },
-    { "text": "and the Taj Mahal was built by an emperor in memory of his wife.", "caps": "the *Taj Mahal | built by an *emperor | for his *wife." },
-    { "text": "But here's the twist.", "caps": "But *here's | the *twist." },
-    { "text": "The number zero, the way we use it today, was developed in India,", "caps": "The number *zero, | the way we *use it, | was developed in *India," },
-    { "text": "and so was the game that became chess.", "caps": "and *so was | the game that became *chess." },
-    { "text": "Which country should we visit next? Tell me in the comments.", "caps": "Which country | should we visit *next? | Tell me *below!", "gap": 0.2 }
+    {
+      "text": "Did you know one in every six people on Earth lives in India?",
+      "caps": "Did you *know? | *One in six | people on *Earth | live in *India!"
+    },
+    {
+      "text": "That's more than any other country.",
+      "caps": "More than *any | other *country."
+    },
+    {
+      "text": "Its trains carry millions of passengers every single day,",
+      "caps": "Its *trains carry | *millions of passengers | every single *day,"
+    },
+    {
+      "text": "and the Taj Mahal was built by an emperor in memory of his wife.",
+      "caps": "the *Taj Mahal | built by an *emperor | for his *wife."
+    },
+    {
+      "text": "But here's the twist.",
+      "caps": "But *here's | the *twist."
+    },
+    {
+      "text": "The number zero, the way we use it today, was developed in India,",
+      "caps": "The number *zero, | the way we *use it, | was developed in *India,"
+    },
+    {
+      "text": "and so was the game that became chess.",
+      "caps": "and *so was | the game that became *chess."
+    },
+    {
+      "text": "Which country should we visit next? Tell me in the comments.",
+      "caps": "Which country | should we visit *next? | Tell me *below!",
+      "gap": 0.2
+    }
+  ],
+  "introColors": [
+    "#E68A2E",
+    "#3F7D4E"
   ]
 }

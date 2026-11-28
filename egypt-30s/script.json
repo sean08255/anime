@@ -2,7 +2,7 @@
   "title": "Cleopatra Is Closer to Us Than to the Pyramids",
   "voice": "bm_george",
   "speed": 1.05,
-  "lead": 0.3,
+  "lead": 0.15,
   "outro": 1.0,
   "gap": 0.26,
   "music": "bed",
@@ -15,8 +15,8 @@
   ],
   "lines": [
     {
-      "text": "Cleopatra lived closer to the Moon landing than to the building of the Great Pyramid.",
-      "caps": "*Cleopatra | lived closer to the *Moon landing | than to the Great *Pyramid."
+      "text": "Did you know Cleopatra lived closer to the Moon landing than to the building of the Great Pyramid?",
+      "caps": "Did you *know? | *Cleopatra lived closer | to the *Moon landing | than the Great *Pyramid!"
     },
     {
       "text": "That's how old Egypt really is.",
@@ -47,5 +47,9 @@
       "caps": "Which *wonder | should we visit *next? | Tell me *below!",
       "gap": 0.2
     }
+  ],
+  "introColors": [
+    "#C8952F",
+    "#3D5A80"
   ]
 }

@@ -2,7 +2,7 @@
   "title": "The Great Canadian Maple Syrup Heist",
   "voice": "am_michael",
   "speed": 1.03,
-  "lead": 0.3,
+  "lead": 0.15,
   "outro": 1.0,
   "gap": 0.26,
   "music": "bed",
@@ -14,8 +14,8 @@
   ],
   "lines": [
     {
-      "text": "Canada has more lakes than the rest of the world combined.",
-      "caps": "*Canada | has more *lakes | than the *rest of the world."
+      "text": "Did you know Canada has more lakes than the rest of the world combined?",
+      "caps": "Did you *know? | *Canada | has more *lakes | than the *rest of the world!"
     },
     {
       "text": "It also has the longest coastline of any country on Earth,",
@@ -46,5 +46,9 @@
       "caps": "Which country | should we visit *next? | Tell me *below!",
       "gap": 0.2
     }
+  ],
+  "introColors": [
+    "#D2312E",
+    "#F2EAD6"
   ]
 }

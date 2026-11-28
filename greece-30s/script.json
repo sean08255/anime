@@ -2,7 +2,7 @@
   "title": "The Parthenon Has No Straight Lines",
   "voice": "bm_george",
   "speed": 1.05,
-  "lead": 0.3,
+  "lead": 0.15,
   "outro": 1.0,
   "gap": 0.26,
   "music": "bed",
@@ -13,12 +13,38 @@
     "Encyclopaedia Britannica, 'Parthenon': optical refinements — the columns taper with a slight swelling (entasis) and lean inward, and the base curves upward, so the temple looks straight from afar"
   ],
   "lines": [
-    { "text": "Greece has around six thousand islands, but only about two hundred of them have people living on them.", "caps": "*Greece | has *6,000 islands, | but only *200 | have *people." },
-    { "text": "The first Olympic Games were held here, nearly three thousand years ago,", "caps": "The first *Olympic Games | were held *here, | nearly *3,000 years ago," },
-    { "text": "and the marathon race is named after a Greek town.", "caps": "the *marathon | is *named after | a Greek *town." },
-    { "text": "But here's the twist.", "caps": "But *here's | the *twist." },
-    { "text": "The Parthenon has almost no straight lines.", "caps": "The *Parthenon | has *almost no | *straight lines." },
-    { "text": "Its columns lean and bulge slightly, so from far away, they look perfectly straight.", "caps": "Its columns *lean | and *bulge, | so they *look straight." },
-    { "text": "Which country should we visit next? Tell me in the comments.", "caps": "Which country | should we visit *next? | Tell me *below!", "gap": 0.2 }
+    {
+      "text": "Did you know Greece has around six thousand islands, but only about two hundred have people living on them?",
+      "caps": "Did you *know? | *Greece has | *6,000 islands, | but only *200 | have *people."
+    },
+    {
+      "text": "The first Olympic Games were held here, nearly three thousand years ago,",
+      "caps": "The first *Olympic Games | were held *here, | nearly *3,000 years ago,"
+    },
+    {
+      "text": "and the marathon race is named after a Greek town.",
+      "caps": "the *marathon | is *named after | a Greek *town."
+    },
+    {
+      "text": "But here's the twist.",
+      "caps": "But *here's | the *twist."
+    },
+    {
+      "text": "The Parthenon has almost no straight lines.",
+      "caps": "The *Parthenon | has *almost no | *straight lines."
+    },
+    {
+      "text": "Its columns lean and bulge slightly, so from far away, they look perfectly straight.",
+      "caps": "Its columns *lean | and *bulge, | so they *look straight."
+    },
+    {
+      "text": "Which country should we visit next? Tell me in the comments.",
+      "caps": "Which country | should we visit *next? | Tell me *below!",
+      "gap": 0.2
+    }
+  ],
+  "introColors": [
+    "#2F5FA8",
+    "#F2EAD6"
   ]
 }

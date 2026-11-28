@@ -42,6 +42,6 @@ export const captionList = () => caps;
 
 export function drawCaption(t) {
   const c = caps.find((c) => t >= c.s && t < c.e); if (!c) return;
-  const lt = t - c.s, sc = lt < 0.18 ? lerp(0.7, 1, eob(seg(lt, 0, 0.18))) : 1;
-  captionStrip(c.words, 540, CAPLOOK.y, sc);
+  const lt = t - c.s, sc = lt < 0.22 ? lerp(0.45, 1, eob(seg(lt, 0, 0.22))) : 1 + 0.015 * Math.sin(lt * 9);
+  ctx.save(); ctx.translate(540, CAPLOOK.y); ctx.rotate(lt < 0.22 ? (1 - seg(lt, 0, 0.22)) * -0.08 : 0); ctx.translate(-540, -CAPLOOK.y); captionStrip(c.words, 540, CAPLOOK.y, sc * 1.08); ctx.restore();
 }

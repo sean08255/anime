@@ -2,7 +2,7 @@
   "title": "China Runs on One Clock",
   "voice": "bm_george",
   "speed": 1.05,
-  "lead": 0.3,
+  "lead": 0.15,
   "outro": 1.0,
   "gap": 0.26,
   "music": "bed",
@@ -13,12 +13,38 @@
     "Encyclopaedia Britannica, 'Four Great Inventions': paper, printing, the compass and gunpowder were invented in China"
   ],
   "lines": [
-    { "text": "China is as wide as five time zones, but the whole country runs on one clock.", "caps": "*China | is *five time zones wide, | but runs on *one clock." },
-    { "text": "So in the far west, the sun can rise close to ten in the morning.", "caps": "In the far *west, | sunrise near *10 a.m.!" },
-    { "text": "The Great Wall, with all its branches, stretches over twenty thousand kilometres.", "caps": "The *Great Wall | stretches over | *20,000 km." },
-    { "text": "And paper, printing and the compass were all invented here.", "caps": "*Paper, | *printing | and the *compass" },
-    { "text": "But here's the twist.", "caps": "But *here's | the *twist." },
-    { "text": "Despite the famous myth, you can't see the Great Wall from space with your own eyes.", "caps": "Despite the *myth, | you *can't see it | from *space." },
-    { "text": "Which country should we visit next? Tell me in the comments.", "caps": "Which country | should we visit *next? | Tell me *below!", "gap": 0.2 }
+    {
+      "text": "Did you know China is as wide as five time zones, but the whole country runs on one clock?",
+      "caps": "Did you *know? | *China is | *five time zones wide, | but runs on *one clock!"
+    },
+    {
+      "text": "So in the far west, the sun can rise close to ten in the morning.",
+      "caps": "In the far *west, | sunrise near *10 a.m.!"
+    },
+    {
+      "text": "The Great Wall, with all its branches, stretches over twenty thousand kilometres.",
+      "caps": "The *Great Wall | stretches over | *20,000 km."
+    },
+    {
+      "text": "And paper, printing and the compass were all invented here.",
+      "caps": "*Paper, | *printing | and the *compass"
+    },
+    {
+      "text": "But here's the twist.",
+      "caps": "But *here's | the *twist."
+    },
+    {
+      "text": "Despite the famous myth, you can't see the Great Wall from space with your own eyes.",
+      "caps": "Despite the *myth, | you *can't see it | from *space."
+    },
+    {
+      "text": "Which country should we visit next? Tell me in the comments.",
+      "caps": "Which country | should we visit *next? | Tell me *below!",
+      "gap": 0.2
+    }
+  ],
+  "introColors": [
+    "#C8202E",
+    "#E8B23A"
   ]
 }

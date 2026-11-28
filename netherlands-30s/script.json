@@ -2,7 +2,7 @@
   "title": "A Country Built Below the Sea",
   "voice": "am_michael",
   "speed": 1.02,
-  "lead": 0.3,
+  "lead": 0.15,
   "outro": 1.0,
   "gap": 0.28,
   "music": "bed",
@@ -15,8 +15,8 @@
   ],
   "lines": [
     {
-      "text": "About a quarter of the Netherlands lies below sea level.",
-      "caps": "*A quarter | of the *Netherlands | lies below *sea level."
+      "text": "Did you know a quarter of the Netherlands lies below sea level?",
+      "caps": "Did you *know? | a *quarter | of the *Netherlands | is below *sea level!"
     },
     {
       "text": "So the Dutch built their own land,",
@@ -47,5 +47,9 @@
       "caps": "Which country | should we visit *next? | Tell me *below!",
       "gap": 0.2
     }
+  ],
+  "introColors": [
+    "#E0782E",
+    "#21468B"
   ]
 }

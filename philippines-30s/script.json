@@ -2,7 +2,7 @@
   "title": "Seven Thousand Islands, One Big Bayanihan",
   "voice": "bm_george",
   "speed": 1.08,
-  "lead": 0.35,
+  "lead": 0.15,
   "outro": 1.0,
   "gap": 0.28,
   "music": "bed",
@@ -16,8 +16,8 @@
   ],
   "lines": [
     {
-      "text": "The Philippines is more than seven thousand islands,",
-      "caps": "The *Philippines | is over *7,000 islands,"
+      "text": "Did you know the Philippines is more than seven thousand islands,",
+      "caps": "Did you *know? | the *Philippines | is over *7,000 islands,"
     },
     {
       "text": "strung across the western Pacific.",
@@ -52,5 +52,9 @@
       "caps": "It's *called | *bayanihan.",
       "gap": 0.2
     }
+  ],
+  "introColors": [
+    "#2F5FB0",
+    "#D2312E"
   ]
 }
