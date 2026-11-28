@@ -23,7 +23,7 @@ Sources: Korea JoongAng Daily / Ministry of Government Legislation (2023 age law
 south korea, korea, korean age, hangul, king sejong, hangul day, culture, fun facts, paper animation, shorts
 
 ## Script (what the narrator says)
-- In South Korea, you used to turn one year old the day you were born.
+- Did you know that in South Korea, you used to turn one the day you were born?
 - Then on New Year's Day, everyone got a year older together.
 - So a baby born in December could be two years old just days later.
 - The country finally switched to the international system in twenty twenty-three.

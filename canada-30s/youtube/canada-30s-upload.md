@@ -23,7 +23,7 @@ Sources: Messager et al. 2016 (Nature Communications), Natural Resources Canada,
 canada, maple syrup, maple syrup heist, lakes, coastline, quebec, fun facts, true story, paper animation, shorts
 
 ## Script (what the narrator says)
-- Canada has more lakes than the rest of the world combined.
+- Did you know Canada has more lakes than the rest of the world combined?
 - It also has the longest coastline of any country on Earth,
 - and it makes about three quarters of the world's maple syrup.
 - But here's the twist.

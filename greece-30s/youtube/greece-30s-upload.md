@@ -1,6 +1,6 @@
 # The Parthenon Has No Straight Lines 🇬🇷
 
-- **Video file:** `greece-30s.mp4` (29 s, 1080x1920)
+- **Video file:** `greece-30s.mp4` (30 s, 1080x1920)
 - **Thumbnail:** `greece-30s-thumb.jpg` (YouTube app: pencil icon on the preview)
 - **Captions file:** `greece-30s.srt` (YouTube Studio > Subtitles > Add > Upload file > With timing)
 - **Settings:** Unlisted first, then Schedule 8:00 AM PH time · Not made for kids · No age restriction · Category: Education
@@ -23,7 +23,7 @@ Sources: Greek National Tourism Organisation, Encyclopaedia Britannica (Greece, 
 greece, parthenon, athens, olympics, marathon, greek islands, history, architecture, fun facts, paper animation
 
 ## Script (what the narrator says)
-- Greece has around six thousand islands, but only about two hundred of them have people living on them.
+- Did you know Greece has around six thousand islands, but only about two hundred have people living on them?
 - The first Olympic Games were held here, nearly three thousand years ago,
 - and the marathon race is named after a Greek town.
 - But here's the twist.

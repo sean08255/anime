@@ -23,7 +23,7 @@ Sources: Encyclopaedia Britannica (Machu Picchu), International Potato Center (C
 peru, machu picchu, inca, nazca lines, potatoes, andes, history, fun facts, paper animation, shorts
 
 ## Script (what the narrator says)
-- Machu Picchu was built without any mortar.
+- Did you know Machu Picchu was built without any mortar?
 - Its stones fit so tightly that not even a knife blade can slip between them.
 - It was built by the Inca, around fourteen fifty, high in the Andes mountains.
 - Peru grows more than three thousand kinds of potatoes,
