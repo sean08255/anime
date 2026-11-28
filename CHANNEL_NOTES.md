@@ -78,3 +78,6 @@ Shared helpers for new videos: copy src/common.js and src/core/kit.js from any b
 - Model: Opus for new styles/big changes, Sonnet for routine videos.
 - Project repo: github.com/sean08255/anime (branch ccr-fe95ca4b-yzvrts).
 - At the start of a new session: "Read CHANNEL_NOTES.md, VIDEO_RULES.md and UPLOAD_KIT.md first."
+
+## Remake (v2)
+All 16 earlier videos were remade in the v2 style (see VIDEO_RULES.md "v2 style"): first line now starts with "Did you know…?", a DID YOU KNOW? stamp opens every video, torn-paper wipes, auto screen-shake, colour grade. The old USA video is replaced by usa-v2 (new facts). Egypt on YouTube (3849Huay6g0) is the OLD version — replace it with the v2 render if you want.
