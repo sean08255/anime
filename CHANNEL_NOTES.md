@@ -81,3 +81,16 @@ Shared helpers for new videos: copy src/common.js and src/core/kit.js from any b
 
 ## Remake (v2)
 All 16 earlier videos were remade in the v2 style (see VIDEO_RULES.md "v2 style"): first line now starts with "Did you know…?", a DID YOU KNOW? stamp opens every video, torn-paper wipes, auto screen-shake, colour grade. The old USA video is replaced by usa-v2 (new facts). Egypt on YouTube (3849Huay6g0) is the OLD version — replace it with the v2 render if you want.
+
+## Paper Diorama (current style, from Nov 2026)
+The owner chose the **Paper Diorama** style for the channel after comparing flat paper, Tall Tale 3D and diorama versions of the Great Emu War.
+- What it is: a 3D shoebox stage built from cut card (three.js). Layered card hills with cream cut edges and soft halo shadows, a painted
+  card backdrop with a paper sun, clouds on threads, card trees/props, papercraft boxes for vehicles/buildings. Characters are paper
+  puppets (the Tall Tale Toon cut-outs with a cream rim + paper fibre). Animation steps 12×/s ("on twos") with a slight boil; voice and
+  captions stay smooth. Strong depth of field (miniature look). Stickers are torn paper slips (Caladea), dates are gold card ribbons.
+- Every video keeps: "Did you know?" opener, Pip the mascot (boater, red scarf, red passport), one-word white captions, re-hook, CTA.
+- Projects: <country>-dio folders (germany-dio, philippines-dio, japan-dio, italy-dio, netherlands-dio, brazil-dio, india-dio, mexico-dio,
+  greece-dio, canada-dio, korea-dio, peru-dio, china-dio, philippines15-dio) + emu-war-diorama. Same narration as the old versions.
+- Kit: src/core/dio.js (stage(), room(), F() card cut-outs, D.* drawings, person()/PIP/pipSt(), rig() camera, sticker/badge/bubble/counter/cta)
+  and src/core/paper.js (paperize, card textures, overlay). New video = copy a -dio project, new script + data, write src/shots.js.
+- Render: SOFTWARE_GL=1 QS='&res=0.6&aa=0&shadow=1024' FPS=24 node tools/capture.mjs video … (~6 min per 30 s video without a GPU).

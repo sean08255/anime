@@ -1,0 +1,39 @@
+{
+  "title": "The Philippines Isn't One Island (Paper Diorama)",
+  "voice": "bm_george",
+  "speed": 1.12,
+  "lead": 0.15,
+  "outro": 0.7,
+  "gap": 0.18,
+  "music": "bounce",
+  "sources": [
+    "NAMRIA (National Mapping and Resource Information Authority, Philippines), 2017 island count: 7,641 islands",
+    "Encyclopaedia Britannica, 'Philippines' (archipelago in the western Pacific; named Las Islas Filipinas after Philip II of Spain by Ruy Lopez de Villalobos, 1543)",
+    "Philippine Statistics Authority, 2024 Census of Population: 112.7 million",
+    "Ethnologue, Philippines: about 175 living languages"
+  ],
+  "lines": [
+    {
+      "text": "Did you know the Philippines isn't one island?"
+    },
+    {
+      "text": "It's over seven thousand,"
+    },
+    {
+      "text": "scattered across the Pacific,"
+    },
+    {
+      "text": "and named after a Spanish king."
+    },
+    {
+      "text": "Over a hundred million people live here,"
+    },
+    {
+      "text": "speaking over a hundred and seventy languages."
+    },
+    {
+      "text": "Not bad for one island.",
+      "gap": 0.2
+    }
+  ]
+}

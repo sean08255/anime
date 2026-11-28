@@ -1,0 +1,39 @@
+{
+  "title": "China Runs on One Clock (Paper Diorama)",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "lead": 0.15,
+  "outro": 1.0,
+  "gap": 0.26,
+  "music": "bounce",
+  "sources": [
+    "Encyclopaedia Britannica / timeanddate.com: China spans about five geographical time zones but uses a single official time, Beijing Time (UTC+8); in far-western Xinjiang, winter sunrise can come close to 10 a.m.",
+    "State Administration of Cultural Heritage of China (2012 survey, reported by Xinhua / BBC): all sections of the Great Wall total about 21,196 km",
+    "NASA: the Great Wall is not visible to the naked eye from low Earth orbit, despite the popular myth",
+    "Encyclopaedia Britannica, 'Four Great Inventions': paper, printing, the compass and gunpowder were invented in China"
+  ],
+  "lines": [
+    {
+      "text": "Did you know China is as wide as five time zones, but the whole country runs on one clock?"
+    },
+    {
+      "text": "So in the far west, the sun can rise close to ten in the morning."
+    },
+    {
+      "text": "The Great Wall, with all its branches, stretches over twenty thousand kilometres."
+    },
+    {
+      "text": "And paper, printing and the compass were all invented here."
+    },
+    {
+      "text": "But here's the twist."
+    },
+    {
+      "text": "Despite the famous myth, you can't see the Great Wall from space with your own eyes."
+    },
+    {
+      "text": "Which country should we visit next? Tell me in the comments.",
+      "gap": 0.2
+    }
+  ]
+}
