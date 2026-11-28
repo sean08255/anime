@@ -1,0 +1,37 @@
+{
+ "duration": 22.228,
+ "voice": "bm_george",
+ "speed": 1.08,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Did you know the Philippines is named after a prince who never even visited?",
+   "start": 0.15,
+   "end": 4.627
+  },
+  {
+   "i": 1,
+   "text": "In fifteen forty-three, a Spanish explorer named some islands after Prince Philip of Spain.",
+   "start": 4.827,
+   "end": 10.525
+  },
+  {
+   "i": 2,
+   "text": "Philip later became king, and the name spread to more than seven thousand islands.",
+   "start": 10.725,
+   "end": 15.535
+  },
+  {
+   "i": 3,
+   "text": "But he never set foot there. Not once.",
+   "start": 15.735,
+   "end": 18.025
+  },
+  {
+   "i": 4,
+   "text": "Want more stories like this? Like and subscribe!",
+   "start": 18.225,
+   "end": 21.108
+  }
+ ]
+}

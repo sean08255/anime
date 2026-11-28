@@ -94,3 +94,16 @@ The owner chose the **Paper Diorama** style for the channel after comparing flat
 - Kit: src/core/dio.js (stage(), room(), F() card cut-outs, D.* drawings, person()/PIP/pipSt(), rig() camera, sticker/badge/bubble/counter/cta)
   and src/core/paper.js (paperize, card textures, overlay). New video = copy a -dio project, new script + data, write src/shots.js.
 - Render: SOFTWARE_GL=1 QS='&res=0.6&aa=0&shadow=1024' FPS=24 node tools/capture.mjs video … (~6 min per 30 s video without a GPU).
+
+## One story per video (current format, from Nov 2026)
+Feedback from the owner: the fact-list videos had too much information at once; they want each video to be fun and engaging,
+and to end with "Want more? Like and subscribe!". So every video is now ONE true story told start to finish:
+hook ("Did you know…?") → setup → what happened → funny/surprising turn → payoff → "Want more stories like this? Like and subscribe!"
+- One sticker on screen at a time; characters react (Pip, comedy beats); no "But here's the twist" filler line.
+- Ending: Pip slaps giant paper LIKE (turns blue) and SUBSCRIBE (turns grey "SUBSCRIBED ✓") buttons, bell rings — likeSub() in src/core/dio.js.
+- Folders: <country>-story (germany, philippines, japan, italy, netherlands, brazil, india, mexico, greece, canada, korea, peru, china,
+  philippines15) + emu-war-story. Stories: Berlin Wall opened by mistake · bayanihan (carrying a house) · train 20 s early · Venice's
+  upside-down forest · tulip mania · Brasília built in <4 years · Taj Mahal · Mexico City's Angel gets new steps · first marathon (legend) ·
+  maple syrup heist · Korean age · who really found Machu Picchu · Great Wall not visible from space · Philippines named after a prince ·
+  the Great Emu War.
+- New video = scaffold from a -dio project (tools: story.sh), write script.json (one story, ~30–38 s, sources!), voice, src/shots.js, QA, render.

@@ -1,0 +1,48 @@
+{
+  "title": "The Great Emu War (Paper Diorama story)",
+  "voice": "am_puck",
+  "speed": 1.06,
+  "lead": 0.1,
+  "outro": 0.8,
+  "gap": 0.22,
+  "music": "bounce",
+  "sources": [
+    "National Archives of Australia / Australian War Memorial / Encyclopaedia Britannica, 'Emu War': in late 1932 about 20,000 emus moved into wheat farms around Campion, Western Australia, damaging crops",
+    "The Minister of Defence sent soldiers of the Royal Australian Artillery under Major G. P. W. Meredith (November–December 1932); the emus scattered into small groups, outran the trucks, and the operation was called off after about a month with limited success",
+    "Emus can run at up to about 50 km/h (Australian Museum)",
+    "Major Meredith reportedly compared the birds to an army, saying a force with their resilience could face any army in the world (widely quoted in histories of the Emu War)"
+  ],
+  "lines": [
+    {
+      "text": "Did you know Australia once sent soldiers to fight birds, and lost?"
+    },
+    {
+      "text": "In nineteen thirty-two, twenty thousand emus stormed into farms in Western Australia,"
+    },
+    {
+      "text": "eating and trampling the farmers' wheat."
+    },
+    {
+      "text": "So the army was called in."
+    },
+    {
+      "text": "But the emus split into small groups, and ran at fifty kilometres an hour."
+    },
+    {
+      "text": "The army trucks couldn't keep up."
+    },
+    {
+      "text": "After about a month, the soldiers simply went home."
+    },
+    {
+      "text": "Their commander even said the emus would make great soldiers."
+    },
+    {
+      "text": "And that's why it's still called the Great Emu War."
+    },
+    {
+      "text": "Want more stories like this? Like and subscribe!",
+      "gap": 0.25
+    }
+  ]
+}

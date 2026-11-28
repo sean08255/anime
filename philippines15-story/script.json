@@ -1,0 +1,21 @@
+{
+  "title": "The Prince Who Never Visited (Paper Diorama story, short)",
+  "voice": "bm_george",
+  "speed": 1.08,
+  "lead": 0.15,
+  "outro": 0.9,
+  "gap": 0.2,
+  "music": "bounce",
+  "sources": [
+    "Encyclopaedia Britannica, 'Philippines' (Ruy López de Villalobos named Leyte and Samar 'Las Islas Filipinas' in 1543 after Prince Philip, later King Philip II of Spain; the name later covered the whole archipelago)",
+    "Britannica, 'Philip II' (king of Spain 1556–1598; never travelled to the Philippines)",
+    "NAMRIA (2017): 7,641 islands"
+  ],
+  "lines": [
+    { "text": "Did you know the Philippines is named after a prince who never even visited?" },
+    { "text": "In fifteen forty-three, a Spanish explorer named some islands after Prince Philip of Spain." },
+    { "text": "Philip later became king, and the name spread to more than seven thousand islands." },
+    { "text": "But he never set foot there. Not once." },
+    { "text": "Want more stories like this? Like and subscribe!", "gap": 0.22 }
+  ]
+}

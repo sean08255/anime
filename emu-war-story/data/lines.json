@@ -1,0 +1,67 @@
+{
+ "duration": 30.072,
+ "voice": "am_puck",
+ "speed": 1.06,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Did you know Australia once sent soldiers to fight birds, and lost?",
+   "start": 0.1,
+   "end": 3.638
+  },
+  {
+   "i": 1,
+   "text": "In nineteen thirty-two, twenty thousand emus stormed into farms in Western Australia,",
+   "start": 3.858,
+   "end": 8.728
+  },
+  {
+   "i": 2,
+   "text": "eating and trampling the farmers' wheat.",
+   "start": 8.948,
+   "end": 10.961
+  },
+  {
+   "i": 3,
+   "text": "So the army was called in.",
+   "start": 11.181,
+   "end": 12.409
+  },
+  {
+   "i": 4,
+   "text": "But the emus split into small groups, and ran at fifty kilometres an hour.",
+   "start": 12.629,
+   "end": 16.462
+  },
+  {
+   "i": 5,
+   "text": "The army trucks couldn't keep up.",
+   "start": 16.682,
+   "end": 18.197
+  },
+  {
+   "i": 6,
+   "text": "After about a month, the soldiers simply went home.",
+   "start": 18.417,
+   "end": 20.763
+  },
+  {
+   "i": 7,
+   "text": "Their commander even said the emus would make great soldiers.",
+   "start": 20.983,
+   "end": 24.076
+  },
+  {
+   "i": 8,
+   "text": "And that's why it's still called the Great Emu War.",
+   "start": 24.296,
+   "end": 26.51
+  },
+  {
+   "i": 9,
+   "text": "Want more stories like this? Like and subscribe!",
+   "start": 26.73,
+   "end": 29.022
+  }
+ ]
+}
