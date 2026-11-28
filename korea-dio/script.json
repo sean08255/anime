@@ -1,0 +1,41 @@
+{
+  "title": "In Korea, Babies Were Born One Year Old (Paper Diorama)",
+  "voice": "af_heart",
+  "speed": 1.05,
+  "lead": 0.15,
+  "outro": 1.0,
+  "gap": 0.26,
+  "music": "bounce",
+  "sources": [
+    "Korea JoongAng Daily / Ministry of Government Legislation (Republic of Korea): under traditional 'Korean age', a newborn counted as one year old and everyone added a year on 1 January; the international age system became standard for legal and administrative use on 28 June 2023",
+    "Encyclopaedia Britannica, 'Hangul': the Korean alphabet was created under King Sejong (1443, promulgated 1446) so ordinary people could learn to read and write",
+    "Korea.net (Korean Culture and Information Service): Hangul Day, 9 October, is a national holiday celebrating the alphabet"
+  ],
+  "lines": [
+    {
+      "text": "Did you know that in South Korea, you used to turn one the day you were born?"
+    },
+    {
+      "text": "Then on New Year's Day, everyone got a year older together."
+    },
+    {
+      "text": "So a baby born in December could be two years old just days later."
+    },
+    {
+      "text": "The country finally switched to the international system in twenty twenty-three."
+    },
+    {
+      "text": "But here's the twist."
+    },
+    {
+      "text": "Korea's alphabet, Hangul, was invented by a king, so everyone could learn to read."
+    },
+    {
+      "text": "And there's a national holiday just to celebrate it."
+    },
+    {
+      "text": "Which country should we visit next? Tell me in the comments.",
+      "gap": 0.2
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "title": "The Great Canadian Maple Syrup Heist (Paper Diorama)",
+  "voice": "am_michael",
+  "speed": 1.03,
+  "lead": 0.15,
+  "outro": 1.0,
+  "gap": 0.26,
+  "music": "bounce",
+  "sources": [
+    "Messager et al. (2016), Nature Communications, 'Estimating the volume and age of water stored in global lakes': Canada holds about 62 percent of the world's lakes, more than the rest of the world combined",
+    "Natural Resources Canada / The Canadian Encyclopedia: Canada has the world's longest coastline, about 243,000 km",
+    "Agriculture and Agri-Food Canada / Québec Maple Syrup Producers: Canada produces roughly three quarters of the world's maple syrup",
+    "CBC News / The Canadian Encyclopedia, 'Great Canadian Maple Syrup Heist': in 2011-2012 thieves stole about 3,000 tonnes of syrup, worth about C$18 million, from the Québec producers' strategic reserve; police later recovered about two thirds of the stolen syrup"
+  ],
+  "lines": [
+    {
+      "text": "Did you know Canada has more lakes than the rest of the world combined?"
+    },
+    {
+      "text": "It also has the longest coastline of any country on Earth,"
+    },
+    {
+      "text": "and it makes about three quarters of the world's maple syrup."
+    },
+    {
+      "text": "But here's the twist."
+    },
+    {
+      "text": "Canada keeps a strategic reserve of maple syrup,"
+    },
+    {
+      "text": "and in twenty twelve, thieves stole millions of dollars' worth of it."
+    },
+    {
+      "text": "Police later got about two thirds of it back."
+    },
+    {
+      "text": "Which country should we visit next? Tell me in the comments.",
+      "gap": 0.2
+    }
+  ]
+}

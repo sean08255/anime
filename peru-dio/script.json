@@ -1,0 +1,41 @@
+{
+  "title": "Machu Picchu Was Built Without Mortar (Paper Diorama)",
+  "voice": "bf_emma",
+  "speed": 1.05,
+  "lead": 0.15,
+  "outro": 1.0,
+  "gap": 0.26,
+  "music": "bounce",
+  "sources": [
+    "Encyclopaedia Britannica, 'Machu Picchu': Inca site built around 1450 high in the Andes; its finest walls are mortarless ashlar masonry, stones cut to fit so tightly that a knife blade cannot be inserted between them",
+    "International Potato Center (CIP), Lima: Peru has more than 3,000 native potato varieties; the potato was first domesticated in the Andes of southern Peru and north-western Bolivia, thousands of years ago",
+    "UNESCO World Heritage, 'Lines and Geoglyphs of Nasca and Palpa': giant ancient drawings in the desert, including a hummingbird, best appreciated from the air"
+  ],
+  "lines": [
+    {
+      "text": "Did you know Machu Picchu was built without any mortar?"
+    },
+    {
+      "text": "Its stones fit so tightly that not even a knife blade can slip between them."
+    },
+    {
+      "text": "It was built by the Inca, around fourteen fifty, high in the Andes mountains."
+    },
+    {
+      "text": "Peru grows more than three thousand kinds of potatoes,"
+    },
+    {
+      "text": "because potatoes were first farmed in these very mountains."
+    },
+    {
+      "text": "But here's the twist."
+    },
+    {
+      "text": "In the desert, there are giant ancient drawings, like a hummingbird, that you can really only see from the sky."
+    },
+    {
+      "text": "Which country should we visit next? Tell me in the comments.",
+      "gap": 0.2
+    }
+  ]
+}
