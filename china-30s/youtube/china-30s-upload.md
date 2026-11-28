@@ -23,7 +23,7 @@ Sources: Encyclopaedia Britannica, timeanddate.com, China's State Administration
 china, great wall, time zones, beijing time, inventions, myth, history, fun facts, paper animation, shorts
 
 ## Script (what the narrator says)
-- China is as wide as five time zones, but the whole country runs on one clock.
+- Did you know China is as wide as five time zones, but the whole country runs on one clock?
 - So in the far west, the sun can rise close to ten in the morning.
 - The Great Wall, with all its branches, stretches over twenty thousand kilometres.
 - And paper, printing and the compass were all invented here.
