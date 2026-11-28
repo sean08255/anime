@@ -1,0 +1,24 @@
+{
+  "title": "Japan's Train Left 20 Seconds Early (Paper Diorama story)",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "lead": 0.15,
+  "outro": 1.0,
+  "gap": 0.22,
+  "music": "bounce",
+  "sources": [
+    "Tsukuba Express (Metropolitan Intercity Railway Company) apology notice, 14 November 2017: the 9:44:40 train left Minami-Nagareyama station at 9:44:20",
+    "BBC News, 'Japanese rail company apologises for train leaving 20 seconds early', 16 November 2017 (no complaints were received)",
+    "The Guardian / NPR coverage, November 2017"
+  ],
+  "lines": [
+    { "text": "Did you know a train in Japan once left twenty seconds early, and it became world news?" },
+    { "text": "In twenty seventeen, a train near Tokyo was supposed to leave at nine forty-four and forty seconds." },
+    { "text": "But the crew didn't check the timetable, and the doors closed at nine forty-four and twenty." },
+    { "text": "Twenty seconds early. Nobody complained." },
+    { "text": "But the railway company still posted an official apology," },
+    { "text": "saying sorry for the severe inconvenience." },
+    { "text": "And people all over the world couldn't believe it." },
+    { "text": "Want more stories like this? Like and subscribe!", "gap": 0.25 }
+  ]
+}

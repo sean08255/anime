@@ -1,0 +1,55 @@
+{
+ "duration": 35.02,
+ "voice": "bm_george",
+ "speed": 1.05,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Did you know a train in Japan once left twenty seconds early, and it became world news?",
+   "start": 0.15,
+   "end": 5.561
+  },
+  {
+   "i": 1,
+   "text": "In twenty seventeen, a train near Tokyo was supposed to leave at nine forty-four and forty seconds.",
+   "start": 5.781,
+   "end": 12.389
+  },
+  {
+   "i": 2,
+   "text": "But the crew didn't check the timetable, and the doors closed at nine forty-four and twenty.",
+   "start": 12.609,
+   "end": 17.987
+  },
+  {
+   "i": 3,
+   "text": "Twenty seconds early. Nobody complained.",
+   "start": 18.207,
+   "end": 20.857
+  },
+  {
+   "i": 4,
+   "text": "But the railway company still posted an official apology,",
+   "start": 21.077,
+   "end": 24.357
+  },
+  {
+   "i": 5,
+   "text": "saying sorry for the severe inconvenience.",
+   "start": 24.787,
+   "end": 27.571
+  },
+  {
+   "i": 6,
+   "text": "And people all over the world couldn't believe it.",
+   "start": 27.791,
+   "end": 30.622
+  },
+  {
+   "i": 7,
+   "text": "Want more stories like this? Like and subscribe!",
+   "start": 30.842,
+   "end": 33.77
+  }
+ ]
+}
