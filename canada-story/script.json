@@ -1,0 +1,24 @@
+{
+  "title": "The Great Maple Syrup Heist (Paper Diorama story)",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "lead": 0.15,
+  "outro": 1.0,
+  "gap": 0.22,
+  "music": "bounce",
+  "sources": [
+    "Federation of Quebec Maple Syrup Producers (QMSP): global strategic reserve in Saint-Louis-de-Blandford, Quebec",
+    "CBC News / BBC: 2011–2012 theft of about 3,000 tonnes (~CA$18.7 million) of syrup; barrels were refilled with water; discovered during a 2012 inventory when an inspector climbing the barrels found one empty",
+    "CBC (2017): ringleader Richard Vallières sentenced to 8 years; about two thirds of the syrup was recovered"
+  ],
+  "lines": [
+    { "text": "Did you know thieves once stole millions of dollars' worth of maple syrup?" },
+    { "text": "Canada keeps a giant reserve of maple syrup, just in case of a bad harvest." },
+    { "text": "In twenty eleven and twenty twelve, thieves quietly drained barrels from a warehouse in Quebec," },
+    { "text": "and refilled some of them with water, so nobody would notice." },
+    { "text": "But during a check, an inspector climbed the barrels, and one wobbled. It was empty." },
+    { "text": "About three thousand tonnes of syrup were gone." },
+    { "text": "Police tracked it down, got about two thirds back, and the ringleader went to prison." },
+    { "text": "Want more stories like this? Like and subscribe!", "gap": 0.25 }
+  ]
+}

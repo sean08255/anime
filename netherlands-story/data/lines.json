@@ -1,0 +1,55 @@
+{
+ "duration": 38.004,
+ "voice": "bm_george",
+ "speed": 1.05,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Did you know a single tulip bulb once cost as much as a house?",
+   "start": 0.15,
+   "end": 4.073
+  },
+  {
+   "i": 1,
+   "text": "In the sixteen-thirties, tulips were the hottest thing in the Netherlands.",
+   "start": 4.293,
+   "end": 8.073
+  },
+  {
+   "i": 2,
+   "text": "The rarest ones, with flame-striped petals, were worth a fortune.",
+   "start": 8.293,
+   "end": 12.228
+  },
+  {
+   "i": 3,
+   "text": "People even bought bulbs that were still in the ground, hoping to sell them for more.",
+   "start": 12.448,
+   "end": 16.982
+  },
+  {
+   "i": 4,
+   "text": "At the peak, one rare bulb was worth about as much as a fine house in Amsterdam.",
+   "start": 17.202,
+   "end": 22.486
+  },
+  {
+   "i": 5,
+   "text": "Then, in February sixteen thirty-seven, buyers suddenly stopped showing up.",
+   "start": 22.706,
+   "end": 27.31
+  },
+  {
+   "i": 6,
+   "text": "Prices crashed almost overnight, and many traders were left holding very expensive flowers.",
+   "start": 27.53,
+   "end": 33.606
+  },
+  {
+   "i": 7,
+   "text": "Want more stories like this? Like and subscribe!",
+   "start": 33.826,
+   "end": 36.754
+  }
+ ]
+}

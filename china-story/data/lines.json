@@ -1,0 +1,55 @@
+{
+ "duration": 37.691,
+ "voice": "bm_george",
+ "speed": 1.05,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Did you know China's first astronaut looked for the Great Wall from space, and couldn't find it?",
+   "start": 0.15,
+   "end": 5.601
+  },
+  {
+   "i": 1,
+   "text": "For years, people said the Great Wall was the only human-made thing you could see from space.",
+   "start": 5.821,
+   "end": 11.421
+  },
+  {
+   "i": 2,
+   "text": "It's over twenty thousand kilometres long, so it sounded believable.",
+   "start": 11.641,
+   "end": 15.645
+  },
+  {
+   "i": 3,
+   "text": "In two thousand and three, Yang Liwei blasted off as China's first astronaut.",
+   "start": 15.865,
+   "end": 21.153
+  },
+  {
+   "i": 4,
+   "text": "He looked down at his own country, searching for the Wall.",
+   "start": 21.373,
+   "end": 24.474
+  },
+  {
+   "i": 5,
+   "text": "Back on Earth, he said: I didn't see it.",
+   "start": 24.694,
+   "end": 27.137
+  },
+  {
+   "i": 6,
+   "text": "The Wall is very long, but only a few metres wide, and the same colour as the land around it.",
+   "start": 27.357,
+   "end": 33.293
+  },
+  {
+   "i": 7,
+   "text": "Want more stories like this? Like and subscribe!",
+   "start": 33.513,
+   "end": 36.441
+  }
+ ]
+}

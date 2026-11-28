@@ -1,0 +1,55 @@
+{
+ "duration": 38.469,
+ "voice": "bm_george",
+ "speed": 1.05,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Did you know the marathon is named after a legendary run, and the runner didn't survive it?",
+   "start": 0.15,
+   "end": 5.616
+  },
+  {
+   "i": 1,
+   "text": "In four ninety BC, the Greeks beat a huge Persian army near the town of Marathon.",
+   "start": 5.836,
+   "end": 11.242
+  },
+  {
+   "i": 2,
+   "text": "Legend says a messenger named Pheidippides was sent to carry the good news to Athens.",
+   "start": 11.462,
+   "end": 17.477
+  },
+  {
+   "i": 3,
+   "text": "He ran about forty kilometres, without stopping.",
+   "start": 17.697,
+   "end": 20.74
+  },
+  {
+   "i": 4,
+   "text": "He burst into the city and shouted one word: Victory!",
+   "start": 20.96,
+   "end": 24.442
+  },
+  {
+   "i": 5,
+   "text": "Then, the story goes, he collapsed from exhaustion.",
+   "start": 24.662,
+   "end": 27.771
+  },
+  {
+   "i": 6,
+   "text": "Over two thousand years later, the first modern Olympics turned his run into a race: the marathon.",
+   "start": 27.991,
+   "end": 34.071
+  },
+  {
+   "i": 7,
+   "text": "Want more stories like this? Like and subscribe!",
+   "start": 34.291,
+   "end": 37.219
+  }
+ ]
+}

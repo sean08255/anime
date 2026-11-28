@@ -1,0 +1,24 @@
+{
+  "title": "Tulip Mania: The Flower That Cost a House (Paper Diorama story)",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "lead": 0.15,
+  "outro": 1.0,
+  "gap": 0.22,
+  "music": "bounce",
+  "sources": [
+    "Encyclopaedia Britannica, 'Tulip mania' (Dutch tulip craze of the 1630s; prices collapsed in February 1637)",
+    "Anne Goldgar, Tulipmania: Money, Honor, and Knowledge in the Dutch Golden Age (2007) — bulbs traded by contract while still in the ground; the most prized were 'broken' flame-striped tulips",
+    "Rijksmuseum / Haarlem accounts: a Semper Augustus bulb was valued at the price of a fine Amsterdam canal house"
+  ],
+  "lines": [
+    { "text": "Did you know a single tulip bulb once cost as much as a house?" },
+    { "text": "In the sixteen-thirties, tulips were the hottest thing in the Netherlands." },
+    { "text": "The rarest ones, with flame-striped petals, were worth a fortune." },
+    { "text": "People even bought bulbs that were still in the ground, hoping to sell them for more." },
+    { "text": "At the peak, one rare bulb was worth about as much as a fine house in Amsterdam." },
+    { "text": "Then, in February sixteen thirty-seven, buyers suddenly stopped showing up." },
+    { "text": "Prices crashed almost overnight, and many traders were left holding very expensive flowers." },
+    { "text": "Want more stories like this? Like and subscribe!", "gap": 0.25 }
+  ]
+}

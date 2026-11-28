@@ -1,0 +1,24 @@
+{
+  "title": "The Emperor Who Built the Taj Mahal (Paper Diorama story)",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "lead": 0.15,
+  "outro": 1.0,
+  "gap": 0.22,
+  "music": "bed",
+  "sources": [
+    "Encyclopaedia Britannica, 'Taj Mahal' (built by Shah Jahan in memory of his wife Mumtaz Mahal, who died in 1631; about 20,000 workers; main work c. 1632–1648, complex finished c. 1653)",
+    "UNESCO World Heritage, 'Taj Mahal' (white marble; elephants are traditionally said to have hauled materials)",
+    "Britannica, 'Shah Jahan' (deposed by his son Aurangzeb in 1658 and confined in Agra Fort until his death in 1666; buried beside Mumtaz Mahal in the Taj Mahal)"
+  ],
+  "lines": [
+    { "text": "Did you know the Taj Mahal was built because an emperor couldn't stop missing his wife?" },
+    { "text": "Emperor Shah Jahan loved his wife, Mumtaz Mahal, deeply." },
+    { "text": "When she died in sixteen thirty-one, he decided to build her the most beautiful tomb in the world." },
+    { "text": "Around twenty thousand workers spent about twenty years on it, and elephants hauled the white marble." },
+    { "text": "But years later, his own son took the throne and locked him up in a fort." },
+    { "text": "From his window, he could still see the Taj Mahal across the river." },
+    { "text": "And today, he rests right beside her, inside it." },
+    { "text": "Want more stories like this? Like and subscribe!", "gap": 0.25 }
+  ]
+}

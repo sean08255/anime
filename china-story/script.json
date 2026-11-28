@@ -1,0 +1,24 @@
+{
+  "title": "China's First Astronaut Couldn't See the Great Wall (Paper Diorama story)",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "lead": 0.15,
+  "outro": 1.0,
+  "gap": 0.22,
+  "music": "bounce",
+  "sources": [
+    "Xinhua / China Daily (Oct 2003): after Shenzhou 5, Yang Liwei said he did not see the Great Wall from orbit",
+    "NASA, 'Great Wall of China' (not visible to the naked eye from low Earth orbit; narrow and similar in colour to its surroundings)",
+    "State Administration of Cultural Heritage (2012): the Great Wall with all its branches measures 21,196 km"
+  ],
+  "lines": [
+    { "text": "Did you know China's first astronaut looked for the Great Wall from space, and couldn't find it?" },
+    { "text": "For years, people said the Great Wall was the only human-made thing you could see from space." },
+    { "text": "It's over twenty thousand kilometres long, so it sounded believable." },
+    { "text": "In two thousand and three, Yang Liwei blasted off as China's first astronaut." },
+    { "text": "He looked down at his own country, searching for the Wall." },
+    { "text": "Back on Earth, he said: I didn't see it." },
+    { "text": "The Wall is very long, but only a few metres wide, and the same colour as the land around it." },
+    { "text": "Want more stories like this? Like and subscribe!", "gap": 0.25 }
+  ]
+}

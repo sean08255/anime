@@ -1,0 +1,61 @@
+{
+ "duration": 36.9,
+ "voice": "bm_george",
+ "speed": 1.05,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Did you know the Berlin Wall opened because of a mistake?",
+   "start": 0.15,
+   "end": 3.674
+  },
+  {
+   "i": 1,
+   "text": "In nineteen eighty-nine, East Germany planned to let its people travel more freely, starting the next day.",
+   "start": 3.894,
+   "end": 10.165
+  },
+  {
+   "i": 2,
+   "text": "But the official who announced it on live TV hadn't been told the details.",
+   "start": 10.385,
+   "end": 15.14
+  },
+  {
+   "i": 3,
+   "text": "A reporter asked: when does it start?",
+   "start": 15.36,
+   "end": 17.736
+  },
+  {
+   "i": 4,
+   "text": "He shuffled his papers and said: immediately, without delay.",
+   "start": 17.956,
+   "end": 21.892
+  },
+  {
+   "i": 5,
+   "text": "That night, thousands of people rushed to the Wall.",
+   "start": 22.111,
+   "end": 24.801
+  },
+  {
+   "i": 6,
+   "text": "The guards had no orders, so in the end, they just opened the gates.",
+   "start": 25.021,
+   "end": 29.136
+  },
+  {
+   "i": 7,
+   "text": "Strangers hugged and danced on top of the Wall.",
+   "start": 29.356,
+   "end": 32.502
+  },
+  {
+   "i": 8,
+   "text": "Want more stories like this? Like and subscribe!",
+   "start": 32.722,
+   "end": 35.65
+  }
+ ]
+}

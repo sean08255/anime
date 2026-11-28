@@ -1,0 +1,24 @@
+{
+  "title": "The Monument That Keeps Getting New Steps (Paper Diorama story)",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "lead": 0.15,
+  "outro": 1.0,
+  "gap": 0.22,
+  "music": "bounce",
+  "sources": [
+    "NASA Earth Observatory / Chaussard et al. (2021, JGR): parts of Mexico City subside up to ~50 cm per year, caused by groundwater extraction from the clay of the old lake bed",
+    "Encyclopaedia Britannica, 'Mexico City' (built on the bed of Lake Texcoco)",
+    "Government of Mexico City / widely reported: the Angel of Independence (1910) sits on deep piles; as the surrounding ground sank, 14 steps were added to its base"
+  ],
+  "lines": [
+    { "text": "Did you know a monument in Mexico City keeps getting new steps, because the city around it is sinking?" },
+    { "text": "Mexico City was built on top of an old lake, full of soft, wet clay." },
+    { "text": "As the city pumps water out from underground, the clay squeezes like a sponge," },
+    { "text": "and in some places the ground drops up to half a metre a year." },
+    { "text": "But the Angel of Independence stands on deep foundations, so it barely moves." },
+    { "text": "As the streets sank around it, builders had to add fourteen new steps to reach its base." },
+    { "text": "So the monument isn't growing. The whole city is going down." },
+    { "text": "Want more stories like this? Like and subscribe!", "gap": 0.25 }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "The Berlin Wall Fell Because of a Mistake (Paper Diorama story)",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "lead": 0.15,
+  "outro": 1.0,
+  "gap": 0.22,
+  "music": "bounce",
+  "sources": [
+    "Britannica, 'Berlin Wall' (opened on the night of 9 November 1989)",
+    "Chronik der Mauer / Federal Agency for Civic Education (bpb): Günter Schabowski's press conference, 9 Nov 1989 — asked when the new travel rules applied, he read 'immediately, without delay' (sofort, unverzüglich); the rule was meant to start the next day",
+    "Bornholmer Straße crossing: Lt. Col. Harald Jäger opened the gate around 11:30 pm without orders (Berlin Wall Memorial)"
+  ],
+  "lines": [
+    { "text": "Did you know the Berlin Wall opened because of a mistake?" },
+    { "text": "In nineteen eighty-nine, East Germany planned to let its people travel more freely, starting the next day." },
+    { "text": "But the official who announced it on live TV hadn't been told the details." },
+    { "text": "A reporter asked: when does it start?" },
+    { "text": "He shuffled his papers and said: immediately, without delay." },
+    { "text": "That night, thousands of people rushed to the Wall." },
+    { "text": "The guards had no orders, so in the end, they just opened the gates." },
+    { "text": "Strangers hugged and danced on top of the Wall." },
+    { "text": "Want more stories like this? Like and subscribe!", "gap": 0.25 }
+  ]
+}

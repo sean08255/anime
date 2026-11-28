@@ -1,0 +1,24 @@
+{
+  "title": "In Korea, Babies Were Born 1 Year Old (Paper Diorama story)",
+  "voice": "af_heart",
+  "speed": 1.05,
+  "lead": 0.15,
+  "outro": 1.0,
+  "gap": 0.22,
+  "music": "bounce",
+  "sources": [
+    "Ministry of Government Legislation, Republic of Korea: from 28 June 2023 the international age system is the standard for laws and official documents",
+    "BBC News / AP (June 2023): under 'Korean age' people were one at birth and everyone added a year on 1 January; South Koreans 'became younger' by one or two years",
+    "Korea also used a 'year age' (current year minus birth year) for some laws, so people could have three different ages"
+  ],
+  "lines": [
+    { "text": "Did you know that in South Korea, babies used to turn one year old the day they were born?" },
+    { "text": "Under the traditional Korean age system, you started life at age one." },
+    { "text": "And on New Year's Day, everyone in the country got one year older, all at once." },
+    { "text": "So a baby born on December thirty-first turned two the very next day." },
+    { "text": "Many Koreans even had three different ages, depending on who was asking." },
+    { "text": "In twenty twenty-three, the country officially switched to the international system." },
+    { "text": "Overnight, millions of people got one or two years younger." },
+    { "text": "Want more stories like this? Like and subscribe!", "gap": 0.25 }
+  ]
+}

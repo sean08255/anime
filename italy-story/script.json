@@ -1,0 +1,24 @@
+{
+  "title": "Venice Stands on an Upside-Down Forest (Paper Diorama story)",
+  "voice": "bm_george",
+  "speed": 1.05,
+  "lead": 0.15,
+  "outro": 1.0,
+  "gap": 0.22,
+  "music": "bounce",
+  "sources": [
+    "Encyclopaedia Britannica, 'Venice' (built on islands in a lagoon; foundations of wooden piles driven into the mud)",
+    "Università di Padova / Ca' Foscari studies on Venice's foundations: millions of larch, oak and alder piles; under the water-logged mud there is little oxygen, so wood-rotting fungi can't survive and the piles have lasted for centuries",
+    "Basilica di Santa Maria della Salute: built on about 1.1 million wooden piles (17th century)"
+  ],
+  "lines": [
+    { "text": "Did you know the city of Venice stands on an upside-down forest?" },
+    { "text": "Over a thousand years ago, people fleeing invaders built homes on muddy islands in a lagoon." },
+    { "text": "But mud is too soft to hold up stone buildings." },
+    { "text": "So they cut down huge numbers of trees, and hammered the logs straight down into the mud." },
+    { "text": "One church alone stands on more than a million wooden posts." },
+    { "text": "And here's the clever part: deep in the wet mud there's almost no oxygen, so the wood doesn't rot." },
+    { "text": "Centuries later, most of those posts are still holding Venice up." },
+    { "text": "Want more stories like this? Like and subscribe!", "gap": 0.25 }
+  ]
+}

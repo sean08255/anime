@@ -1,0 +1,55 @@
+{
+ "duration": 33.605,
+ "voice": "bf_emma",
+ "speed": 1.05,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Did you know the explorer who discovered Machu Picchu was led there by a local farmer?",
+   "start": 0.15,
+   "end": 4.454
+  },
+  {
+   "i": 1,
+   "text": "In nineteen eleven, an American explorer named Hiram Bingham was searching the Andes for a lost Inca city.",
+   "start": 4.674,
+   "end": 10.286
+  },
+  {
+   "i": 2,
+   "text": "A farmer told him about ruins on a mountain, and for a little money, agreed to show him the way.",
+   "start": 10.506,
+   "end": 15.395
+  },
+  {
+   "i": 3,
+   "text": "They climbed a steep, slippery slope through the jungle.",
+   "start": 15.615,
+   "end": 17.995
+  },
+  {
+   "i": 4,
+   "text": "Near the top, a local boy led him to the ruins.",
+   "start": 18.215,
+   "end": 20.738
+  },
+  {
+   "i": 5,
+   "text": "And families were already living there, farming the old Inca terraces.",
+   "start": 20.958,
+   "end": 24.674
+  },
+  {
+   "i": 6,
+   "text": "Bingham made Machu Picchu famous around the world, but the locals had known about it all along.",
+   "start": 24.894,
+   "end": 29.708
+  },
+  {
+   "i": 7,
+   "text": "Want more stories like this? Like and subscribe!",
+   "start": 29.928,
+   "end": 32.355
+  }
+ ]
+}

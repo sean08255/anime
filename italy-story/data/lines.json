@@ -1,0 +1,55 @@
+{
+ "duration": 37.853,
+ "voice": "bm_george",
+ "speed": 1.05,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Did you know the city of Venice stands on an upside-down forest?",
+   "start": 0.15,
+   "end": 3.997
+  },
+  {
+   "i": 1,
+   "text": "Over a thousand years ago, people fleeing invaders built homes on muddy islands in a lagoon.",
+   "start": 4.217,
+   "end": 10.212
+  },
+  {
+   "i": 2,
+   "text": "But mud is too soft to hold up stone buildings.",
+   "start": 10.432,
+   "end": 13.449
+  },
+  {
+   "i": 3,
+   "text": "So they cut down huge numbers of trees, and hammered the logs straight down into the mud.",
+   "start": 13.669,
+   "end": 18.912
+  },
+  {
+   "i": 4,
+   "text": "One church alone stands on more than a million wooden posts.",
+   "start": 19.132,
+   "end": 23.052
+  },
+  {
+   "i": 5,
+   "text": "And here's the clever part: deep in the wet mud there's almost no oxygen, so the wood doesn't rot.",
+   "start": 23.272,
+   "end": 29.196
+  },
+  {
+   "i": 6,
+   "text": "Centuries later, most of those posts are still holding Venice up.",
+   "start": 29.416,
+   "end": 33.455
+  },
+  {
+   "i": 7,
+   "text": "Want more stories like this? Like and subscribe!",
+   "start": 33.675,
+   "end": 36.603
+  }
+ ]
+}

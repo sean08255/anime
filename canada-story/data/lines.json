@@ -1,0 +1,55 @@
+{
+ "duration": 37.767,
+ "voice": "bm_george",
+ "speed": 1.05,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Did you know thieves once stole millions of dollars' worth of maple syrup?",
+   "start": 0.15,
+   "end": 4.848
+  },
+  {
+   "i": 1,
+   "text": "Canada keeps a giant reserve of maple syrup, just in case of a bad harvest.",
+   "start": 5.068,
+   "end": 10.292
+  },
+  {
+   "i": 2,
+   "text": "In twenty eleven and twenty twelve, thieves quietly drained barrels from a warehouse in Quebec,",
+   "start": 10.512,
+   "end": 16.122
+  },
+  {
+   "i": 3,
+   "text": "and refilled some of them with water, so nobody would notice.",
+   "start": 16.652,
+   "end": 20.236
+  },
+  {
+   "i": 4,
+   "text": "But during a check, an inspector climbed the barrels, and one wobbled. It was empty.",
+   "start": 20.456,
+   "end": 25.441
+  },
+  {
+   "i": 5,
+   "text": "About three thousand tonnes of syrup were gone.",
+   "start": 25.661,
+   "end": 28.365
+  },
+  {
+   "i": 6,
+   "text": "Police tracked it down, got about two thirds back, and the ringleader went to prison.",
+   "start": 28.585,
+   "end": 33.369
+  },
+  {
+   "i": 7,
+   "text": "Want more stories like this? Like and subscribe!",
+   "start": 33.589,
+   "end": 36.517
+  }
+ ]
+}
