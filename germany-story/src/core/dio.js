@@ -128,7 +128,7 @@ export function rig(E) {
 // ── 2D paper overlays (draw after blit) ──
 const slipPath = (w, h, seed) => { ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2); for (let x = -w / 2; x <= w / 2; x += 18) ctx.lineTo(x, -h / 2 + (rnd(x * 0.37 + seed) - 0.5) * 7); for (let yy = -h / 2; yy <= h / 2; yy += 16) ctx.lineTo(w / 2 + (rnd(yy * 0.53 + w) - 0.5) * 7, yy); for (let x = w / 2; x >= -w / 2; x -= 18) ctx.lineTo(x, h / 2 + (rnd(x * 0.71 + h) - 0.5) * 7); ctx.closePath(); };
 /** torn cream paper slip with a coloured edge tab and a gold pin. s = scale (0..1+), x defaults to centre */
-export function sticker(text, y, s, col = '#B8322D', size = 96, rot = -0.04, x = 540) {
+export function sticker(text, y, s, col = '#B8322D', size = 96, rot = -0.04, x = 540) { if (window.NO_OVERLAY) return;
   if (s <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); size *= 1.05; ctx.font = `700 ${size}px Caladea`; ctx.letterSpacing = '0px';
   const fit = Math.min(1, 960 / (ctx.measureText(text).width + 90)); ctx.scale(fit, fit);
   const w = ctx.measureText(text).width + 90, h = size * 1.45;
@@ -139,14 +139,14 @@ export function sticker(text, y, s, col = '#B8322D', size = 96, rot = -0.04, x =
   ctx.restore();
 }
 /** gold card ribbon (dates, numbers) */
-export function badge(text, x, y, s, size = 100, col = '#E2B33C', fg = '#3E2C1E') {
+export function badge(text, x, y, s, size = 100, col = '#E2B33C', fg = '#3E2C1E') { if (window.NO_OVERLAY) return;
   if (s <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.font = `700 ${size}px Caladea`; const w = ctx.measureText(text).width + 90, h = size * 1.4;
   ctx.save(); ctx.shadowColor = 'rgba(50,25,8,0.45)'; ctx.shadowBlur = 18; ctx.shadowOffsetX = 7; ctx.shadowOffsetY = 11; ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-w / 2 - 40, -h / 2); ctx.lineTo(w / 2 + 40, -h / 2); ctx.lineTo(w / 2 + 10, 0); ctx.lineTo(w / 2 + 40, h / 2); ctx.lineTo(-w / 2 - 40, h / 2); ctx.lineTo(-w / 2 - 10, 0); ctx.closePath(); ctx.fill(); ctx.restore();
   ctx.save(); ctx.clip(); ctx.fillStyle = ctx.createPattern(PA.fibre(), 'repeat'); ctx.fillRect(-w, -h, w * 2, h * 2); ctx.restore();
   ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, 6); ctx.restore();
 }
 /** speech bubble with 1–2 lines (second line red). tail points to (tx, ty) relative offset */
-export function bubble(l1, l2, x, y, s, tail = [-150, 190], size = 58) {
+export function bubble(l1, l2, x, y, s, tail = [-150, 190], size = 58) { if (window.NO_OVERLAY) return;
   if (s <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.font = `700 ${size}px Caladea`; const w = Math.max(ctx.measureText(l1).width, l2 ? ctx.measureText(l2).width : 0) + 100, h = l2 ? size * 2.9 : size * 1.8;
   ctx.save(); ctx.shadowColor = 'rgba(50,25,8,0.4)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 10; ctx.fillStyle = PA.CREAM; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 40); ctx.moveTo(tail[0] * 0.5, h / 2 - 2); ctx.lineTo(tail[0], tail[1]); ctx.lineTo(tail[0] * 0.5 + 90, h / 2 - 2); ctx.fill(); ctx.restore();
   ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; if (l2) { ctx.fillText(l1, 0, -size * 0.62); ctx.fillStyle = '#B8322D'; ctx.fillText(l2, 0, size * 0.66); } else ctx.fillText(l1, 0, 4); ctx.restore();
