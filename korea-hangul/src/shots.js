@@ -128,8 +128,8 @@ export function buildShots(E) {
       const walk = clamp((t - rw) / 1.0), land = al - 0.1, fall = clamp((t - land + 0.45) / 0.45);
       pPip.group.visible = true; pPip.at(lerp(-2.0, -0.7, eo(walk)), 0, 0.8);
       const shocked = t > land; pPip.set(pipSt(t, shocked ? (t > or ? 'laugh' : 'shock') : 'happy', { legs: walk < 1 ? 'walk' : shocked && t < land + 0.4 ? 'jump' : 'stand', phase: t * 7, armL: shocked ? [160, 40] : [20, 0], look: shocked ? [0.6, -0.2] : [0, 0], sweat: shocked && t < or ? 1 : 0 }));
-      bigG.visible = fall > 0; bigG.position.set(0.7, lerp(9, 0.8, fall * fall), -0.4); bigG.rotation.z = (1 - fall) * 0.8;
-      const b = beat(t, d, [[rw, V3(-0.3, 1.8, 7.4), V3(0, 1.9, 6.4), V3(0, 1.6, -1)], [land, V3(0.0, 1.5, 5.6), V3(0.0, 1.5, 5.0), V3(0.0, 1.2, 0.2), null, LOOKS.close]]);
+      bigG.visible = fall > 0; bigG.position.set(0.6, lerp(9, 0.8, fall * fall), -1.3); bigG.rotation.z = (1 - fall) * 0.8;
+      const b = beat(t, d, [[rw, V3(-0.3, 1.8, 7.4), V3(0, 1.9, 6.4), V3(0, 1.6, -1)], [land, V3(-0.1, 1.6, 6.4), V3(-0.1, 1.6, 5.8), V3(-0.1, 1.2, 0.0), null, LOOKS.close]]);
       run(P.scene, pAll, b); if (t > land && t < land + 0.35) window.SHAKE = 10;
       blit();
       if (b.i === 0) BIG('A KING?', pop(t, rw + 0.15), INK, 280, 140); else if (t < or) BIG('A WHOLE ALPHABET?!', pop(t, land), '#B8322D', 280, 105); else BIG('FOR EVERYONE!', pop(t, or), '#2E7D4A', 280, 130);
