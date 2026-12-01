@@ -107,9 +107,28 @@ def chug(d=2.0, **_):
 def stampit(**_):
     t = tt(0.18); x = np.sin(2 * np.pi * 95 * t) * env(len(t), 0.001, 10) + bp(noise(0.18), 1500, 5000) * env(len(t), 0.001, 14) * 0.6; return x * 0.9
 
-FX = dict(ding=ding, chirp=chirp, chug=chug, stamp=stampit, inhale=inhale, heartbeat=heartbeat, whoosh=whoosh, slide=slide, pop=pop, plop=plop, gulp=gulp, boing=boing, bubbles=bubbles, sizzle=sizzle,
+def crowd(d=2.0, **_):
+    n = bp(noise(d), 250, 1800); t = tt(d); m = 0.6 + 0.4 * np.sin(2 * np.pi * 1.3 * t) * np.sin(2 * np.pi * 0.37 * t)
+    return n * m * env(len(t), 0.25, 1.5) * 0.6
+def cheer(d=2.0, **_):
+    t = tt(d); n = bp(noise(d), 500, 4200) * env(len(t), 0.15, 1.2)
+    wh = sum(np.sin(2 * np.pi * (500 + 300 * rng.random()) * t * (1 + 0.5 * t)) * np.exp(-((t - rng.random() * d * 0.7) ** 2) / 0.02) for _ in range(6)) * 0.15
+    return n + wh
+def typewriter(d=1.5, **_):
+    out = np.zeros(int(d * SR))
+    for k in range(int(d * 9)):
+        i = int((k / 9 + rng.random() * 0.03) * SR)
+        c = hp(noise(0.025), 2000) * env(int(0.025 * SR), 0.0005, 20)
+        out[i:i + len(c)] += c[:max(0, len(out) - i)]
+    return out
+def flash(**_):
+    t = tt(0.25); return (hp(noise(0.25), 3000) * env(len(t), 0.001, 25) + np.sin(2 * np.pi * (3000 + 4000 * t) * t) * env(len(t), 0.01, 8) * 0.2)
+def honk(**_):
+    t = tt(0.32); x = (np.sign(np.sin(2 * np.pi * 400 * t)) + np.sign(np.sin(2 * np.pi * 500 * t))) * env(len(t), 0.01, 3)
+    return lp(x, 2200) * 0.5
+FX = dict(crowd=crowd, cheer=cheer, typewriter=typewriter, flash=flash, honk=honk, ding=ding, chirp=chirp, chug=chug, stamp=stampit, inhale=inhale, heartbeat=heartbeat, whoosh=whoosh, slide=slide, pop=pop, plop=plop, gulp=gulp, boing=boing, bubbles=bubbles, sizzle=sizzle,
           sparkle=sparkle, thud=thud, slam=slam, tock=tock, zip=zip_, alarm=alarm)
-LEVEL = dict(ding=-17, chirp=-19, chug=-20, stamp=-12, inhale=-15, heartbeat=-8, whoosh=-17, slide=-19, pop=-14, plop=-15, gulp=-11, boing=-15, bubbles=-21, sizzle=-18, sparkle=-17,
+LEVEL = dict(crowd=-19, cheer=-13, typewriter=-17, flash=-16, honk=-16, ding=-17, chirp=-19, chug=-20, stamp=-12, inhale=-15, heartbeat=-8, whoosh=-17, slide=-19, pop=-14, plop=-15, gulp=-11, boing=-15, bubbles=-21, sizzle=-18, sparkle=-17,
              thud=-11, slam=-9, tock=-18, zip=-14, alarm=-17)
 
 
