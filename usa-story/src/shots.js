@@ -53,7 +53,7 @@ export function buildShots(E) {
     const brows = [-1, 1].map((k) => { const b = box(0.12, 0.025, 0.02, '#1E1612', k * 0.13, 0.17, 0.35, head); return b; });
     if (plush) { box(0.34, 0.12, 0.06, '#D2312E', 0, 1.0, 0.42, g); sph(0.06, '#D2312E', 0, 1.0, 0.46, g); }
     g.scale.setScalar(s);
-    return { g, head, eyes, brows, set(mood = 'sad', t = 0) { const sad = mood === 'sad'; this.brows.forEach((b, i) => { b.rotation.z = (i ? -1 : 1) * (sad ? 0.4 : -0.25); b.position.y = sad ? 0.17 : 0.2; }); const bl = blink(t, 1.7); this.eyes.forEach((e) => (e.scale.y = bl ? 0.15 : 1)); this.head.rotation.z = sad ? Math.sin(t * 1.3) * 0.08 - 0.12 : Math.sin(t * 4) * 0.12; this.head.rotation.x = sad ? 0.18 : -0.05; return this; } };
+    return { g, head, eyes, brows, set(mood = 'sad', t = 0) { const sad = mood === 'sad'; this.brows.forEach((b, i) => { b.rotation.z = (i ? -1 : 1) * (sad ? 0.4 : 0.12); b.position.y = sad ? 0.17 : 0.2; }); const bl = blink(t, 1.7); this.eyes.forEach((e) => (e.scale.y = bl ? 0.15 : 1)); this.head.rotation.z = sad ? Math.sin(t * 1.3) * 0.08 - 0.12 : Math.sin(t * 4) * 0.12; this.head.rotation.x = sad ? 0.18 : -0.05; return this; } };
   };
   const faceTo = (obj, b, amt = 0.8) => { const c = b.from.clone().lerp(b.to, b.k), p = new THREE.Vector3(); obj.getWorldPosition(p); obj.rotation.y = Math.atan2(c.x - p.x, c.z - p.z) * amt; };
   const beat = (t, end, list) => { let i = 0; while (i < list.length - 1 && t >= list[i + 1][0]) i++; const [s0, from, to, at, at2, look, focus] = list[i], s1 = i < list.length - 1 ? list[i + 1][0] : end; window.BEAT_LT = t - s0; window.BEAT_I = i; return { k: eio(clamp((t - s0) / Math.max(0.3, s1 - s0))), i, from, to, at, at2, look, focus }; };
