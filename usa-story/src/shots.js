@@ -228,9 +228,9 @@ export function buildShots(E) {
   { const st = cut(5), ca = Wd('cartoonist', 5), dr = Wd('drew', 5), wh = Wd('whole', 5);
     add({ id: 'S06', at: st, note: 'beat 1: the cartoonist, pencil scribbling, at his lamp-lit desk; beat 2: overhead close, the cartoon is revealed stroke by stroke; beat 3: a newspaper SPINS onto the screen: PRESIDENT SPARES BEAR!, readers in the street hold up papers', draw(lt, d, t, blit) {
       if (t < wh - 0.15) {
-        artist.group.visible = true; artist.at(0, 0, -2.75); artist.set({ mood: 'happy', armR: [110 + Math.sin(t * 22) * 12, -30 + Math.cos(t * 22) * 15], holdR: PENCIL, v: 'p', look: [0, 0.6], blink: blink(t) });
-        const rev = clamp((t - dr + 0.1) / 1.0); cover.visible = rev < 1; cover.rotation.copy(draw.rotation); const cw = 1.42 * (1 - rev); cover.scale.set(Math.max(0.001, cw), 1.04, 1); cover.position.copy(draw.position); cover.position.x = 0.71 - cw / 2; cover.position.y += 0.004; cover.position.z += 0.004;
-        const b = beat(t, wh - 0.15, [[st, V3(0.3, 1.9, 2.4), V3(0.1, 1.9, 2.0), V3(0, 1.5, -2.2), null, LOOKS.close], [dr - 0.1, V3(0, 2.5, -0.9), V3(0, 2.4, -1.05), V3(0, 1.19, -1.92), null, LOOKS.close, 1.4]]);
+        artist.group.visible = true; artist.at(1.2, 0, -1.05); artist.set({ mood: 'happy', armR: [100 + Math.sin(t * 22) * 12, -20 + Math.cos(t * 22) * 15], holdR: PENCIL, v: 'p', flip: false, look: [-0.6, 0.4], blink: blink(t) });
+        const rev = clamp((t - dr + 0.1) / 0.6); cover.visible = rev < 1; cover.rotation.copy(draw.rotation); const cw = 1.42 * (1 - rev); cover.scale.set(Math.max(0.001, cw), 1.04, 1); cover.position.copy(draw.position); cover.position.x = 0.71 - cw / 2; cover.position.y += 0.004; cover.position.z += 0.004;
+        const b = beat(t, wh - 0.15, [[st, V3(-0.5, 2.0, 3.4), V3(-0.3, 1.95, 2.9), V3(0.5, 1.4, -1.6), null, LOOKS.close], [dr - 0.1, V3(0, 2.75, -0.2), V3(0, 2.65, -0.45), V3(0, 1.19, -1.92), null, LOOKS.close, 2.0]]);
         run(C.scene, [artist], b);
         blit();
         if (b.i === 0) BIG('A CARTOONIST', pop(t, ca - 0.1), INK, 280, 120); else BIG('DREW IT!', pop(t, dr - 0.1), '#B8322D', 1640, 130);
