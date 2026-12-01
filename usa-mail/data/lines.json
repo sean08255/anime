@@ -1,0 +1,61 @@
+{
+ "duration": 40.14,
+ "voice": "elevenlabs:Mike",
+ "speed": 1.05,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Did you know a little girl in America was once sent by mail?",
+   "start": 0.18,
+   "end": 3.615
+  },
+  {
+   "i": 1,
+   "text": "It's nineteen fourteen, in Idaho. Five-year-old May Pierstorff wants to visit her grandma, seventy-three miles away.",
+   "start": 4.096,
+   "end": 11.021
+  },
+  {
+   "i": 2,
+   "text": "But a train ticket costs too much for her family.",
+   "start": 11.448,
+   "end": 13.806
+  },
+  {
+   "i": 3,
+   "text": "Then her parents notice something. The Post Office now delivers packages up to fifty pounds, and May weighs less than that.",
+   "start": 14.325,
+   "end": 21.27
+  },
+  {
+   "i": 4,
+   "text": "So they stick fifty-three cents of stamps on her coat, and mail her.",
+   "start": 21.662,
+   "end": 25.083
+  },
+  {
+   "i": 5,
+   "text": "She rides in the mail car with the letters, watched by a relative who works there.",
+   "start": 25.523,
+   "end": 29.191
+  },
+  {
+   "i": 6,
+   "text": "That same day, May is delivered right to grandma's door.",
+   "start": 29.625,
+   "end": 32.719
+  },
+  {
+   "i": 7,
+   "text": "Not long after, mailing kids was stopped for good.",
+   "start": 33.205,
+   "end": 35.978
+  },
+  {
+   "i": 8,
+   "text": "Want more stories like this? Like and subscribe!",
+   "start": 36.64,
+   "end": 39.139
+  }
+ ]
+}

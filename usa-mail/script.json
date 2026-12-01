@@ -1,0 +1,25 @@
+{
+  "title": "The Girl Who Was Mailed to Grandma (Paper Diorama story)",
+  "voice": "elevenlabs:Mike",
+  "speed": 1.05,
+  "lead": 0.15,
+  "outro": 1.0,
+  "gap": 0.22,
+  "music": "bounce",
+  "sources": [
+    "Smithsonian National Postal Museum, 'Mail Order Children' and the May Pierstorff story: on 19 February 1914 five-year-old May (48½ lb, under the 50 lb parcel limit) was mailed from Grangeville to Lewiston, Idaho (about 73 miles) to her grandparents, with 53 cents of postage on her coat, because her family could not afford the train fare; she rode in the railway mail car with a relative who was a mail clerk",
+    "USPS Postal History / Smithsonian: Parcel Post began on 1 January 1913; the Post Office banned mailing people in 1913 and the practice had ended by about 1915",
+    "Smithsonian Magazine, 'Very Special Deliveries' (on children sent by parcel post)"
+  ],
+  "lines": [
+    { "text": "Did you know a little girl in America was once sent by mail?" },
+    { "text": "It's nineteen fourteen, in Idaho. Five-year-old May Pierstorff wants to visit her grandma, seventy-three miles away." },
+    { "text": "But a train ticket costs too much for her family." },
+    { "text": "Then her parents notice something. The Post Office now delivers packages up to fifty pounds, and May weighs less than that." },
+    { "text": "So they stick fifty-three cents of stamps on her coat, and mail her." },
+    { "text": "She rides in the mail car with the letters, watched by a relative who works there." },
+    { "text": "That same day, May is delivered right to grandma's door." },
+    { "text": "Not long after, mailing kids was stopped for good." },
+    { "text": "Want more stories like this? Like and subscribe!", "gap": 0.25 }
+  ]
+}
