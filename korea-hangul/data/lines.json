@@ -1,0 +1,61 @@
+{
+ "duration": 42.61,
+ "voice": "elevenlabs:Mike",
+ "speed": 1.05,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Did you know a king invented a whole alphabet, just so ordinary people could read?",
+   "start": 0.18,
+   "end": 5.039
+  },
+  {
+   "i": 1,
+   "text": "Six hundred years ago in Korea, writing used thousands of Chinese characters.",
+   "start": 5.614,
+   "end": 10.132
+  },
+  {
+   "i": 2,
+   "text": "Only rich nobles had years to learn them. Most farmers couldn't read at all.",
+   "start": 10.535,
+   "end": 14.782
+  },
+  {
+   "i": 3,
+   "text": "King Sejong thought: that's not fair.",
+   "start": 15.314,
+   "end": 17.405
+  },
+  {
+   "i": 4,
+   "text": "So he worked for years, and in fourteen forty-three, he created just twenty-eight letters.",
+   "start": 17.84,
+   "end": 22.965
+  },
+  {
+   "i": 5,
+   "text": "Some officials were furious. An alphabet for everyone? Never!",
+   "start": 23.427,
+   "end": 27.716
+  },
+  {
+   "i": 6,
+   "text": "But Sejong didn't back down. His scholars wrote: a clever person can learn it in one morning.",
+   "start": 28.189,
+   "end": 33.577
+  },
+  {
+   "i": 7,
+   "text": "Today it's called Hangul, and Korea celebrates it every year with its own holiday.",
+   "start": 34.133,
+   "end": 38.626
+  },
+  {
+   "i": 8,
+   "text": "Want more stories like this? Like and subscribe!",
+   "start": 39.151,
+   "end": 41.607
+  }
+ ]
+}
