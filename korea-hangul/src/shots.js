@@ -61,7 +61,7 @@ export function buildShots(E) {
   [-1, 1].forEach((s) => { const lan = new THREE.Group(); cyl(0.05, 2.4, '#6A4630', 0, 1.2, 0, lan, 8); sph(0.28, '#D2312E', 0, 2.5, 0, lan, 1, 1.3, 1); lan.position.set(s * 3.2, 0, -3); P.scene.add(lan); });
   const sejong = person(LK.king); P.scene.add(sejong.group);
   const pPip = person(PIP); P.scene.add(pPip.group);
-  const bigG = letterCard('ㄱ', '#B8322D', 2.2); P.scene.add(bigG);
+  const bigG = letterCard('ㄱ', '#B8322D', 1.3); P.scene.add(bigG);
   const LS = likeSub(P.scene, -0.5, 0, 1.8);
   const pAll = [sejong, pPip];
   const pReset = () => { pAll.forEach((p) => (p.group.visible = false)); bigG.visible = false; LS.hide(); };
@@ -128,8 +128,8 @@ export function buildShots(E) {
       const walk = clamp((t - rw) / 1.0), land = al - 0.1, fall = clamp((t - land + 0.45) / 0.45);
       pPip.group.visible = true; pPip.at(lerp(-2.0, -0.7, eo(walk)), 0, 0.8);
       const shocked = t > land; pPip.set(pipSt(t, shocked ? (t > or ? 'laugh' : 'shock') : 'happy', { legs: walk < 1 ? 'walk' : shocked && t < land + 0.4 ? 'jump' : 'stand', phase: t * 7, armL: shocked ? [160, 40] : [20, 0], look: shocked ? [0.6, -0.2] : [0, 0], sweat: shocked && t < or ? 1 : 0 }));
-      bigG.visible = fall > 0; bigG.position.set(0.9, lerp(9, 1.25, fall * fall), 0.4); bigG.rotation.z = (1 - fall) * 0.8;
-      const b = beat(t, d, [[rw, V3(-0.3, 1.8, 7.4), V3(0, 1.9, 6.4), V3(0, 1.6, -1)], [land, V3(0.1, 1.6, 5.0), V3(0.1, 1.6, 4.4), V3(0.1, 1.3, 0.6), null, LOOKS.close]]);
+      bigG.visible = fall > 0; bigG.position.set(0.7, lerp(9, 0.8, fall * fall), -0.4); bigG.rotation.z = (1 - fall) * 0.8;
+      const b = beat(t, d, [[rw, V3(-0.3, 1.8, 7.4), V3(0, 1.9, 6.4), V3(0, 1.6, -1)], [land, V3(0.0, 1.5, 5.6), V3(0.0, 1.5, 5.0), V3(0.0, 1.2, 0.2), null, LOOKS.close]]);
       run(P.scene, pAll, b); if (t > land && t < land + 0.35) window.SHAKE = 10;
       blit();
       if (b.i === 0) BIG('A KING?', pop(t, rw + 0.15), INK, 280, 140); else if (t < or) BIG('A WHOLE ALPHABET?!', pop(t, land), '#B8322D', 280, 105); else BIG('FOR EVERYONE!', pop(t, or), '#2E7D4A', 280, 130);
@@ -139,7 +139,7 @@ export function buildShots(E) {
   // 2 · SETTING: 600 years ago, writing = thousands of Chinese characters
   { const st = cut(1), si = Wd('Six', 1), ko = Wd('Korea', 1), th = Wd('thousands', 1);
     add({ id: 'S02', at: st, note: 'SETTING. beat 1: grand wide of the Joseon palace with mountains behind, 600 YEARS AGO badge; beat 2: the royal study, scrolls covered in thousands of brush characters, a book tower wobbles; THOUSANDS!', draw(lt, d, t, blit) {
-      if (t < th - 0.2) { P.tick(t); pReset(); const b = beat(t, th - 0.2, [[st, V3(0.2, 3.2, 12.0), V3(0, 3.0, 10.0), V3(0, 3.2, -8)]]); run(P.scene, pAll, b); blit(); badge('600 YEARS AGO', 540, 300, pop(t, si), 90); if (t > ko - 0.1) BIG('KOREA', pop(t, ko - 0.1), '#2E5FB0', 1560, 140); return; }
+      if (t < th - 0.2) { P.tick(t); pReset(); const b = beat(t, th - 0.2, [[st, V3(0.2, 3.6, 15.0), V3(0, 3.4, 13.0), V3(0, 3.6, -8)]]); run(P.scene, pAll, b); blit(); badge('600 YEARS AGO', 540, 300, pop(t, si), 90); if (t > ko - 0.1) BIG('KOREA', pop(t, ko - 0.1), '#2E5FB0', 1560, 140); return; }
       rKing.group.visible = false; flyers.forEach((f) => (f.visible = false)); sheet.visible = true; flame.scale.y = 1 + Math.sin(t * 15) * 0.2;
       books.forEach((bk, k) => { bk.rotation.z = Math.sin(t * 3 + k) * 0.03 * (k % 7); });
       const b = beat(t, st + d, [[th - 0.2, V3(-1.6, 1.6, 1.2), V3(-0.4, 1.7, 0.6), V3(-2.6, 1.5, -3.9), V3(2.6, 1.5, -3.9), LOOKS.close, 3.4]]);
@@ -151,8 +151,8 @@ export function buildShots(E) {
   { const st = cut(2), no = Wd('nobles', 2), fa = Wd('farmers', 2), co = Wd('couldn', 2);
     add({ id: 'S03', at: st, note: 'CONFLICT. beat 1: smug nobles in black gat hats read scrolls, noses up: NOBLES ONLY; beat 2: in the village, farmers crowd a notice on a post, scratch heads, a big ? pops', draw(lt, d, t, blit) {
       if (t < fa - 0.2) { T.tick(t); tAll.forEach((p) => (p.group.visible = false)); tScrolls.forEach((f) => (f.visible = false));
-        officials.forEach((p, i) => { if (i > 2) return; p.group.visible = true; p.at(-1.4 + i * 1.4, 0, -0.6); p.set({ mood: 'smug', armR: [90, -50], armL: [90, -50], look: [0, 0.4], blink: blink(t, i) }); const f = tScrolls[i]; f.visible = true; f.position.set(-1.4 + i * 1.4, 1.35, -0.35); f.rotation.x = -0.3; });
-        const b = beat(t, fa - 0.2, [[st, V3(0.3, 1.9, 4.2), V3(0, 1.8, 3.6), V3(0, 1.4, -0.6), null, LOOKS.close]]); run(T.scene, tAll, b); blit(); BIG('NOBLES ONLY', pop(t, no - 0.1), '#6A4E8A', 280, 120); return; }
+        officials.forEach((p, i) => { if (i > 2) return; p.group.visible = true; p.at(-1.4 + i * 1.4, 0, -0.6); p.set({ mood: 'smug', armR: [90, -50], armL: [90, -50], look: [0, 0.4], blink: blink(t, i) }); const f = tScrolls[i]; f.visible = true; f.position.set(-1.4 + i * 1.4, 1.0, -0.3); f.rotation.x = -0.5; f.scale.setScalar(0.8); });
+        const b = beat(t, fa - 0.2, [[st, V3(0.3, 1.9, 6.2), V3(0, 1.8, 5.4), V3(0, 1.35, -0.6), null, LOOKS.close]]); run(T.scene, tAll, b); blit(); BIG('NOBLES ONLY', pop(t, no - 0.1), '#6A4E8A', 280, 120); return; }
       V.tick(t); sunCard.visible = false; vLetters.forEach((f) => (f.visible = false));
       farmers.forEach((p, i) => { p.group.visible = true; p.at(-1.3 + i * 0.95, 0, -0.6 + (i % 2) * 0.4); const lost = t > co - 0.1; p.set({ mood: lost ? (i % 2 ? 'worried' : 'sad') : 'neutral', armR: lost && i % 2 ? [150, -90] : [20, 0], armL: lost && !(i % 2) ? [140, 80] : [20, 0], look: [i < 2 ? 0.5 : -0.5, -0.4], flip: i < 2, sweat: lost ? 1 : 0, blink: blink(t, i) }); });
       const b = beat(t, st + d, [[fa - 0.2, V3(0.3, 1.8, 4.6), V3(0.1, 1.7, 3.8), V3(0.0, 1.3, -1.2), null, LOOKS.close]]); run(V.scene, farmers, b);
@@ -191,7 +191,7 @@ export function buildShots(E) {
       T.tick(t); tScholars.forEach((p) => (p.group.visible = false)); tScrolls.forEach((f) => (f.visible = false));
       tKing.group.visible = true; tKing.at(0, 0.5, -3.1); tKing.set({ mood: 'neutral', armR: [30, 0], blink: blink(t) });
       const inn = clamp((t - st) / 1.0); officials.forEach((p, i) => { p.group.visible = true; p.at(-2.1 + i * 1.4, 0, lerp(2.2, 0.0, eo(inn)) + (i % 2) * 0.3); p.set({ mood: 'angry', legs: inn < 1 ? 'walk' : (t > ne - 0.1 && t < ne + 0.4 ? 'jump' : 'stand'), phase: t * 8 + i, armR: [130 + Math.sin(t * 10 + i) * 25, 20], armL: [60, -30], sweat: 1, talk: t > an - 0.1 ? talk(t + i) : 0, blink: blink(t, i) }); });
-      const b = beat(t, st + d, [[st, V3(0.3, 2.3, 6.0), V3(0.1, 2.2, 5.2), V3(0, 1.4, -1.2)], [an - 0.15, V3(-0.6, 1.75, 2.0), V3(-0.65, 1.75, 1.75), V3(-0.7, 1.7, 0.3), null, LOOKS.close, 1.6], [ne - 0.12, V3(0.1, 1.9, 4.0), V3(0.1, 1.85, 3.4), V3(0, 1.5, 0)]]);
+      const b = beat(t, st + d, [[st, V3(0.3, 2.4, 8.0), V3(0.1, 2.3, 7.0), V3(0, 1.4, -1.2)], [an - 0.15, V3(-0.6, 1.75, 2.0), V3(-0.65, 1.75, 1.75), V3(-0.7, 1.7, 0.3), null, LOOKS.close, 1.6], [ne - 0.12, V3(0.1, 1.9, 4.0), V3(0.1, 1.85, 3.4), V3(0, 1.5, 0)]]);
       run(T.scene, tAll, b); if (b.i === 1 && t < an + 0.25) window.SHAKE = 6; if (b.i === 2 && t < ne + 0.4) window.SHAKE = 10;
       blit();
       if (b.i === 0) BIG('FURIOUS!', pop(t, fu - 0.1), '#B8322D', 280, 150); else if (b.i === 1) bubble('An alphabet', 'for EVERYONE?!', 540, 560, pop(t, an - 0.1), [-60, 200], 70); else BIG('NEVER!', pop(t, ne - 0.12), '#B8322D', 280, 170);
@@ -202,17 +202,17 @@ export function buildShots(E) {
   { const st = cut(6), ba = Wd('back', 6), sc = Wd('scholars', 6), cl = Wd('clever', 6), mo = Wd('morning', 6);
     add({ id: 'S07', at: st, note: 'TURN. beat 1: Sejong rises from the throne, arms folded, proud — the officials shrink back; beat 2: two scholars hold up the new book; beat 3: the village at sunrise — the sun pops up, and a farmer kid reads the letters for the first time, jumping with joy: ONE MORNING!', draw(lt, d, t, blit) {
       if (t < cl - 0.2) { T.tick(t); tScrolls.forEach((f) => (f.visible = false));
-        tKing.group.visible = true; tKing.at(0, 0.5, -3.1); tKing.set({ mood: 'proud', armR: [100, 80], armL: [100, 80], blink: blink(t) });
+        tKing.group.visible = true; tKing.at(0, 0.5, -3.1); tKing.set({ mood: 'proud', armR: [40, -70], armL: [40, -70], blink: blink(t) });
         officials.forEach((p, i) => { p.group.visible = t < sc - 0.1; p.at(-2.1 + i * 1.4, 0, 0.3 + (i % 2) * 0.3); p.set({ mood: 'shock', armL: [30, 0], armR: [30, 0], legs: 'stand', blink: 0, sweat: 1 }); });
-        tScholars.forEach((p, i) => { p.group.visible = t > sc - 0.1; p.at(-0.6 + i * 1.2, 0, 0.3); p.set({ mood: 'happy', armR: [110, -20], armL: [110, -20], look: [0, 0], blink: blink(t, i) }); const f = tScrolls[i]; f.visible = p.group.visible; f.position.set(-0.6 + i * 1.2, 1.45, 0.55); f.rotation.x = 0; });
-        const b = beat(t, cl - 0.2, [[st, V3(0.1, 2.0, 1.6), V3(0.05, 2.0, 1.1), V3(0, 2.0, -3.1), null, LOOKS.close, 4.0], [sc - 0.1, V3(0.2, 1.8, 3.8), V3(0, 1.8, 3.2), V3(0, 1.4, 0.3), null, LOOKS.close]]);
+        tScholars.forEach((p, i) => { p.group.visible = t > sc - 0.1; p.at(-0.6 + i * 1.2, 0, 0.3); p.set({ mood: 'happy', armR: [110, -20], armL: [110, -20], look: [0, 0], blink: blink(t, i) }); const f = tScrolls[i]; f.visible = p.group.visible; f.position.set(-0.6 + i * 1.2, 1.0, 0.55); f.rotation.x = 0; f.scale.setScalar(0.8); });
+        const b = beat(t, cl - 0.2, [[st, V3(0.1, 2.0, 1.6), V3(0.05, 2.0, 1.1), V3(0, 2.0, -3.1), null, LOOKS.close, 4.0], [sc - 0.1, V3(0.2, 1.8, 5.0), V3(0, 1.8, 4.4), V3(0, 1.4, 0.3), null, LOOKS.close]]);
         run(T.scene, tAll, b); blit(); if (b.i === 0) BIG("DIDN'T BACK DOWN", pop(t, ba - 0.2), '#2E5FB0', 280, 105); else BIG('THE NEW BOOK', pop(t, sc - 0.1), INK, 280, 120); return; }
-      V.tick(t); const sr = eo(seg(t, cl - 0.2, mo)); sunCard.visible = true; sunCard.position.set(2.8, lerp(-0.5, 4.2, sr), -7); sunCard.rotation.z = t * 0.6;
+      V.tick(t); const sr = eo(seg(t, cl - 0.2, mo)); sunCard.visible = true; sunCard.position.set(-1.6, lerp(-0.8, 2.9, sr), -6); sunCard.rotation.z = t * 0.6;
       farmers.forEach((p, i) => { p.group.visible = i >= 2; p.at(i === 3 ? 0.2 : 1.4, 0, 0.2); });
       const reads = t > mo - 0.3; farmers[3].set({ mood: reads ? 'laugh' : 'neutral', armR: [100, 30], armL: reads ? [160, 30] : [60, 0], legs: reads && (Math.floor(t * 5) % 2) ? 'jump' : 'stand', look: reads ? [0, 0] : [-0.5, -0.4], blink: blink(t) });
       farmers[2].set({ mood: reads ? 'happy' : 'neutral', armR: [60, -20], flip: false, look: [-0.6, 0], blink: blink(t, 2) });
-      vLetters.forEach((f, i) => { const a = clamp((t - cl - 0.1 - i * 0.18) / 0.4); f.visible = a > 0; f.position.set(-0.75 + i * 0.5, 1.6 + Math.sin(t * 3 + i) * 0.05, 0.25); f.scale.setScalar(Math.max(0.01, eob(a))); });
-      const b = beat(t, st + d, [[cl - 0.2, V3(0.5, 1.5, 3.8), V3(0.3, 1.5, 3.1), V3(0.2, 1.3, -0.5), null, LOOKS.close]]); run(V.scene, farmers, b);
+      vLetters.forEach((f, i) => { const a = clamp((t - cl - 0.1 - i * 0.18) / 0.4); f.visible = a > 0; f.position.set(-0.75 + i * 0.5, 2.05 + Math.sin(t * 3 + i) * 0.05, 0.25); f.scale.setScalar(Math.max(0.01, eob(a))); });
+      const b = beat(t, st + d, [[cl - 0.2, V3(0.4, 1.7, 4.6), V3(0.3, 1.7, 3.9), V3(0.0, 1.6, -0.5), null, LOOKS.close]]); run(V.scene, farmers, b);
       blit(); BIG('ONE MORNING!', pop(t, mo - 0.2), '#E08A1E', 280, 140);
     } });
     cue(st, 'whoosh'); cue(ba - 0.2, 'stamp', { gain: 0.7 }); cue(sc - 0.1, 'sparkle', { dur: 1.0 }); cue(cl - 0.2, 'whoosh', { gain: 0.7 }); cue(cl, 'chirp', { dur: 1.6, gain: 0.6 }); for (let i = 0; i < 4; i++) cue(cl + 0.1 + i * 0.18, 'pop', { gain: 0.5 }); cue(mo - 0.2, 'ding', { gain: 0.8 }); }
@@ -221,7 +221,7 @@ export function buildShots(E) {
   { const st = cut(7), ha = Wd('Hangul', 7), ce = Wd('celebrates', 7), ho = Wd('holiday', 7);
     add({ id: 'S08', at: st, note: 'RESOLUTION. beat 1: big 한글 title draws itself stroke by stroke; beat 2: modern Seoul on Hangul Day — kids jump with letter cards under the 한글날 banner, flags, fireworks; Pip joins in', draw(lt, d, t, blit) {
       M.tick(t); mReset(t); kidsParty(t, 0.6); mPip.group.visible = t > ce - 0.2; mPip.at(0.3, 0, 1.6); mPip.set(pipSt(t, 'laugh', { armL: [150, 20], legs: (Math.floor(t * 5)) % 2 ? 'jump' : 'stand' }));
-      const b = beat(t, st + d, [[st, V3(0.1, 3.6, 6.4), V3(0, 3.4, 5.8), V3(0, 3.2, -5)], [ce - 0.2, V3(0.2, 2.4, 9.0), V3(0, 2.6, 8.0), V3(0, 2.0, -2.5)]]);
+      const b = beat(t, st + d, [[st, V3(0.1, 3.6, 6.4), V3(0, 3.4, 5.8), V3(0, 3.2, -5)], [ce - 0.2, V3(0.2, 2.6, 10.6), V3(0, 2.7, 9.6), V3(0, 2.4, -2.5)]]);
       run(M.scene, mAll, b);
       blit();
       if (b.i === 0) { hangulTitle(t, ha - 0.3, 980, 240); BIG('HANGUL', pop(t, ha - 0.1), '#2E5FB0', 280, 150); } else { BIG('EVERY YEAR!', pop(t, ce - 0.2), '#B8322D', 280, 140); badge('OCTOBER 9', 540, 1560, pop(t, ho - 0.3), 90); }
@@ -231,7 +231,7 @@ export function buildShots(E) {
   // 9 · CTA
   { const st = cut(8), mo = Wd('more', 8), li = Wd('Like', 8), su = Wd('subscribe', 8);
     add({ id: 'S09', at: st, note: 'CTA: Pip in the palace courtyard next to the giant ㄱ; LIKE and SUBSCRIBE buttons pop up and he slaps them; WANT MORE?', draw(lt, d, t, blit) {
-      P.tick(t); const k = eio(clamp(lt / d)); pReset(); bigG.visible = true; bigG.position.set(-2.2, 1.25, 0.6); bigG.rotation.z = 0.15;
+      P.tick(t); const k = eio(clamp(lt / d)); pReset(); bigG.visible = true; bigG.position.set(-2.2, 0.8, 0.6); bigG.rotation.z = 0.15;
       pPip.group.visible = true; pPip.at(-0.5, 0, 1.8); pPip.set(LS.pip(t, li, su)); LS.update(t, mo, li, su);
       shoot(P.scene, [pPip], V3(0.15, 2.7, 8.2), V3(0.1, 2.7, 7.6), V3(0.15, 2.6, -0.5), null, k);
       blit();
