@@ -1,0 +1,61 @@
+{
+ "duration": 40.09,
+ "voice": "elevenlabs:Mike",
+ "speed": 1.05,
+ "lines": [
+  {
+   "i": 0,
+   "text": "Did you know the teddy bear exists because a president refused to shoot?",
+   "start": 0.18,
+   "end": 4.068
+  },
+  {
+   "i": 1,
+   "text": "In nineteen oh two, President Teddy Roosevelt went bear hunting in Mississippi.",
+   "start": 4.629,
+   "end": 8.779
+  },
+  {
+   "i": 2,
+   "text": "For days, he found nothing. So his guides caught an old bear and tied it to a tree.",
+   "start": 9.302,
+   "end": 14.418
+  },
+  {
+   "i": 3,
+   "text": "Go ahead, Mister President. Shoot!",
+   "start": 14.945,
+   "end": 16.697
+  },
+  {
+   "i": 4,
+   "text": "Roosevelt looked at the bear and said: No way. That's not fair.",
+   "start": 17.275,
+   "end": 21.175
+  },
+  {
+   "i": 5,
+   "text": "A cartoonist drew the moment, and the whole country saw it.",
+   "start": 21.663,
+   "end": 24.609
+  },
+  {
+   "i": 6,
+   "text": "In Brooklyn, shop owners Morris and Rose Michtom sewed a little stuffed bear and called it Teddy's bear.",
+   "start": 25.088,
+   "end": 30.653
+  },
+  {
+   "i": 7,
+   "text": "Everyone wanted one. And over a hundred years later, kids still hug them every night.",
+   "start": 31.082,
+   "end": 35.897
+  },
+  {
+   "i": 8,
+   "text": "Want more stories like this? Like and subscribe!",
+   "start": 36.562,
+   "end": 39.088
+  }
+ ]
+}

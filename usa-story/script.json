@@ -1,0 +1,25 @@
+{
+  "title": "The Teddy Bear Exists Because a President Said No (Paper Diorama story)",
+  "voice": "elevenlabs:Mike",
+  "speed": 1.05,
+  "lead": 0.15,
+  "outro": 1.0,
+  "gap": 0.22,
+  "music": "bounce",
+  "sources": [
+    "National Park Service, Theodore Roosevelt Birthplace NHS, 'The Story of the Teddy Bear': November 1902 hunting trip in Mississippi; after days without a bear, guides cornered and tied an old black bear to a tree; Roosevelt refused to shoot it as unsportsmanlike",
+    "Library of Congress, Clifford K. Berryman, 'Drawing the Line in Mississippi', Washington Post, 16 November 1902",
+    "Smithsonian National Museum of American History, 'Teddy bear' (Ideal Novelty and Toy Co.): Brooklyn shopkeeper Morris Michtom and his wife Rose made a stuffed bear, displayed it in their shop window as 'Teddy's bear', and went on to found the Ideal Toy Company"
+  ],
+  "lines": [
+    { "text": "Did you know the teddy bear exists because a president refused to shoot?" },
+    { "text": "In nineteen oh two, President Teddy Roosevelt went bear hunting in Mississippi." },
+    { "text": "For days, he found nothing. So his guides caught an old bear and tied it to a tree." },
+    { "text": "Go ahead, Mister President. Shoot!" },
+    { "text": "Roosevelt looked at the bear and said: No way. That's not fair." },
+    { "text": "A cartoonist drew the moment, and the whole country saw it." },
+    { "text": "In Brooklyn, shop owners Morris and Rose Michtom sewed a little stuffed bear and called it Teddy's bear." },
+    { "text": "Everyone wanted one. And over a hundred years later, kids still hug them every night." },
+    { "text": "Want more stories like this? Like and subscribe!", "gap": 0.25 }
+  ]
+}
