@@ -1,6 +1,6 @@
 # The Berlin Wall Opened Because of a MISTAKE 🇩🇪
 
-- **Video file:** `germany-story.mp4` (37 s, 1080x1920)
+- **Video file:** `germany-story.mp4` (34 s, 1080x1920)
 - **Thumbnail:** `germany-story-thumb.jpg` (YouTube app: pencil icon on the preview)
 - **Captions file:** `germany-story.srt` (YouTube Studio > Subtitles > Add > Upload file > With timing)
 - **Settings:** Unlisted first, then Schedule 8:00 AM PH time · Not made for kids · No age restriction · Category: Education

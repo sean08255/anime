@@ -1,36 +1,36 @@
 1
-00:00:00,206 --> 00:00:03,717
+00:00:00,180 --> 00:00:03,266
 Did you know the Berlin Wall opened because of a mistake?
 
 2
-00:00:04,097 --> 00:00:09,997
+00:00:03,624 --> 00:00:08,985
 In nineteen eighty-nine, East Germany planned to let its people travel more freely, starting the next day.
 
 3
-00:00:10,445 --> 00:00:14,857
+00:00:09,289 --> 00:00:13,130
 But the official who announced it on live TV hadn't been told the details.
 
 4
-00:00:15,254 --> 00:00:17,518
+00:00:13,396 --> 00:00:15,522
 A reporter asked: when does it start?
 
 5
-00:00:18,004 --> 00:00:21,669
+00:00:15,914 --> 00:00:19,455
 He shuffled his papers and said: immediately, without delay.
 
 6
-00:00:22,299 --> 00:00:25,306
+00:00:19,892 --> 00:00:22,771
 That night, thousands of people rushed to the Wall.
 
 7
-00:00:25,660 --> 00:00:29,578
+00:00:23,101 --> 00:00:26,842
 The guards had no orders, so in the end, they just opened the gates.
 
 8
-00:00:29,900 --> 00:00:32,757
+00:00:27,119 --> 00:00:29,797
 Strangers hugged and danced on top of the Wall.
 
 9
-00:00:33,460 --> 00:00:36,230
+00:00:30,363 --> 00:00:33,030
 Want more stories like this? Like and subscribe!
 
