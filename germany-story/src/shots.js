@@ -179,7 +179,7 @@ export function buildShots(E) {
       official.set({ mood: t > im ? 'shock' : 'worried', armR: [90 + Math.sin(t * 14) * 30, -40], armL: [90 + Math.cos(t * 14) * 30, -40], holdR: NOTE, v: 'n', sweat: 1, talk: t > im && t < wd + 0.6 ? talk(t) : 0, blink: 0 });
       sheets.forEach((s, i) => { const a = seg(t, sh - 0.1 + i * 0.12, sh + 1.2 + i * 0.12); s.visible = a > 0 && a < 1; s.rotation.set(0, 0, a * 8 + i); s.position.set(Math.sin(i * 2) * a * 1.4, 1.4 + Math.sin(a * Math.PI) * 1.2, -2.3 + a); s.scale.setScalar(1); });
       const out = clamp((t - wd - 0.3) / 2.0); reps.forEach((p, i) => { p.group.visible = t > wd; p.at([-0.6, -0.25, 0.25, 0.6][i] + (i < 2 ? -1 : 1) * out * 2, 0, 0.4 + (i % 2) * 0.3); p.set({ mood: 'shock', legs: out > 0 ? 'run' : 'stand', phase: t * 12 + i, armL: [150, 40], armR: [150, 40], flip: i < 2, blink: 0 }); });
-      const b = beat(t, st + d, [[st, V3(0.1, 2.1, 2.6), V3(0, 2.0, 1.8), V3(0, 1.7, -2.6), null, LOOKS.close, 4.4], [im - 0.1, V3(0, 1.85, -0.3), V3(0, 1.85, -0.6), V3(0, 1.7, -2.75), null, LOOKS.close, 2.3], [wd + 0.3, V3(0.3, 2.2, 6.0), V3(0.1, 2.2, 5.4), V3(0, 1.4, -1)]]);
+      const b = beat(t, st + d, [[st, V3(0.1, 2.1, 2.6), V3(0, 2.0, 1.8), V3(0, 1.7, -2.6), null, LOOKS.close, 4.4], [im - 0.1, V3(0.16, 1.85, 0.6), V3(0.13, 1.85, 0.3), V3(0.13, 1.65, -2.75), null, LOOKS.close, 3.2], [wd + 0.3, V3(0.3, 2.2, 6.0), V3(0.1, 2.2, 5.4), V3(0, 1.4, -1)]]);
       run(P.scene, [official, ...reps], b); if (b.i === 1) window.SHAKE = 10;
       blit();
       if (b.i === 1) BIG('IMMEDIATELY!', pop(t, im - 0.1), '#B8322D', 280, 120); else if (b.i === 2) BIG('BREAKING NEWS!', pop(t, wd + 0.3), INK, 280, 110);
