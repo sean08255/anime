@@ -19,7 +19,7 @@ export function fibre() {
 }
 
 /** give a transparent drawing a cream card rim (cut with scissors) and paper fibre. In place. */
-export function paperize(cv, { edge = 9, grain = 1, shade = true } = {}) {
+export function paperize(cv, { edge = 9, grain = 0.3, shade = true } = {}) {
   const w = cv.width, h = cv.height, g = cv.getContext('2d');
   const src = document.createElement('canvas'); src.width = w; src.height = h; src.getContext('2d').drawImage(cv, 0, 0);
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, w, h);
@@ -39,7 +39,7 @@ const CARD = {};
 /** coloured card texture with fibre (repeatable) */
 export function card(col, rep = [1, 1]) {
   let t = CARD[col];
-  if (!t) { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = col; g.fillRect(0, 0, 256, 256); g.fillStyle = g.createPattern(fibre(), 'repeat'); g.fillRect(0, 0, 256, 256);
+  if (!t) { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = col; g.fillRect(0, 0, 256, 256); g.globalAlpha = 0.18; g.fillStyle = g.createPattern(fibre(), 'repeat'); g.fillRect(0, 0, 256, 256); g.globalAlpha = 1;
     t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; CARD[col] = t; }
   const u = t.clone(); u.repeat.set(rep[0], rep[1]); u.needsUpdate = true; return u;
 }
@@ -64,7 +64,6 @@ export function ridge(w, h, seed, bumps = 3) { const pts = []; for (let i = 0; i
 
 let OV = null;
 export function paperOverlay(ctx) {
-  if (!OV) { OV = document.createElement('canvas'); OV.width = 1080; OV.height = 1920; const g = OV.getContext('2d'); g.fillStyle = g.createPattern(fibre(), 'repeat'); g.fillRect(0, 0, 1080, 1920);
-    const v = g.createRadialGradient(540, 900, 500, 540, 960, 1250); v.addColorStop(0, 'rgba(40,20,5,0)'); v.addColorStop(1, 'rgba(40,20,5,0.32)'); g.fillStyle = v; g.fillRect(0, 0, 1080, 1920); }
-  ctx.save(); ctx.globalAlpha = 0.85; ctx.drawImage(OV, 0, 0); ctx.restore();
+  if (!OV) { OV = document.createElement('canvas'); OV.width = 1080; OV.height = 1920; const g = OV.getContext('2d');     const v = g.createRadialGradient(540, 900, 500, 540, 960, 1250); v.addColorStop(0, 'rgba(40,20,5,0)'); v.addColorStop(1, 'rgba(40,20,5,0.32)'); g.fillStyle = v; g.fillRect(0, 0, 1080, 1920); }
+  ctx.save(); ctx.globalAlpha = 0.35; ctx.drawImage(OV, 0, 0); ctx.restore();
 }

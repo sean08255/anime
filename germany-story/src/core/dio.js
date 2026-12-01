@@ -119,7 +119,7 @@ export function rig(E) {
   const shoot = (scene, actors, from, to, at, at2, k, look = LOOKS.field, focus) => {
     if (cam.fov !== (look.fov || 36)) { cam.fov = look.fov || 36; cam.updateProjectionMatrix(); }
     cam.position.copy(mix(from, to, k)); const tgt = at2 ? mix(at, at2, k) : at; cam.lookAt(tgt);
-    actors.forEach((p, i) => { if (!p.group.visible) return; p.face(cam); p.pivot.rotation.z = 0; });
+    actors.forEach((p, i) => { if (!p.group.visible) return; p.face(cam); p.pivot.rotation.z = 0; p.pivot.scale.y = 1 + Math.sin((window.TT || 0) * 2.6 + i * 1.3) * 0.015; p.pivot.rotation.x = Math.sin((window.TT || 0) * 1.7 + i) * 0.02; });
     E.render(scene, cam, { ...look, focus: focus ?? cam.position.distanceTo(tgt) });
   };
   return { cam, shoot, LOOKS };

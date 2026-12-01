@@ -19,7 +19,8 @@ function draw(t) {
   const sh = S[i], end = i < S.length - 1 ? S[i + 1].at : T.dur, d = end - sh.at;
   // stop-motion: the animation advances 12 times a second ("on twos"); captions and the soundtrack stay smooth
   const tq = t, lt = t - sh.at; window.STEP = 0; // smooth motion (no stop-motion stepping)
-  const blit = () => { ctx.drawImage(GL, 0, 0, W, H); paperOverlay(ctx); };
+  const punch = i > 0 ? 0.06 * Math.pow(1 - clamp(lt / 0.35), 2) : 0; window.TT = t;
+  const blit = () => { ctx.save(); if (punch > 0) { ctx.translate(W / 2, H / 2); ctx.scale(1 + punch, 1 + punch); ctx.translate(-W / 2, -H / 2); } ctx.drawImage(GL, 0, 0, W, H); ctx.restore(); paperOverlay(ctx); };
   ctx.save(); sh.draw(lt, d, tq, blit); ctx.restore();
   ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
   const fade = clamp((T.dur - t) / 0.4);

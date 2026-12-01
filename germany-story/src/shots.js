@@ -118,8 +118,8 @@ export function buildShots(E) {
     add({ id: 'S02', at: st, note: 'the press-room desk before the cameras roll: a new travel rule lies on the desk and gets a red stamp FROM 10 NOV', draw(lt, d, t, blit) {
       const k = eio(clamp(lt / d)), sp = seg(t, ne - 0.5, ne - 0.2);
       official.group.visible = false; reps.forEach((p) => (p.group.visible = false)); onair.visible = false; lamp.visible = false;
-      sheets.forEach((s, i) => { s.visible = i === 0; s.rotation.set(-Math.PI / 2 + 0.05, 0, 0); s.position.set(0, 0.92, -2.0); s.scale.setScalar(2.4); });
-      stamp.visible = t > ne - 0.2; stamp.rotation.set(-Math.PI / 2 + 0.05, 0, -0.2); stamp.position.set(0.1, 0.93, -1.95); stamp.scale.setScalar(t < ne ? lerp(1.4, 1, sp) : 1);
+      sheets.forEach((s, i) => { s.visible = i === 0; s.rotation.set(-Math.PI / 2 + 0.05, 0, 0); s.position.set(0, 0.975, -2.0); s.scale.setScalar(2.4); });
+      stamp.visible = t > ne - 0.2; stamp.rotation.set(-Math.PI / 2 + 0.05, 0, -0.2); stamp.position.set(0.1, 0.985, -1.95); stamp.scale.setScalar(t < ne ? lerp(1.4, 1, sp) : 1);
       shoot(P.scene, [], V3(0, 3.0, 0.6), V3(0, 2.6, 0.0), V3(0, 0.9, -2.0), null, k, LOOKS.close, 2.6);
       blit();
       if (t < tr - 0.2) badge('1989 · EAST GERMANY', 540, 260, pop(t, ni - 0.1), 72);
