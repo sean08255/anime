@@ -1,6 +1,6 @@
 {
   "title": "The Berlin Wall Fell Because of a Mistake (Paper Diorama story)",
-  "voice": "bm_george",
+  "voice": "elevenlabs:Alex",
   "speed": 1.05,
   "lead": 0.15,
   "outro": 1.0,
@@ -12,14 +12,33 @@
     "Bornholmer Straße crossing: Lt. Col. Harald Jäger opened the gate around 11:30 pm without orders (Berlin Wall Memorial)"
   ],
   "lines": [
-    { "text": "Did you know the Berlin Wall opened because of a mistake?" },
-    { "text": "In nineteen eighty-nine, East Germany planned to let its people travel more freely, starting the next day." },
-    { "text": "But the official who announced it on live TV hadn't been told the details." },
-    { "text": "A reporter asked: when does it start?" },
-    { "text": "He shuffled his papers and said: immediately, without delay." },
-    { "text": "That night, thousands of people rushed to the Wall." },
-    { "text": "The guards had no orders, so in the end, they just opened the gates." },
-    { "text": "Strangers hugged and danced on top of the Wall." },
-    { "text": "Want more stories like this? Like and subscribe!", "gap": 0.25 }
+    {
+      "text": "Did you know the Berlin Wall opened because of a mistake?"
+    },
+    {
+      "text": "In nineteen eighty-nine, East Germany planned to let its people travel more freely, starting the next day."
+    },
+    {
+      "text": "But the official who announced it on live TV hadn't been told the details."
+    },
+    {
+      "text": "A reporter asked: when does it start?"
+    },
+    {
+      "text": "He shuffled his papers and said: immediately, without delay."
+    },
+    {
+      "text": "That night, thousands of people rushed to the Wall."
+    },
+    {
+      "text": "The guards had no orders, so in the end, they just opened the gates."
+    },
+    {
+      "text": "Strangers hugged and danced on top of the Wall."
+    },
+    {
+      "text": "Want more stories like this? Like and subscribe!",
+      "gap": 0.25
+    }
   ]
 }

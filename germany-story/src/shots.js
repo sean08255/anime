@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { ctx, clamp, lerp, seg, eo, eio, eob } from './core/lib.js';
 import { L, Wd, T } from './core/timing.js';
 import { PROPS, INK } from './core/toon.js';
-import { rnd, V3, talk, blink, pop, F, D, PA, PIP, person, pipSt, stage, room, rig, box, sticker, badge, bubble, counter, cta, likeSub } from './core/dio.js';
+import { rnd, V3, talk, blink, pop, F, D, PA, PIP, person, pipSt, stage, room, rig, box, cyl, sticker, badge, bubble, counter, cta, likeSub } from './core/dio.js';
 
 const DE = ['#1F1C1C', '#D2312E', '#F2C230'];
 const LK = {
@@ -57,8 +57,20 @@ export function buildShots(E) {
   const pip = () => person(PIP);
   // G: Berlin, night of 9 November 1989
   const G = stage(E, { sky: ['#2A2E5A', '#5A4A7A'], sunCol: null, moon: true, stars: true, light: 'night', ground: '#7A7A84', hills: null, clouds: null, trees: null, bushes: 0 });
-  G.put(F(gate, 700, 420, 12, { halo: 1.6 }), 0, 0, -16);
-  const wall = Array.from({ length: 9 }, (_, k) => { const s = new THREE.Group(); const m = F(slab, 200, 520, 1.15, { halo: 0.4, edge: 4 }); s.add(m); const gc = graffiti[k % 4]; const tag = F(D.shape([[20, 40], [160, 20], [180, 140], [40, 160]], gc), 200, 200, 0.6, { halo: 0, edge: 3, shadow: false }); tag.position.set(0, 0.9, 0.02); s.add(tag); s.position.set(-4.6 + k * 1.15, 0, -3); G.scene.add(s); return s; });
+  // ── real 3D Brandenburg Gate: steps, 6 columns, entablature, attic, quadriga ──
+  const gate3 = new THREE.Group(); const sand = '#E6D6B4';
+  box(13.5, 0.5, 4.0, '#CFC2A2', 0, 0.25, 0, gate3); box(12.6, 0.4, 3.4, sand, 0, 0.7, 0, gate3);
+  for (let c = 0; c < 6; c++) for (let r = 0; r < 2; r++) { const col = cyl(0.36, 6.0, sand, -5.5 + c * 2.2, 3.9, -1.1 + r * 2.2, gate3, 20); col.castShadow = col.receiveShadow = true; }
+  box(13.0, 0.9, 3.6, sand, 0, 7.35, 0, gate3); box(13.2, 0.25, 3.8, '#D6C6A2', 0, 7.92, 0, gate3); box(6.4, 1.6, 3.0, sand, 0, 8.85, 0, gate3);
+  const quad = box(2.6, 1.3, 1.2, '#6E8A6A', 0, 10.3, 0, gate3); box(0.25, 1.8, 0.25, '#6E8A6A', 0, 11.4, 0, gate3);
+  G.scene.add(gate3); gate3.position.set(0, 0, -16);
+  // 3D apartment blocks with lit windows on both sides of the gate
+  const winTex = (() => { const c = document.createElement('canvas'); c.width = 128; c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#8E8A94'; g.fillRect(0, 0, 128, 256); for (let r = 0; r < 8; r++) for (let k = 0; k < 4; k++) { g.fillStyle = rnd(r * 7 + k) > 0.55 ? '#FFD98A' : '#3A3A55'; g.fillRect(10 + k * 30, 10 + r * 31, 18, 20); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })();
+  [[-14, -20, 6, 14], [-21, -24, 7, 18], [14, -21, 6, 12], [21, -25, 8, 20], [-9, -27, 5, 10], [9, -28, 5, 11]].forEach(([x, z, w, h], i) => { const tx = winTex.clone(); tx.repeat.set(w / 4, h / 8); tx.needsUpdate = true; const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 5), new THREE.MeshStandardMaterial({ map: tx, emissive: '#FFFFFF', emissiveMap: tx, emissiveIntensity: 0.35, roughness: 1 })); b.position.set(x, h / 2, z); b.castShadow = b.receiveShadow = true; G.scene.add(b); });
+  // a warm floodlight that throws long shadows across the square
+  const flood = new THREE.SpotLight('#FFD9A8', 60, 40, 0.6, 0.5, 1.4); flood.position.set(7, 7, 6); flood.target.position.set(0, 0, -2); flood.castShadow = true; flood.shadow.mapSize.set(1024, 1024); flood.shadow.bias = -0.0005; G.scene.add(flood, flood.target);
+  const graffTex = (k) => { const c = document.createElement('canvas'); c.width = 220; c.height = 720; const g = c.getContext('2d'); g.fillStyle = '#BDB8AC'; g.fillRect(0, 0, 220, 720); g.fillStyle = 'rgba(0,0,0,0.06)'; for (let i = 0; i < 40; i++) g.fillRect(rnd(i + k * 9) * 220, rnd(i * 3 + k) * 720, 3, 3); g.lineCap = 'round'; for (let j = 0; j < 3; j++) { g.strokeStyle = graffiti[(k + j) % 4]; g.lineWidth = 14 + j * 4; g.beginPath(); let x = 20 + rnd(k * 5 + j) * 60, y = 220 + j * 120 + rnd(k + j) * 60; g.moveTo(x, y); for (let q = 0; q < 6; q++) { x += 25 + rnd(k + j + q) * 10; y += (rnd(k * 3 + q + j) - 0.5) * 90; g.lineTo(x, y); } g.stroke(); } if (k % 3 === 0) { g.fillStyle = graffiti[(k + 1) % 4]; g.font = '700 60px Caladea'; g.fillText(['FREI', 'LOVE', 'HOPE'][k / 3 % 3], 20, 640); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+  const wall = Array.from({ length: 9 }, (_, k) => { const s = new THREE.Group(); const side = PA.cardMat('#B9B4A8'), front = new THREE.MeshStandardMaterial({ map: graffTex(k), roughness: 1 }); const b = new THREE.Mesh(new THREE.BoxGeometry(1.1, 3.6, 0.28), [side, side, side, side, front, side]); b.position.y = 1.8; b.castShadow = b.receiveShadow = true; s.add(b); cyl(0.22, 1.12, '#C9C4B8', 0, 3.6, 0, s, 16).rotation.z = Math.PI / 2; s.position.set(-4.6 + k * 1.15, 0, -3); G.scene.add(s); return s; });
   const crowd = Array.from({ length: 7 }, (_, i) => { const p = person(LK.city(i)); G.scene.add(p.group); return p; });
   const hug = [person(LK.city(1)), person(LK.city(3))]; hug.forEach((p) => G.scene.add(p.group));
   const heart = F(D.heart('#D2312E'), 200, 180, 0.7, { halo: 0.8 }); G.scene.add(heart);
@@ -67,9 +79,13 @@ export function buildShots(E) {
   const GUARD = { body: '#6A7650', pattern: 'vest', patCol: '#4E5636', hat: 'cap', hatCol: '#4E5636', band: '#D2312E', neck: 'collar', neckCol: '#4E5636' };
   const NOTE = PROPS.paper('NOTE'), PAD = PROPS.paper('PRESS');
   // P: the press room (live TV)
-  const P = room(E, { wall: '#8E9AA8', floor: '#6A6A72' });
+  const P = room(E, { wall: '#9A7A5A', floor: '#5A4A44', beams: '#6A4E36' });
+  [-1, 1].forEach((sd) => box(0.3, 6, 8, '#8A6A4A', sd * 4.2, 3, -0.5, P.scene)); box(9, 0.3, 8, '#4A3A30', 0, 6, -0.5, P.scene); box(4.6, 2.6, 0.1, '#7A2A2A', 0, 2.5, -3.85, P.scene);
+  [-0.95, 0.95].forEach((x) => { cyl(0.025, 0.35, '#2A2A33', x, 1.1, -2.25, P.scene, 10); const head = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 8), PA.cardMat('#2A2A33')); head.position.set(x, 1.3, -2.22); head.castShadow = true; P.scene.add(head); cyl(0.06, 0.18, '#BFE0F0', x + 0.35, 1.0, -2.0, P.scene, 12); });
+  [-2, 0, 2].forEach((x) => { const sh = new THREE.Mesh(new THREE.ConeGeometry(0.4, 0.4, 16, 1, true), PA.cardMat('#D8C8A0')); sh.position.set(x, 4.6, -1.5); P.scene.add(sh); const pl = new THREE.PointLight('#FFE2B0', 6, 8, 1.6); pl.position.set(x, 4.3, -1.5); P.scene.add(pl); });
+  const spotP = new THREE.SpotLight('#FFF0D8', 40, 14, 0.5, 0.6, 1.2); spotP.position.set(1.5, 4.8, 3.5); spotP.target.position.set(0, 1.4, -2.6); spotP.castShadow = true; spotP.shadow.mapSize.set(1024, 1024); P.scene.add(spotP, spotP.target);
   P.put(F(D.sign('PRESS CONFERENCE · 9 NOV 1989', { bg: '#3E4A5A', fg: '#FBF3E2', post: false }), 1100, 200, 4.4, { halo: 1 }), 0, 3.4, -3.9);
-  box(3.6, 0.9, 1.0, '#5A4A3A', 0, 0.45, -2.2, P.scene); [-0.7, 0.7].forEach((x) => box(0.05, 0.5, 0.05, '#2A2A33', x, 1.15, -2.6, P.scene));
+  box(3.6, 0.9, 1.0, '#5A3A28', 0, 0.45, -2.2, P.scene); box(3.7, 0.06, 1.1, '#7A5238', 0, 0.92, -2.2, P.scene);
   const official = person(OFF); P.scene.add(official.group);
   const reps = [0, 1, 2, 3].map((i) => { const p = person(REP(i), { height: 1.3 }); P.scene.add(p.group); return p; });
   const tvcam = new THREE.Group(); box(0.5, 0.45, 0.8, '#2A2A33', 0, 1.5, 0, tvcam); box(0.06, 1.3, 0.06, '#2A2A33', 0, 0.65, 0, tvcam); const lamp = box(0.1, 0.1, 0.05, '#D2312E', 0.18, 1.78, 0.38, tvcam); P.scene.add(tvcam); tvcam.position.set(2.2, 0, 0.6); tvcam.rotation.y = -0.6;
