@@ -53,7 +53,7 @@ export function buildShots(E) {
     const brows = [-1, 1].map((k) => { const b = box(0.12, 0.025, 0.02, '#1E1612', k * 0.13, 0.17, 0.35, head); return b; });
     if (plush) { box(0.34, 0.12, 0.06, '#D2312E', 0, 1.0, 0.42, g); sph(0.06, '#D2312E', 0, 1.0, 0.46, g); }
     g.scale.setScalar(s);
-    return { g, head, eyes, brows, set(mood = 'sad', t = 0) { const sad = mood === 'sad'; this.brows.forEach((b, i) => { b.rotation.z = (i ? -1 : 1) * (sad ? -0.45 : 0.3); b.position.y = sad ? 0.17 : 0.2; }); const bl = blink(t, 1.7); this.eyes.forEach((e) => (e.scale.y = bl ? 0.15 : 1)); this.head.rotation.z = sad ? Math.sin(t * 1.3) * 0.08 - 0.12 : Math.sin(t * 4) * 0.12; this.head.rotation.x = sad ? 0.18 : -0.05; return this; } };
+    return { g, head, eyes, brows, set(mood = 'sad', t = 0) { const sad = mood === 'sad'; this.brows.forEach((b, i) => { b.rotation.z = (i ? -1 : 1) * (sad ? 0.4 : -0.25); b.position.y = sad ? 0.17 : 0.2; }); const bl = blink(t, 1.7); this.eyes.forEach((e) => (e.scale.y = bl ? 0.15 : 1)); this.head.rotation.z = sad ? Math.sin(t * 1.3) * 0.08 - 0.12 : Math.sin(t * 4) * 0.12; this.head.rotation.x = sad ? 0.18 : -0.05; return this; } };
   };
   const faceTo = (obj, b, amt = 0.8) => { const c = b.from.clone().lerp(b.to, b.k), p = new THREE.Vector3(); obj.getWorldPosition(p); obj.rotation.y = Math.atan2(c.x - p.x, c.z - p.z) * amt; };
   const beat = (t, end, list) => { let i = 0; while (i < list.length - 1 && t >= list[i + 1][0]) i++; const [s0, from, to, at, at2, look, focus] = list[i], s1 = i < list.length - 1 ? list[i + 1][0] : end; window.BEAT_LT = t - s0; window.BEAT_I = i; return { k: eio(clamp((t - s0) / Math.max(0.3, s1 - s0))), i, from, to, at, at2, look, focus }; };
@@ -127,7 +127,7 @@ export function buildShots(E) {
   box(2.4, 0.5, 1.4, '#F4EFE4', 1.3, 0.25, -2.9, K.scene); box(2.4, 0.18, 1.42, '#6FA0D8', 1.3, 0.56, -2.9, K.scene); box(0.5, 0.18, 0.9, '#FBF3E2', 2.15, 0.72, -2.9, K.scene); box(0.12, 1.1, 1.45, '#C9853F', 2.55, 0.55, -2.9, K.scene);
   box(0.5, 0.6, 0.5, '#C9853F', -0.9, 0.3, -3.2, K.scene); cyl(0.04, 0.5, '#E2B33C', -0.9, 0.85, -3.2, K.scene, 8); const kshade = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.3, 16, 1, true), PA.cardMat('#F2C230')); kshade.position.set(-0.9, 1.15, -3.2); K.scene.add(kshade);
   const nightL = new THREE.PointLight('#FFC27A', 9, 6, 1.5); nightL.position.set(-0.9, 1.3, -2.9); K.scene.add(nightL);
-  const kid = person(LK.kid); K.scene.add(kid.group); const kidBear = bear3(true, 0.36); K.scene.add(kidBear.g);
+  const kid = person(LK.kid); K.scene.add(kid.group); const kidBear = bear3(true, 0.26); K.scene.add(kidBear.g);
   const zz = F((g, w, h) => { g.fillStyle = '#FBF3E2'; g.font = `700 ${h * 0.5}px Caladea`; g.textAlign = 'center'; g.fillText('z', w * 0.3, h * 0.9); g.font = `700 ${h * 0.7}px Caladea`; g.fillText('Z', w * 0.7, h * 0.6); }, 200, 200, 0.5, { halo: 0.4, shadow: false }); zz.mesh.geometry.center(); K.scene.add(zz);
 
   // overlay: a spinning newspaper (classic "the news is out" spin)
@@ -168,7 +168,7 @@ export function buildShots(E) {
       const walking = t < ro - 0.2 || t > mi - 0.4; const x = t < mi - 0.4 ? lerp(-4.2, -0.8, eo(m)) : lerp(-0.8, 2.0, clamp((t - mi + 0.4) / 1.6));
       tr.at(x, 0, 0.5); tr.set({ mood: t > ro - 0.2 && t < mi - 0.4 ? 'proud' : 'happy', legs: walking ? 'walk' : 'stand', phase: t * 7, armR: [70, -60], holdR: RIFLE(false), v: 'r', armL: t > ro - 0.2 && t < mi - 0.4 ? [150, 30] : [30, 0], flip: true, blink: blink(t) });
       guides.forEach((p, i) => { p.group.visible = true; p.at(x - 1.1 - i * 0.9, 0, -0.1 - (i % 2) * 0.6); p.set({ mood: 'happy', legs: walking ? 'walk' : 'stand', phase: t * 7 + i, flip: true, armR: [30, 0], blink: blink(t, i) }); });
-      const b = beat(t, st + d, [[st, V3(-1.0, 2.2, 7.2), V3(-0.4, 2.1, 6.4), V3(-1.4, 1.2, -0.8)], [ro - 0.2, V3(-0.55, 1.75, 2.6), V3(-0.6, 1.75, 2.3), V3(-0.75, 1.65, 0.5), null, LOOKS.close], [mi - 0.4, V3(4.2, 0.9, 3.2), V3(4.0, 1.0, 2.6), V3(1.2, 1.4, -0.4)]]);
+      const b = beat(t, st + d, [[st, V3(-1.0, 2.2, 7.2), V3(-0.4, 2.1, 6.4), V3(-1.4, 1.2, -0.8)], [ro - 0.2, V3(-0.55, 1.75, 2.6), V3(-0.6, 1.75, 2.3), V3(-0.75, 1.65, 0.5), null, LOOKS.close], [mi - 0.4, V3(3.6, 1.3, 4.6), V3(3.2, 1.3, 4.0), V3(0.8, 1.3, -0.2)]]);
       if (b.i === 1) guides.forEach((p) => (p.group.visible = false));
       run(W.scene, wAll, b);
       blit();
@@ -186,7 +186,7 @@ export function buildShots(E) {
       wbear.g.visible = t > ca - 0.25; wbear.g.position.set(lerp(5.0, 1.3, eo(pull)), Math.abs(Math.sin(t * 12)) * 0.08 * (pull < 1 ? 1 : 0), lerp(-0.6, -1.25, eo(pull))); wbear.set('sad', t);
       guides.forEach((p, i) => { p.group.visible = t > ca - 0.25 && i < 2; p.at(lerp(6.0 + i * 0.6, 0.0 + i * 2.6, eo(pull)), 0, -0.4 + i * 0.3); p.set({ mood: 'laugh', legs: pull > 0 && pull < 1 ? 'run' : 'stand', phase: t * 11 + i, flip: i === 0 ? false : pull >= 1 ? false : false, armL: [90, 40], armR: [90, 40], blink: blink(t, i) }); });
       rope.visible = t > ti - 0.1; rope.scale.setScalar(t > ti - 0.1 ? lerp(1.6, 1, eob(seg(t, ti - 0.1, ti + 0.3))) : 1);
-      const b = beat(t, st + d, [[st, V3(-0.7, 1.8, 3.6), V3(-0.9, 1.8, 3.1), V3(-1.0, 1.6, 0.6), null, LOOKS.close], [ca - 0.3, V3(-0.4, 1.9, 6.4), V3(0.1, 1.9, 5.8), V3(1.6, 1.0, -1.0)], [ti - 0.1, V3(1.5, 1.4, 1.6), V3(1.4, 1.35, 1.25), V3(1.3, 1.15, -1.3), null, LOOKS.close, 2.6]]);
+      const b = beat(t, st + d, [[st, V3(-0.7, 1.8, 3.6), V3(-0.9, 1.8, 3.1), V3(-1.0, 1.6, 0.6), null, LOOKS.close], [ca - 0.3, V3(-0.4, 1.9, 6.4), V3(0.1, 1.9, 5.8), V3(1.6, 1.0, -1.0)], [ti - 0.1, V3(1.6, 1.6, 3.0), V3(1.45, 1.55, 2.5), V3(1.3, 1.15, -1.3), null, LOOKS.close, 3.8]]);
       faceTo(wbear.g, b, 0.5); run(W.scene, wAll, b); if (t > ti + 0.1 && t < ti + 0.35) window.SHAKE = 5;
       blit();
       if (b.i === 0) { if (t > no - 0.2) BIG('NOTHING…', pop(t, no - 0.2), INK, 280, 130); else BIG('NO BEARS?', pop(t, da - 0.1), INK, 280, 120); }
@@ -200,7 +200,7 @@ export function buildShots(E) {
       W.tick(t); wReset(); rope.visible = true; wbear.g.visible = true; wbear.g.position.set(1.3, 0, -1.25); wbear.set('sad', t);
       tr.group.visible = true; tr.at(-1.0, 0, 0.6); tr.set({ mood: 'neutral', armR: [70, -60], holdR: RIFLE(false), v: 'r', flip: true, look: [0.6, 0], blink: blink(t) });
       guides.forEach((p, i) => { p.group.visible = i < 2; p.at(i ? 0.9 : -0.1, 0, i ? 0.2 : 0.9); p.set({ mood: 'sly', armR: i ? [120, 20] : [100, -10], armL: [20, 0], flip: true, look: [0.7, 0], talk: t < sh + 0.3 ? talk(t + i) : 0, blink: blink(t, i) }); });
-      const b = beat(t, st + d, [[st, V3(-0.3, 1.7, 3.4), V3(-0.2, 1.7, 3.0), V3(0.3, 1.5, 0.4), null, LOOKS.close], [sh - 0.12, V3(1.45, 1.4, 0.4), V3(1.4, 1.38, 0.15), V3(1.3, 1.32, -1.2), null, LOOKS.close, 1.4]]);
+      const b = beat(t, st + d, [[st, V3(-0.3, 1.7, 3.4), V3(-0.2, 1.7, 3.0), V3(0.3, 1.5, 0.4), null, LOOKS.close], [sh - 0.12, V3(1.45, 1.55, 1.9), V3(1.4, 1.5, 1.5), V3(1.3, 1.3, -1.2), null, LOOKS.close, 2.8]]);
       if (b.i === 1) { tr.group.visible = false; guides.forEach((p) => (p.group.visible = false)); window.SHAKE = 9 * (1 - clamp((t - sh + 0.12) / 0.5)); }
       faceTo(wbear.g, b, 0.5); run(W.scene, wAll, b);
       blit();
@@ -213,9 +213,9 @@ export function buildShots(E) {
     add({ id: 'S05', at: st, note: 'beat 1: close on Roosevelt, he looks at the bear and his face softens; reverse: the bear blinks up at him; beat 2: he lowers the rifle and throws up a flat hand: NO WAY! (shake); beat 3: wide, the guides gasp, the bear perks up happily', draw(lt, d, t, blit) {
       W.tick(t); wReset(); rope.visible = true; wbear.g.visible = true; wbear.g.position.set(1.3, 0, -1.25); wbear.set(t > nt ? 'happy' : 'sad', t);
       const no = t > nw - 0.15;
-      tr.group.visible = true; tr.at(-1.0, 0, 0.6); tr.set({ mood: no ? 'angry' : t > lo + 0.4 ? 'sad' : 'neutral', armR: no ? [10, 0] : [70, -60], holdR: no ? RIFLE(true) : RIFLE(false), v: no ? 'rd' : 'r', armL: no ? [110, -20] : [20, 0], flip: true, look: no ? [0, 0] : [0.7, 0], talk: t > nw && t < fa + 0.3 ? talk(t) : 0, blink: blink(t) });
+      tr.group.visible = true; tr.at(-1.0, 0, 0.6); tr.set({ mood: no ? 'angry' : t > lo + 0.4 ? 'worried' : 'neutral', armR: no ? [10, 0] : [70, -60], holdR: no ? RIFLE(true) : RIFLE(false), v: no ? 'rd' : 'r', armL: no ? [110, -20] : [20, 0], flip: true, look: no ? [0, 0] : [0.7, 0], talk: t > nw && t < fa + 0.3 ? talk(t) : 0, blink: blink(t) });
       guides.forEach((p, i) => { p.group.visible = i < 2; p.at(i ? 0.9 : -0.1, 0, i ? 0.2 : 0.9); p.set({ mood: t > nt ? 'shock' : 'sly', armL: t > nt ? [150, 40] : [20, 0], armR: t > nt ? [150, 40] : [20, 0], flip: false, look: [-0.7, 0], blink: blink(t, i) }); });
-      const b = beat(t, st + d, [[st, V3(-0.9, 1.72, 2.5), V3(-0.95, 1.72, 2.2), V3(-1.0, 1.65, 0.6), null, LOOKS.close, 1.7], [lo + 0.8, V3(1.3, 1.35, 0.6), V3(1.3, 1.35, 0.4), V3(1.3, 1.3, -1.2), null, LOOKS.close, 1.6], [nw - 0.15, V3(-0.85, 1.7, 2.9), V3(-0.9, 1.72, 2.4), V3(-1.0, 1.55, 0.6), null, LOOKS.close], [nt - 0.1, V3(0.2, 2.2, 6.4), V3(0.2, 2.1, 5.8), V3(0.3, 1.2, -0.8)]]);
+      const b = beat(t, st + d, [[st, V3(-0.9, 1.72, 2.5), V3(-0.95, 1.72, 2.2), V3(-1.0, 1.65, 0.6), null, LOOKS.close, 1.7], [lo + 0.8, V3(1.2, 1.55, 2.1), V3(1.25, 1.5, 1.8), V3(1.3, 1.3, -1.2), null, LOOKS.close, 3.1], [nw - 0.15, V3(-0.85, 1.7, 2.9), V3(-0.9, 1.72, 2.4), V3(-1.0, 1.55, 0.6), null, LOOKS.close], [nt - 0.1, V3(0.15, 2.4, 9.6), V3(0.15, 2.3, 8.8), V3(0.15, 1.3, -0.8)]]);
       if (b.i === 1) { tr.group.visible = false; guides.forEach((p) => (p.group.visible = false)); }
       if (b.i === 2 && t < nw + 0.35) window.SHAKE = 8;
       faceTo(wbear.g, b, 0.5); run(W.scene, wAll, b);
@@ -254,15 +254,15 @@ export function buildShots(E) {
         blit(); BIG('BROOKLYN', pop(t, br - 0.1), '#2E7D4A', 280, 140); return;
       }
       if (t < ca - 0.15) {
-        morris.group.visible = rose.group.visible = true; morris.at(-0.85, 0, -2.45); rose.at(0.85, 0, -2.45);
+        morris.group.visible = rose.group.visible = true; morris.at(-0.6, 0, -2.45); rose.at(0.6, 0, -2.45);
         [morris, rose].forEach((p, i) => p.set({ mood: t > se ? 'happy' : 'neutral', armR: [80 + Math.sin(t * 18 + i) * 25, -40], armL: [80 + Math.cos(t * 18 + i) * 25, -40], look: [i ? -0.4 : 0.4, 0.5], blink: blink(t, i) }));
         const g = eob(seg(t, se - 0.2, ca - 0.3)); newBear.g.scale.setScalar(0.3 * Math.max(0.05, g)); newBear.set('happy', t); fabric.forEach((f) => (f.visible = g < 0.6));
-        const b = beat(t, ca - 0.15, [[mo - 0.15, V3(0.2, 2.0, 2.2), V3(0, 2.0, 1.7), V3(0, 1.4, -2.0), null, LOOKS.close], [se - 0.1, V3(0.1, 1.55, -0.2), V3(0.05, 1.5, -0.45), V3(0, 1.15, -1.5), null, LOOKS.close, 1.0]]);
+        const b = beat(t, ca - 0.15, [[mo - 0.15, V3(0.2, 1.9, 3.4), V3(0, 1.9, 2.9), V3(0, 1.45, -2.0), null, LOOKS.close], [se - 0.1, V3(0.1, 1.7, 0.9), V3(0.05, 1.65, 0.5), V3(0, 1.3, -1.7), null, LOOKS.close, 2.1]]);
         faceTo(newBear.g, b, 0.6); run(R.scene, [morris, rose], b);
         blit(); if (b.i === 0) BIG('MORRIS & ROSE', pop(t, mo - 0.1), '#B8322D', 280, 120); else BIG('SEW, SEW, SEW!', pop(t, se - 0.1), INK, 280, 110); return;
       }
       B.tick(t); bReset(); shopBear.set('happy', t); const ap = eob(seg(t, ca - 0.15, ca + 0.25)); shopBear.g.scale.setScalar(0.42 * Math.max(0.05, ap)); tag.scale.setScalar(Math.max(0.01, eob(seg(t, ca + 0.3, ca + 0.6))));
-      const b = beat(t, st + d, [[ca - 0.15, V3(-1.2, 1.4, 0.4), V3(-1.25, 1.35, 0.1), V3(-1.3, 1.15, -2.4), null, LOOKS.close, 2.2]]);
+      const b = beat(t, st + d, [[ca - 0.15, V3(-1.15, 1.45, 1.0), V3(-1.15, 1.4, 0.6), V3(-1.15, 1.15, -2.4), null, LOOKS.close, 3.0]]);
       faceTo(shopBear.g, b, 0.6); run(B.scene, bAll, b);
       blit(); BIG("TEDDY'S BEAR!", pop(t, ca + 0.5), '#B8322D', 280, 130);
     } });
@@ -280,8 +280,8 @@ export function buildShots(E) {
         if (b.i === 0) BIG('EVERYONE WANTED ONE!', pop(t, ev), '#B8322D', 280, 100); else badge('100+ YEARS LATER', 540, 300, pop(t, hu - 0.2), 90);
         return;
       }
-      kid.group.visible = true; kid.at(0.2, 0, -1.4); kid.set({ mood: t > ki + 1.0 ? 'tired' : 'happy', armL: [100, 70], armR: [100, 70], bob: Math.sin(t * 3) * 3, blink: t > ki + 1.0 ? 1 : blink(t) });
-      kidBear.g.position.set(0.2, 0.52, -1.08); kidBear.set('happy', t);
+      kid.group.visible = true; kid.at(0.2, 0, -1.4); kid.set({ mood: t > ki + 1.0 ? 'tired' : 'happy', armL: [70, 80], armR: [70, 80], bob: Math.sin(t * 3) * 3, blink: t > ki + 1.0 ? 1 : blink(t) });
+      kidBear.g.position.set(0.2, 0.62, -1.12); kidBear.set('happy', t);
       zz.visible = t > ki + 0.8; zz.position.set(0.75, 1.55 + ((t * 0.4) % 0.3), -1.3); zz.scale.setScalar(Math.max(0.01, eob(seg(t, ki + 0.8, ki + 1.1))));
       const b = beat(t, st + d, [[ki - 0.15, V3(0.4, 1.45, 2.4), V3(0.3, 1.35, 1.9), V3(0.2, 1.05, -1.4), null, LOOKS.close]]);
       faceTo(kidBear.g, b, 0.6); run(K.scene, [kid], b);
