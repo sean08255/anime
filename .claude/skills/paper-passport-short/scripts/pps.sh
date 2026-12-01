@@ -9,7 +9,8 @@
 #   pps.sh clean <name> "t1,t2,..."   full-res frames with NO captions/stickers -> review/clean/ (for the thumbnail)
 #   pps.sh thumb <name>               build youtube/<name>-thumb.jpg (+16x9) from <name>/thumb.json
 #   pps.sh zip <name> <Country>       package video + thumbnails + srt + upload sheet -> <repo>/PaperPassport-<Country>.zip
-set -e
+set -e -o pipefail
+python3 -c 'import numpy, scipy, PIL' 2>/dev/null || pip install -q numpy scipy pillow >/dev/null 2>&1 || true
 K="$(cd "$(dirname "$0")/.." && pwd)"; R="$(cd "$K/../../.." && pwd)"
 [ -z "$CHROME" ] && for c in /opt/pw-browsers/chromium-*/chrome-linux*/chrome; do [ -x "$c" ] && export CHROME="$c"; done
 LOW='&res=0.6&aa=0&shadow=2048'
