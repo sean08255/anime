@@ -11,7 +11,7 @@ Goal: a Short people watch to the END. Every video must have ALL of these (they 
 2. **A hook a scroller gets in ONE second (pro feedback).** Line 0 states the surprising angle in plain words about something on screen — e.g. "This man opened the Berlin Wall by accident, with just one word." Not a vague topic ("what Iceland has with mosquitoes" gets skipped). Frame 1 shows the person/thing the line is about, with a big sticker (THIS MAN…). Cut to the payoff picture only when the narration names it, then back. No confusing REWIND tricks.
 3. **Motivated cuts only (pro feedback: "weird pacing, random angle changes").** Cut ONLY when something new happens: a new speaker, a reaction, an action (stamp, gate opens), or the narration names a new place/thing. Usually 1–2 beats per line, never a new angle "just because". No automatic punch-in zooms (removed from main.js). Camera moves are slow and short (the rig shortens every move to 40 %). Screen shake only on real impacts.
 4. **Character acting.** People walk in, turn heads (`look`, `flip`), jump (`legs: 'jump'`), sprint off, shrug, hug, react with big moods (shock/laugh/worried/sly). Nobody just stands and talks.
-5. **Sound design.** Cues for every action: `crowd` murmur, `cheer`, `typewriter`, `flash`, `stamp`, `slam`, `boing`, `gulp`, `heartbeat`, `whoosh`, `pop`, `tock`… (see tools/mix.py FX list).
+5. **Sound design — less is more (expert feedback: "too many whooshes/SFX").** No whoosh on every cut; at most ~1 cue per real action, no rows of footstep ticks, and the CTA gets only a pop (Like) and a ding (Subscribe). Useful cues: `crowd` murmur, `cheer`, `typewriter`, `flash`, `stamp`, `slam`, `boing`, `gulp`, `heartbeat`, `whoosh`, `pop`, `tock`… (see tools/mix.py FX list).
 6. **Big, few words.** One 1–3-word sticker per beat, size 110–160 (`BIG('OPEN!', ...)`). Never sentences on screen.
 7. **Look:** real 3D sets (boxes/cylinders, lit windows, spot/flood lights with shadows) + paper-puppet characters; calm textures (no heavy grain); smooth motion (no stop-motion stepping). **No character drift (pro feedback):** cut-outs stay planted — no idle sway, and they face one fixed point per shot (the rig does this); people only move when they act (walk in, jump, run off).
 8. **CTA ending:** "Want more stories like this? Like and subscribe!" with Pip slapping the giant LIKE / SUBSCRIBE buttons (`likeSub()`).
@@ -32,6 +32,13 @@ Name projects `<country>-story` in the repo root. Read `examples/germany-shots.j
 8. **Thumbnail:** pick the payoff frame (background) and a shocked character close-up (inset); `pps.sh clean <name> "29.0,18.0"`; look at the clean frames; write `<name>/thumb.json` (see `examples/germany-thumb.json`: bg, inset {t, crop}, line1 white, line2 yellow hook 2–4 words, tag); `pps.sh thumb <name>`; LOOK at both thumbnails (the inset must show a face + the key prop).
 9. **Upload sheet:** write `<name>/youtube/<name>-YOUTUBE.txt` exactly like `examples/germany-YOUTUBE.txt`: title (≤ 60 chars, emoji flag, ends "#shorts") + 2 alternates, description (hook question, 2–3 sentence story, "Want more stories like this? Like and subscribe! 👍🔔", channel line, Sources, hashtags), 8–10 hashtags, tags line, settings (not made for kids, no age restriction, Education, Unlisted → schedule 8:00 AM Philippine time).
 10. `pps.sh zip <name> <Country>` → `PaperPassport-<Country>.zip` (video, 9:16 + 16:9 thumbnails, .srt, upload sheet). Send it to the user. Commit + push the project (zips are git-ignored).
+
+## Continuity checks (expert feedback — check these on every contact sheet)
+- **Nobody floats:** people standing on walls/props must stand on a real surface (watch gaps, gates, doorways).
+- **Nobody respawns:** when a shot continues a crowd/person from the previous shot, start them exactly where the last shot left them.
+- **Nobody is clipped:** hats and raised arms must stay whole (Toon cards have `PAD_T`/`PAD_X` padding — keep it).
+- **Entrances are visible:** when the script says people arrive/rush in, show them crossing into frame from the edges.
+- **Props never cover faces** (flying papers, scrolls, letter cards).
 
 ## Requirements / notes
 - Chromium+Playwright preinstalled (pps.sh finds it); `ffmpeg`; Python 3 with numpy, scipy, Pillow (mix.py, thumb.py).
