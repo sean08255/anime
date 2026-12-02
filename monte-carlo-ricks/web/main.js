@@ -2,7 +2,7 @@
 import * as THREE from './lib/three.module.js';
 import * as T from './toon.js';
 import { buildWorld } from './world.js';
-import { TOTAL, shotAt, camAt, dofAt, lightFor, actorsAt, worldAt } from './story.js';
+import { TOTAL, shotAt, camAt, dofAt, lightFor, actorsAt, worldAt, setForce } from './story.js';
 
 const QS = new URLSearchParams(location.search);
 const RES = +(QS.get('res') || 1);
@@ -165,12 +165,15 @@ const swapForNd = (on) => {
   });
 };
 
-window.renderFrame = (f) => {
+// cap: render the outgoing shot past its cut (state held at frame cap, camera keeps its velocity) for moving dissolves
+window.renderFrame = (f0, cap) => {
+  const f = cap != null ? cap : f0;
   const S = shotAt(f), L = lightFor(S, f), C = camAt(f);
+  if (cap != null) { const C1 = camAt(cap - 1), k = f0 - cap; C.pos = C.pos.map((v, i) => v + (v - C1.pos[i]) * k); C.look = C.look.map((v, i) => v + (v - C1.look[i]) * k); C.whip = null; }
   applyLight(L);
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0));
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-  world.update(worldAt(f), f, L, camera);
+  world.update(worldAt(f), f0, L, camera);
   placeSun(L, new THREE.Vector3(...(C.shadowAt || C.look)));
   drawActors(actorsAt(f, T), camera);
   sky.position.copy(camera.position);

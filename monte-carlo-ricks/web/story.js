@@ -22,7 +22,10 @@ export const SHOTS = [
   { id: 'frets', a: 1703, b: 1808, light: 'night' },  // In the end, the casino has to move the metal dividers every single night.
   { id: 'finale', a: 1809, b: 99999, light: 'hall' }, // But it's too late. Jagger cashes out two million francs, and walks out the way he walked in... without placing another bet.
 ];
-export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
+let FORCE = null; export const setForce = (id) => { FORCE = id ? SHOTS.find((s) => s.id === id) : null; };
+export const shotAt = (f) => FORCE || SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
+// cuts that get an 8-frame moving dissolve (the outgoing shot keeps running underneath)
+export const DISSOLVES = [208, 298, 762, 1138, 1308, 1421, 1634, 1703, 1809];
 
 // ---------- math ----------
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -66,7 +69,7 @@ const MX = MILL.x;
 // k(frame, pos, look, fov, roll, ease)
 const k = (f, pos, look, fov = 40, roll = 0, ease = 'sm') => ({ f, pos, look, fov, roll, ease });
 const J0 = (f) => jaggerHook(f);
-const KEYS = [
+const ALLKEYS = [
   // HOOK — frame 0 already moving: Jagger strides through the swinging doors toward us, clerks behind him
   k(0, [1.0, 1.45, 9.6], [0.0, 1.15, 13.0], 46, -2),
   k(70, [0.9, 1.45, 4.6], [0.0, 1.15, 7.9], 44, 1),                 // "Monte" 77
@@ -113,8 +116,8 @@ const KEYS = [
   k(934, [MX + 3.5, 1.7, 5.55], [MX + 3.1, 0.95, 3.4], 44, -1, 'eo'),   // "Time." wide: Jagger + worker laugh
   k(943, [MX + 3.45, 1.72, 5.6], [MX + 3.1, 0.95, 3.4], 45, 1),
   // BOOKS — whip back to the casino desk, notebooks pile up, fly to wheel 4, nine numbers glow
-  k(944, [DESK[0] + 2.4, 1.7, DESK[2] + 3.0], [DESK[0] + 3.5, 1.3, DESK[2] + 1.0], 46, -6),
-  k(958, [DESK[0] + 1.7, 1.55, DESK[2] + 2.6], [DESK[0] + 0.1, 1.05, DESK[2]], 44, 1, 'eo'),
+  k(944, [DESK[0] + 2.8, 1.65, DESK[2] + 2.9], [DESK[0] + 0.9, 1.1, DESK[2] + 0.3], 46, -6),
+  k(958, [DESK[0] + 2.3, 1.55, DESK[2] + 2.9], [DESK[0] + 0.75, 1.05, DESK[2] + 0.4], 50, 1, 'eo'),
   k(985, [DESK[0] + 0.6, 1.25, DESK[2] + 1.25], [DESK[0] - 0.15, 0.98, DESK[2]], 36, -2), // "notebooks pile up"
   k(1012, [DESK[0] + 1.1, 1.45, DESK[2] + 1.7], [DESK[0] + 0.8, 1.15, DESK[2] + 0.2], 40, 2),
   k(1040, [-5.2, 1.6, -2.4], [-3.7, 1.0, 0.0], 46, -3, 'sm'),        // fly across the hall to wheel 4
@@ -166,7 +169,7 @@ const KEYS = [
 ];
 const SETS = { hall: { x0: -10.7, x1: 10.7, z0: -13.7, z1: 13.8, y1: 7.0 } };
 const camRaw = (f) => {
-  let c;
+  let c; const KEYS = FORCE ? ALLKEYS.filter((k) => k.f >= FORCE.a && k.f <= FORCE.b) : ALLKEYS;
   if (f <= KEYS[0].f) c = { ...KEYS[0] };
   else if (f >= KEYS[KEYS.length - 1].f) c = { ...KEYS[KEYS.length - 1] };
   else { const i = KEYS.findIndex((kk, j) => f >= kk.f && f < KEYS[j + 1].f), a = KEYS[i], b = KEYS[i + 1];
@@ -375,7 +378,7 @@ export const actorsAt = (f, T) => {
       const up = f >= WF[104] - 3;
       out.push(C('jagger', [dx + 1.0, 0, dz + 0.25], { expr: up ? (f >= WF[110] ? 'grin' : 'shock') : 'think', R: up ? 'point' : 'hold', propR: up ? null : 'magnifier', L: 'chin', look: up ? 0.9 : -0.6, headTilt: sway(f, 3, 3) }, { f }));
       // clerks bring notebooks in a stream
-      [0, 1, 2].forEach((i) => { const ph = ((f - 944 + i * 22) % 66) / 66, x = dx + 2.6 - ph * 2.1, z = dz + 0.95 + i * 0.2; if (f > 1020) return; out.push(C(CLERKS[i + 1], [x, 0, z], { walk: walkPhase(ph * 3), expr: 'smile', L: 'holdUp', propL: 'book', R: 'hang', look: -0.6 }, { f })); });
+      [0, 1, 2].forEach((i) => { const ph = ((f - 944 + i * 22) % 66) / 66, x = dx + 2.5 - ph * 0.8, z = dz - 0.1 - i * 0.15; if (f > 1020) return; out.push(C(CLERKS[i + 1], [x, 0, z], { walk: walkPhase(ph * 3), expr: 'smile', L: 'holdUp', propL: 'book', R: 'hang', look: -0.6 }, { f })); });
       if (f > 1012) { croupiers(out, f, [0, 1, 2, 4, 5]); extras(out, f, [0, 1, 2]); }
       break;
     }
