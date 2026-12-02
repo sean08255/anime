@@ -24,7 +24,7 @@ sheet) cd "$P"; SOFTWARE_GL=1 QS="$LOW" timeout 1200 node tools/capture.mjs shee
 frames) cd "$P"; rm -rf review/fx; SOFTWARE_GL=1 QS="$LOW" timeout 600 node tools/capture.mjs frames review/fx "$3" >/dev/null 2>&1
        ffmpeg -v error -y -pattern_type glob -i 'review/fx/*.jpg' -vf scale=360:640,tile=$(ls review/fx | wc -l)x1 review/fx.jpg; echo "$P/review/fx.jpg";;
 render) cd "$P"; node tools/capture.mjs cues | tail -1; python3 tools/mix.py . | tail -1
-       SOFTWARE_GL=1 QS="$LOW" FPS=24 timeout 3000 node tools/capture.mjs video renders/raw.mp4 2>&1 | tail -c 150; echo
+       SOFTWARE_GL=1 QS="$LOW" FPS=24 timeout 7200 node tools/capture.mjs video renders/raw.mp4 2>&1 | tail -c 150; echo
        ffmpeg -v error -y -i renders/raw.mp4 -vf "eq=saturation=1.08:contrast=1.03" -c:v libx264 -crf 18 -preset medium -c:a copy "renders/$N.mp4" && rm renders/raw.mp4
        python3 "$K/scripts/srt.py" "$P" && echo "done: $P/renders/$N.mp4";;
 clean) cd "$P"; rm -rf review/clean; SOFTWARE_GL=1 QS='&res=1&aa=4&shadow=4096&clean=1' timeout 900 node tools/capture.mjs frames review/clean "$3" 2>&1 | tail -1; ls review/clean;;
