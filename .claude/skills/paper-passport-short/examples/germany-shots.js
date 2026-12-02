@@ -107,28 +107,24 @@ export function buildShots(E) {
   const run = (scene, actors, b) => shoot(scene, actors, b.from, b.to, b.at, b.at2 || null, b.k, b.look || LOOKS.field, b.focus);
   const BIG = (text, s, col = '#B8322D', y = 280, size = 130, rot = -0.03) => sticker(text, y, s, col, size, rot);
 
-  // 1 · COLD OPEN + HOOK: flash of the payoff (Wall open, party), REWIND, then Pip at the closed Wall
-  { const ma = Wd('mistake?', 0), rw = Wd('because', 0) - 0.15;
-    add({ id: 'S01', at: 0, note: 'COLD OPEN: for a split second we see the payoff — fireworks, people dancing on the open Wall; then a VHS REWIND smear; then Pip walks up to the closed Wall, looks up, and jumps when he hears "mistake"', draw(lt, d, t, blit) {
-      G.tick(t); gReset();
-      if (t < rw) { // the payoff flash
-        boomG.rotation.z = 1.4; fws.forEach((f, i) => { f.visible = true; const a = ((t * 0.9 + i * 0.37) % 1); f.position.set(-2.5 + i * 2.5, 6 + i * 0.4, -6); f.scale.setScalar(Math.max(0.01, eo(a))); f.mesh.material.opacity = 1 - a; });
+  // 1 · HOOK (clear in the first second for someone scrolling): THIS MAN on live TV → he OPENED THE BERLIN WALL → BY ACCIDENT, WITH ONE WORD
+  { const be = Wd('Berlin', 0) - 0.05, ac = Wd('accident', 0) - 0.05, on = Wd('one', 0);
+    add({ id: 'S01', at: 0, note: 'HOOK: close on the official at the press desk, LIVE light blinking: THIS MAN…; cut (on "Berlin Wall") to the gate swinging open, crowds cheering on the Wall, fireworks: OPENED THE BERLIN WALL; cut back to his face, he freezes, sweating: BY ACCIDENT?! … WITH ONE WORD!', draw(lt, d, t, blit) {
+      if (t >= be && t < ac) { G.tick(t); gReset(); boomG.rotation.z = 1.4 * eob(seg(t, be, be + 0.5));
+        fws.forEach((f, i) => { f.visible = true; const a = ((t * 0.9 + i * 0.37) % 1); f.position.set(-2.5 + i * 2.5, 6 + i * 0.4, -6); f.scale.setScalar(Math.max(0.01, eo(a))); f.mesh.material.opacity = 1 - a; });
         crowd.forEach((p, i) => { p.group.visible = true; p.at(-3.4 + i * 1.15 + (i > 3 ? 1.15 : 0), 3.0, -3.0); p.set({ mood: 'laugh', armL: [150 + Math.sin(t * 9 + i) * 15, 20], armR: [150, 20], legs: (Math.floor(t * 6) + i) % 2 ? 'jump' : 'stand', blink: 0 }); });
-        const b = beat(t, rw, [[0, V3(0.1, 3.4, 10.5), V3(0, 3.6, 9.4), V3(0, 3.2, -2)]]); run(G.scene, gAll, b); window.SHAKE = 4;
-        blit(); BIG('NOV 9, 1989', pop(t, 0.05), INK, 280, 120);
-        // REWIND smear in the last 0.35 s of the flash
-        const rr = seg(t, rw - 0.35, rw); if (rr > 0) { ctx.save(); ctx.globalAlpha = 0.5 * rr; for (let y = 0; y < 1920; y += 24) { ctx.fillStyle = (y / 24) % 2 ? '#FFFFFF' : '#000000'; ctx.fillRect(Math.sin(y * 0.3 + t * 40) * 60 * rr, y, 1080, 6); } ctx.restore(); BIG('◀◀ REWIND', pop(t, rw - 0.35), '#2E5FB0', 1560, 110, 0); }
-        return;
-      }
-      const walk = clamp((t - rw) / 1.0), jumped = t > ma - 0.15;
-      gPip.group.visible = true; gPip.at(lerp(-2.2, -0.3, eo(walk)), 0, 0.6);
-      gPip.set(pipSt(t, jumped ? 'shock' : walk < 1 ? 'happy' : 'neutral', { legs: walk < 1 ? 'walk' : jumped && t < ma + 0.4 ? 'jump' : 'stand', phase: t * 7, look: jumped ? [0, 0] : [0.4, -0.8], armL: jumped ? [160, 40] : [20, 0], armR: jumped ? [160, 40] : [60, -60], sweat: jumped ? 1 : 0 }));
-      const b = beat(t, d, [[rw, V3(-1.0, 1.4, 6.6), V3(-0.4, 1.6, 6.2), V3(-0.6, 1.6, -1)], [ma - 0.15, V3(0.1, 1.5, 4.2), V3(0.0, 1.5, 3.9), V3(-0.3, 1.5, 0.6), null, LOOKS.close]]);
-      run(G.scene, gAll, b); if (jumped) window.SHAKE = 6 * (1 - clamp((t - ma + 0.15) / 0.4));
+        const b = beat(t, ac, [[be, V3(0.1, 3.4, 10.5), V3(0, 3.5, 9.6), V3(0, 3.2, -2)]]); run(G.scene, gAll, b);
+        blit(); BIG('OPENED THE BERLIN WALL', pop(t, be), '#2E7D4A', 280, 95); return; }
+      onair.visible = Math.floor(t * 3) % 2 === 0; lamp.visible = onair.visible; stamp.visible = false; sheets.forEach((s) => (s.visible = false)); reps.forEach((p) => (p.group.visible = false));
+      official.group.visible = true; official.at(0, 0, -2.75);
+      const after = t >= ac; official.set({ mood: after ? (t > on ? 'shock' : 'worried') : 'happy', armR: [70, -60], holdR: NOTE, v: 'n', sweat: after ? 1 : 0, talk: !after ? talk(t) : 0, blink: after ? 0 : blink(t) });
+      const b = after ? beat(t, d, [[ac, V3(0.1, 1.85, 1.0), V3(0.05, 1.85, 0.8), V3(0, 1.72, -2.75), null, LOOKS.close, 3.6]]) : beat(t, be, [[0, V3(0.2, 1.9, 2.0), V3(0.1, 1.88, 1.6), V3(0, 1.7, -2.75), null, LOOKS.close, 4.4]]);
+      run(P.scene, [official], b); if (after && t > on && t < on + 0.3) window.SHAKE = 7;
       blit();
-      if (t < ma - 0.15) BIG('HOW?', pop(t, rw + 0.1), INK, 280, 140); else BIG('A MISTAKE?!', pop(t, ma - 0.15), '#B8322D', 280, 130);
+      if (!after) { BIG('THIS MAN…', pop(t, 0.12), INK, 280, 140); badge('● LIVE TV', 540, 1560, pop(t, 0.3), 80, '#D2312E', '#FBF3E2'); }
+      else if (t < on) BIG('BY ACCIDENT?!', pop(t, ac), '#B8322D', 280, 140); else BIG('WITH ONE WORD!', pop(t, on), '#B8322D', 280, 120);
     } });
-    cue(0, 'flash', { gain: 0.8 }); cue(0.05, 'cheer', { dur: 1.8, gain: 0.9 }); cue(0.4, 'sparkle', { dur: 1 }); cue(Wd('because', 0) - 0.5, 'slide', { dur: 0.4, gain: 0.7 }); for (let i = 0; i < 4; i++) cue(Wd('because', 0) - 0.1 + i * 0.25, 'tock', { gain: 0.3 }); cue(Wd('mistake?', 0) - 0.15, 'boing', { gain: 0.7 }); }
+    cue(0, 'pop', { gain: 0.6 }); for (let i = 0; i < 3; i++) cue(0.25 + i * 0.4, 'flash', { gain: 0.45 }); cue(be, 'whoosh', { gain: 0.8 }); cue(be + 0.05, 'cheer', { dur: 1.1, gain: 0.9 }); cue(be + 0.2, 'sparkle', { dur: 0.8 }); cue(ac, 'boing', { gain: 0.6 }); cue(ac + 0.2, 'heartbeat', { gain: 0.5 }); cue(on, 'slam', { gain: 0.9 }); }
 
   // 2 · the new travel rule, meant to start the NEXT DAY — the official strolls in whistling
   { const st = cut(1), ni = Wd('nineteen', 1), tr = Wd('travel', 1), ne = Wd('next', 1);
@@ -192,11 +188,11 @@ export function buildShots(E) {
       G.tick(t); gReset();
       [...crowd, ...more].forEach((p, i) => { p.group.visible = true; const x0 = (i % 2 ? 1 : -1) * (5 + (i % 4)); p.at(lerp(x0, -2.2 + (i % 8) * 0.6, eo(clamp((t - st - i * 0.08) / 2))), 0, -1.0 - (i % 3) * 0.5); const arrived = t - st - i * 0.08 > 2; p.set({ mood: 'happy', legs: arrived ? 'stand' : 'run', phase: t * 10 + i, armL: arrived ? [150, 20] : [60, 50], armR: [60, 50], blink: blink(t, i) }); });
       guards.forEach((p, i) => { p.group.visible = true; p.at(-0.3 + i * 0.6, 0, -2.4); p.set({ mood: 'worried', sweat: 1, look: [i ? -0.5 : 0.5, 0], blink: blink(t, i) }); });
-      const b = beat(t, st + d, [[st, V3(0.2, 2.8, 9.4), V3(0, 2.6, 8.6), V3(0, 1.6, -2)], [st + 1.1, V3(-3.0, 0.9, 5.2), V3(-2.0, 1.0, 4.8), V3(0, 1.3, -1.5), null, LOOKS.field], [th + 0.6, V3(0.15, 1.9, 0.6), V3(0.1, 1.9, 0.3), V3(0, 1.8, -2.4), null, LOOKS.close, 2.8]]);
-      if (b.i === 2) [...crowd, ...more].forEach((p) => (p.group.visible = false));
+      const b = beat(t, st + d, [[st, V3(0.2, 2.8, 9.4), V3(0, 2.6, 8.6), V3(0, 1.6, -2)], [th + 0.6, V3(0.15, 1.9, 0.6), V3(0.1, 1.9, 0.3), V3(0, 1.8, -2.4), null, LOOKS.close, 2.8]]);
+      if (b.i === 1) [...crowd, ...more].forEach((p) => (p.group.visible = false));
       run(G.scene, gAll, b);
       blit();
-      if (b.i < 2) BIG('THOUSANDS!', pop(t, th - 0.1), '#B8322D', 280, 130); else BIG('GULP.', pop(t, th + 0.6), INK, 280, 130);
+      if (b.i < 1) BIG('THOUSANDS!', pop(t, th - 0.1), '#B8322D', 280, 130); else BIG('GULP.', pop(t, th + 0.6), INK, 280, 130);
     } });
     cue(st, 'whoosh'); cue(st, 'crowd', { dur: 2.9, gain: 1.0 }); for (let i = 0; i < 10; i++) cue(st + 0.1 + i * 0.22, 'tock', { gain: 0.3 }); cue(Wd('thousands', 5) + 0.7, 'gulp', { gain: 0.8 }); }
 

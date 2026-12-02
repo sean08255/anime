@@ -20,7 +20,7 @@ function draw(t) {
   // stop-motion: the animation advances 12 times a second ("on twos"); captions and the soundtrack stay smooth
   const tq = t, lt = t - sh.at; window.STEP = 0; // smooth motion (no stop-motion stepping)
   window.TT = t; window.BEAT_LT = lt; window.BEAT_I = 0; window.SHAKE = 0;
-  const blit = () => { const bl = window.BEAT_LT, punch = (i > 0 || window.BEAT_I > 0) ? 0.07 * Math.pow(1 - clamp(bl / 0.35), 2) : 0, sh = window.SHAKE || 0; ctx.save(); if (sh) ctx.translate(Math.sin(t * 91) * sh, Math.cos(t * 77) * sh); if (punch > 0) { ctx.translate(W / 2, H / 2); ctx.scale(1 + punch, 1 + punch); ctx.translate(-W / 2, -H / 2); } ctx.drawImage(GL, 0, 0, W, H); ctx.restore(); paperOverlay(ctx); };
+  const blit = () => { const bl = window.BEAT_LT, punch = 0 /* no automatic punch-in zooms: cuts must be motivated by the story */, sh = window.SHAKE || 0; ctx.save(); if (sh) ctx.translate(Math.sin(t * 91) * sh, Math.cos(t * 77) * sh); if (punch > 0) { ctx.translate(W / 2, H / 2); ctx.scale(1 + punch, 1 + punch); ctx.translate(-W / 2, -H / 2); } ctx.drawImage(GL, 0, 0, W, H); ctx.restore(); paperOverlay(ctx); };
   ctx.save(); sh.draw(lt, d, tq, blit); ctx.restore();
   ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
   const fade = clamp((T.dur - t) / 0.4);

@@ -118,8 +118,14 @@ export function rig(E) {
   const LOOKS = { field: { bloom: 0.1, aperture: 0.0022, maxblur: 0.011 }, close: { bloom: 0.1, aperture: 0.003, maxblur: 0.012 }, wide: { bloom: 0.1, aperture: 0.0011, maxblur: 0.008, fov: 44 } };
   const shoot = (scene, actors, from, to, at, at2, k, look = LOOKS.field, focus) => {
     if (cam.fov !== (look.fov || 36)) { cam.fov = look.fov || 36; cam.updateProjectionMatrix(); }
-    cam.position.copy(mix(from, to, k)); const tgt = at2 ? mix(at, at2, k) : at; cam.lookAt(tgt);
-    actors.forEach((p, i) => { if (!p.group.visible) return; p.face(cam); p.pivot.rotation.z = 0; p.pivot.scale.y = 1 + Math.sin((window.TT || 0) * 2.6 + i * 1.3) * 0.015; p.pivot.rotation.x = Math.sin((window.TT || 0) * 1.7 + i) * 0.02; });
+    // calm camera: every move is shortened to 40 % of its length around its middle (steady, motivated motion — no drifting)
+    const C = 0.4, half = (a2, b2) => [mix(a2, b2, 0.5 - C / 2), mix(a2, b2, 0.5 + C / 2)];
+    const [f2, t2] = half(from, to); cam.position.copy(mix(f2, t2, k));
+    let tgt = at; if (at2) { const [a3, b3] = half(at, at2); tgt = mix(a3, b3, k); } cam.lookAt(tgt);
+    // characters face the MIDDLE of the move (fixed for the whole shot) and do not sway, so cut-outs never slide or swivel
+    const mid = mix(from, to, 0.5), cp = cam.position.clone(); cam.position.copy(mid);
+    actors.forEach((p) => { if (!p.group.visible) return; p.face(cam); p.pivot.rotation.z = 0; p.pivot.rotation.x = 0; p.pivot.scale.y = 1; });
+    cam.position.copy(cp);
     E.render(scene, cam, { ...look, focus: focus ?? cam.position.distanceTo(tgt) });
   };
   return { cam, shoot, LOOKS };
