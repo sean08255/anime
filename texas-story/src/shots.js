@@ -65,7 +65,7 @@ export function buildShots(E) {
   const zzMk = () => { const f = F((g, w, h) => { g.fillStyle = '#FBF3E2'; g.strokeStyle = INK; g.lineWidth = 6; g.font = `700 ${h * 0.5}px Caladea`; g.textAlign = 'center'; g.strokeText('z', w * 0.3, h * 0.9); g.fillText('z', w * 0.3, h * 0.9); g.font = `700 ${h * 0.7}px Caladea`; g.strokeText('Z', w * 0.7, h * 0.6); g.fillText('Z', w * 0.7, h * 0.6); }, 200, 200, 0.45, { halo: 0.4, shadow: false }); f.mesh.geometry.center(); P.scene.add(f); return f; };
   const zz = [0, 1, 2, 3].map(zzMk);
   const bushHide = P.put(F(D.bush('#7E9A4A'), 400, 220, 1.6, { halo: 1 }), 5.0, 0, 0.55);
-  const grass = P.put(F(D.bush('#8A9A4A'), 500, 240, 2.4, { halo: 1 }), -1.2, 0, 2.3);
+  const grass = P.put(F(D.bush('#8A9A4A'), 500, 220, 1.9, { halo: 1 }), -1.4, 0, 2.2);
   const hats = ['#8A6A40', '#3E2C1E', '#C9A86A', '#6A4A2E', '#5A3A22'].map((c) => { const f = F(HAT(c), 200, 160, 0.4, { halo: 0.4, shadow: false }); f.mesh.geometry.center(); P.scene.add(f); return f; });
   const all = [houston, ...texans, ...mex, ...mexMore, santa, santaPlain, ...leaders, ...crowd, pip];
   const reset = (t) => { all.forEach((p) => (p.group.visible = false)); LS.hide(); zz.forEach((z) => (z.visible = false)); capitol.visible = false; loneF.visible = false; tents.forEach((x) => (x.visible = true)); mexF.visible = true; fire.visible = true; signSJ.visible = false; bushHide.visible = false; grass.visible = false; hats.forEach((h) => (h.visible = false)); flame.scale.y = 1 + Math.sin(t * 14) * 0.25; };
@@ -106,7 +106,7 @@ export function buildShots(E) {
       houston.group.visible = true; houston.at(0.2, 0, 0.9); houston.set({ mood: 'laugh', armR: [160, 20], armL: [150, 30], legs: Math.floor(t * 5) % 2 ? 'jump' : 'stand', blink: blink(t) });
       texans.forEach((p, i) => { p.group.visible = true; p.at(-1.4 + (i % 3) * 0.75, 0, 0.3 - Math.floor(i / 3) * 0.6); p.set({ mood: 'laugh', armR: [150, 20], holdR: RIFLE, v: 'r', armL: [150, 30], legs: (Math.floor(t * 5) + i) % 2 ? 'jump' : 'stand', blink: blink(t, i) }); });
       const fl = clamp((t - ei + 0.1) / 1.4); mex.forEach((p, i) => { p.group.visible = fl < 1; const [cx, cz] = camp(i); p.at(cx + eo(fl) * 5, 0, cz); p.set({ mood: 'shock', legs: 'run', phase: t * 12 + i, armL: [150, 40], armR: [150, 40], flip: true, sweat: 1, blink: 0 }); });
-      const b = beat(t, d, [[ei - 0.1, V3(1.4, 2.3, 7.6), V3(1.4, 2.4, 8.2), V3(1.2, 1.3, -0.8)]]); run(P.scene, all, b);
+      const b = beat(t, d, [[ei - 0.1, V3(0.6, 2.3, 7.6), V3(0.6, 2.4, 8.2), V3(0.4, 1.3, -0.8)]]); run(P.scene, all, b);
       blit(); watch(t, 0.1, ei + 0.9, 800, 1500, 0.55); BIG('18 MINUTES?!', pop(t, ei - 0.1), '#B8322D', 280, 155);
     } });
     cue(0, 'crowd', { dur: 3.2, gain: 0.85 }); for (let i = 0; i < 5; i++) cue(0.2 + i * 0.6, 'thud', { gain: 0.35 }); cue(ei - 0.1, 'ding', { gain: 0.8 }); cue(ei, 'cheer', { dur: 1.2, gain: 0.8 }); }
@@ -170,7 +170,7 @@ export function buildShots(E) {
       zz.forEach((z, i) => { const who = i === 0 ? [5.1, -1.6] : camp(i * 2); z.visible = true; z.position.set(who[0] + 0.35, 1.2 + ((t * 0.35 + i * 0.3) % 0.5), who[1]); z.scale.setScalar(1); });
       const sneak = t > re - 0.35; grass.visible = sneak;
       texans.forEach((p, i) => { if (!sneak || i > 2) return; p.group.visible = true; p.at(-2.0 + i * 0.6, 0, 1.6 - i * 0.15); p.set({ mood: 'sly', armR: i === 1 ? [100, -80] : [80, -50], holdR: i === 1 ? null : RIFLE, v: 'r' + i, flip: true, look: [0.7, 0], blink: blink(t, i) }); });
-      const b = beat(t, st + d, [[st, V3(0.2, 2.6, 7.4), V3(0.6, 2.5, 6.8), V3(3.2, 1.0, -2)], [sa - 0.1, V3(4.6, 1.35, 1.0), V3(4.7, 1.3, 0.6), V3(5.0, 1.0, -1.6), null, LOOKS.close, 2.4], [re - 0.35, V3(-2.4, 1.3, 4.6), V3(-2.3, 1.3, 4.3), V3(1.5, 1.1, -1.2), null, LOOKS.close, 3.3]]);
+      const b = beat(t, st + d, [[st, V3(0.2, 2.6, 7.4), V3(0.6, 2.5, 6.8), V3(3.2, 1.0, -2)], [sa - 0.1, V3(4.6, 1.35, 1.0), V3(4.7, 1.3, 0.6), V3(5.0, 1.0, -1.6), null, LOOKS.close, 2.4], [re - 0.35, V3(-2.2, 1.75, 4.9), V3(-2.1, 1.75, 4.6), V3(0.6, 1.25, -1.0), null, LOOKS.close, 3.4]]);
       run(P.scene, all, b);
       blit();
       if (b.i === 0) { if (t < sj - 0.1) BIG('ONE AFTERNOON…', pop(t, st + 0.2), INK, 280, 120); else BIG('SAN JACINTO', pop(t, sj - 0.1), '#6A4630', 280, 130); } else if (b.i === 1) BIG('ZZZ…', pop(t, sa), '#2E4E8A', 280, 150); else BIG('SHHH…', pop(t, re - 0.3), INK, 280, 150);
