@@ -112,7 +112,7 @@ export function buildShots(E) {
     add({ id: 'S01', at: 0, note: 'HOOK: close on the official at the press desk, LIVE light blinking: THIS MAN…; cut (on "Berlin Wall") to the gate swinging open, crowds cheering on the Wall, fireworks: OPENED THE BERLIN WALL; cut back to his face, he freezes, sweating: BY ACCIDENT?! … WITH ONE WORD!', draw(lt, d, t, blit) {
       if (t >= be && t < ac) { G.tick(t); gReset(); boomG.rotation.z = 1.4 * eob(seg(t, be, be + 0.5));
         fws.forEach((f, i) => { f.visible = true; const a = ((t * 0.9 + i * 0.37) % 1); f.position.set(-2.5 + i * 2.5, 6 + i * 0.4, -6); f.scale.setScalar(Math.max(0.01, eo(a))); f.mesh.material.opacity = 1 - a; });
-        crowd.forEach((p, i) => { p.group.visible = true; p.at(-3.4 + i * 1.15 + (i > 3 ? 1.15 : 0), 3.0, -3.0); p.set({ mood: 'laugh', armL: [150 + Math.sin(t * 9 + i) * 15, 20], armR: [150, 20], legs: (Math.floor(t * 6) + i) % 2 ? 'jump' : 'stand', blink: 0 }); });
+        crowd.forEach((p, i) => { p.group.visible = true; p.at(-3.4 + i * 1.15 + (i > 2 ? 1.15 : 0), 3.0, -3.0); p.set({ mood: 'laugh', armL: [150 + Math.sin(t * 9 + i) * 15, 20], armR: [150, 20], legs: (Math.floor(t * 6) + i) % 2 ? 'jump' : 'stand', blink: 0 }); });
         const b = beat(t, ac, [[be, V3(0.1, 3.4, 10.5), V3(0, 3.5, 9.6), V3(0, 3.2, -2)]]); run(G.scene, gAll, b);
         blit(); BIG('OPENED THE BERLIN WALL', pop(t, be), '#2E7D4A', 280, 95); return; }
       onair.visible = Math.floor(t * 3) % 2 === 0; lamp.visible = onair.visible; stamp.visible = false; sheets.forEach((s) => (s.visible = false)); reps.forEach((p) => (p.group.visible = false));
@@ -124,7 +124,7 @@ export function buildShots(E) {
       if (!after) { BIG('THIS MAN…', pop(t, 0.12), INK, 280, 140); badge('● LIVE TV', 540, 1560, pop(t, 0.3), 80, '#D2312E', '#FBF3E2'); }
       else if (t < on) BIG('BY ACCIDENT?!', pop(t, ac), '#B8322D', 280, 140); else BIG('WITH ONE WORD!', pop(t, on), '#B8322D', 280, 120);
     } });
-    cue(0, 'pop', { gain: 0.6 }); for (let i = 0; i < 3; i++) cue(0.25 + i * 0.4, 'flash', { gain: 0.45 }); cue(be, 'whoosh', { gain: 0.8 }); cue(be + 0.05, 'cheer', { dur: 1.1, gain: 0.9 }); cue(be + 0.2, 'sparkle', { dur: 0.8 }); cue(ac, 'boing', { gain: 0.6 }); cue(ac + 0.2, 'heartbeat', { gain: 0.5 }); cue(on, 'slam', { gain: 0.9 }); }
+    for (let i = 0; i < 3; i++) cue(0.25 + i * 0.4, 'flash', { gain: 0.45 }); cue(be, 'whoosh', { gain: 0.8 }); cue(be + 0.05, 'cheer', { dur: 1.1, gain: 0.9 }); cue(ac, 'boing', { gain: 0.6 }); cue(on, 'slam', { gain: 0.9 }); }
 
   // 2 · the new travel rule, meant to start the NEXT DAY — the official strolls in whistling
   { const st = cut(1), ni = Wd('nineteen', 1), tr = Wd('travel', 1), ne = Wd('next', 1);
@@ -139,7 +139,7 @@ export function buildShots(E) {
       blit();
       if (b.i === 0) BIG('1989', pop(t, ni - 0.1), INK, 280, 150); else if (b.i === 1) BIG('NEW RULE', pop(t, tr - 0.3), '#2E5FB0', 280, 130); else BIG('FROM TOMORROW', pop(t, ne - 0.3), '#B8322D', 280, 110);
     } });
-    cue(st, 'whoosh'); cue(st + 0.2, 'typewriter', { dur: 1.4 }); cue(tr - 0.3, 'whoosh', { gain: 0.6 }); cue(tr + 0.2, 'chirp', { dur: 1, gain: 0.4 }); cue(ne - 0.2, 'stamp', { gain: 1.0 }); }
+    cue(st + 0.2, 'typewriter', { dur: 1.4 }); cue(tr - 0.3, 'whoosh', { gain: 0.6 }); cue(tr + 0.2, 'chirp', { dur: 1, gain: 0.4 }); cue(ne - 0.2, 'stamp', { gain: 1.0 }); }
 
   // 3 · LIVE TV: the official, smiling, hasn't been told the details
   { const st = cut(2), li = Wd('live', 2), de = Wd('details.', 2);
@@ -153,7 +153,7 @@ export function buildShots(E) {
       if (b.i === 0) { BIG('● LIVE TV', pop(t, li - 0.2), '#D2312E', 280, 120); const f = (t * 2.3) % 1; if (f < 0.08) { ctx.save(); ctx.globalAlpha = 0.5 * (1 - f / 0.08); ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 1080, 1920); ctx.restore(); } }
       else { BIG('NO DETAILS!', pop(t, de - 0.6), '#B8322D', 280, 120); const q = pop(t, de - 0.3); if (q > 0) { ctx.save(); ctx.translate(780, 560); ctx.scale(q, q); ctx.fillStyle = PA.CREAM; ctx.beginPath(); ctx.arc(0, 0, 90, 0, 7); ctx.fill(); ctx.fillStyle = '#B8322D'; ctx.font = '700 130px Caladea'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', 0, 10); ctx.restore(); } }
     } });
-    cue(st, 'whoosh'); cue(st, 'crowd', { dur: 4.2, gain: 0.7 }); for (let i = 0; i < 5; i++) cue(st + 0.2 + i * 0.43, 'flash', { gain: 0.5 }); cue(de - 0.3, 'pop'); }
+    cue(st, 'crowd', { dur: 4.2, gain: 0.7 }); for (let i = 0; i < 3; i++) cue(st + 0.3 + i * 0.7, 'flash', { gain: 0.4 }); cue(de - 0.3, 'pop'); }
 
   // 4 · a reporter jumps up: "When does it start?"
   { const st = cut(3), wh = Wd('when', 3);
@@ -166,56 +166,56 @@ export function buildShots(E) {
       blit();
       if (b.i === 0) bubble('When does', 'it start?!', 640, 520, pop(t, wh - 0.1), [-120, 200], 72); else BIG('UH-OH…', pop(t, wh + 0.5), INK, 280, 130);
     } });
-    cue(st, 'whoosh'); cue(st + 0.1, 'boing', { gain: 0.5 }); cue(wh - 0.1, 'pop'); cue(wh + 0.5, 'heartbeat', { gain: 0.6 }); }
+    cue(st + 0.1, 'boing', { gain: 0.5 }); cue(wh - 0.1, 'pop'); cue(wh + 0.5, 'heartbeat', { gain: 0.6 }); }
 
   // 5 · he shuffles his papers — "Immediately, without delay!" — the reporters sprint out
   { const st = cut(4), sh = Wd('shuffled', 4), im = Wd('immediately,', 4), wd = Wd('without', 4);
     add({ id: 'S05', at: st, note: 'beat 1: papers fly as he panics; beat 2: extreme close-up, screen shake: "IMMEDIATELY!"; beat 3: the reporters sprint out of the room to spread the news', draw(lt, d, t, blit) {
       lamp.visible = true; stamp.visible = false; official.group.visible = true; official.at(0, 0, -2.75); reps.forEach((p, i) => p.at([-1.3, -0.75, 0.75, 1.3][i], 0, 0.4 + (i % 2) * 0.3));
       official.set({ mood: t > im ? 'shock' : 'worried', armR: [90 + Math.sin(t * 14) * 30, -40], armL: [90 + Math.cos(t * 14) * 30, -40], holdR: NOTE, v: 'n', sweat: 1, talk: t > im && t < wd + 0.6 ? talk(t) : 0, blink: 0 });
-      sheets.forEach((s, i) => { const a = seg(t, sh - 0.1 + i * 0.12, sh + 1.2 + i * 0.12); s.visible = a > 0 && a < 1; s.rotation.set(0, 0, a * 8 + i); s.position.set(Math.sin(i * 2) * a * 1.4, 1.4 + Math.sin(a * Math.PI) * 1.2, -2.3 + a); s.scale.setScalar(1); });
+      sheets.forEach((s, i) => { const a = seg(t, sh - 0.1 + i * 0.1, sh + 1.6 + i * 0.1); s.visible = a > 0 && a < 1; s.rotation.set(-0.3, 0, Math.sin(a * 5 + i) * 0.35 + (i - 2.5) * 0.15); s.position.set((i - 2.5) * 0.28 + Math.sin(a * 4 + i) * 0.08, 1.05 + Math.sin(a * Math.PI) * 0.45, -2.25 + a * 0.3); s.scale.setScalar(1); });
       const out = clamp((t - wd - 0.3) / 2.0); reps.forEach((p, i) => { p.group.visible = t > wd; p.at([-0.6, -0.25, 0.25, 0.6][i] + (i < 2 ? -1 : 1) * out * 2, 0, 0.4 + (i % 2) * 0.3); p.set({ mood: 'shock', legs: out > 0 ? 'run' : 'stand', phase: t * 12 + i, armL: [150, 40], armR: [150, 40], flip: i < 2, blink: 0 }); });
       const b = beat(t, st + d, [[st, V3(0.1, 2.1, 2.6), V3(0, 2.0, 1.8), V3(0, 1.7, -2.6), null, LOOKS.close, 4.4], [im - 0.1, V3(0.16, 1.85, 0.6), V3(0.13, 1.85, 0.3), V3(0.13, 1.65, -2.75), null, LOOKS.close, 3.2], [wd + 0.3, V3(0.3, 2.2, 6.0), V3(0.1, 2.2, 5.4), V3(0, 1.4, -1)]]);
       run(P.scene, [official, ...reps], b); if (b.i === 1) window.SHAKE = 10;
       blit();
       if (b.i === 1) BIG('IMMEDIATELY!', pop(t, im - 0.1), '#B8322D', 280, 120); else if (b.i === 2) BIG('BREAKING NEWS!', pop(t, wd + 0.3), INK, 280, 110);
     } });
-    cue(st, 'whoosh'); for (let i = 0; i < 6; i++) cue(sh + i * 0.12, 'slide', { dur: 0.2, gain: 0.3 }); cue(im - 0.1, 'slam', { gain: 0.8 }); cue(wd + 0.3, 'crowd', { dur: 1.6, gain: 0.9 }); for (let i = 0; i < 6; i++) cue(wd + 0.4 + i * 0.15, 'tock', { gain: 0.35 }); }
+    cue(sh, 'slide', { dur: 0.5, gain: 0.35 }); cue(im - 0.1, 'slam', { gain: 0.8 }); cue(wd + 0.3, 'crowd', { dur: 1.6, gain: 0.9 }); }
 
   // 6 · that night thousands rushed to the Wall
   { const st = cut(5), th = Wd('thousands', 5);
     add({ id: 'S06', at: st, note: 'beat 1: wide, crowds stream in from both sides; beat 2: low angle as runners race past the camera; beat 3: two guards gulp at the growing crowd', draw(lt, d, t, blit) {
       G.tick(t); gReset();
-      [...crowd, ...more].forEach((p, i) => { p.group.visible = true; const x0 = (i % 2 ? 1 : -1) * (5 + (i % 4)); p.at(lerp(x0, -2.2 + (i % 8) * 0.6, eo(clamp((t - st - i * 0.08) / 2))), 0, -1.0 - (i % 3) * 0.5); const arrived = t - st - i * 0.08 > 2; p.set({ mood: 'happy', legs: arrived ? 'stand' : 'run', phase: t * 10 + i, armL: arrived ? [150, 20] : [60, 50], armR: [60, 50], blink: blink(t, i) }); });
+      [...crowd, ...more].forEach((p, i) => { p.group.visible = true; const x0 = (i % 2 ? 1 : -1) * (3.2 + (i % 4) * 0.5), go = clamp((t - st - i * 0.12) / 2.2); p.at(lerp(x0, -2.2 + (i % 8) * 0.6, eo(go)), 0, -1.0 - (i % 3) * 0.5); const arrived = go >= 1; p.set({ mood: 'happy', legs: arrived ? 'stand' : 'run', phase: t * 10 + i, armL: arrived ? [150, 20] : [60, 50], armR: [60, 50], blink: blink(t, i) }); });
       guards.forEach((p, i) => { p.group.visible = true; p.at(-0.3 + i * 0.6, 0, -2.4); p.set({ mood: 'worried', sweat: 1, look: [i ? -0.5 : 0.5, 0], blink: blink(t, i) }); });
-      const b = beat(t, st + d, [[st, V3(0.2, 2.8, 9.4), V3(0, 2.6, 8.6), V3(0, 1.6, -2)], [th + 0.6, V3(0.15, 1.9, 0.6), V3(0.1, 1.9, 0.3), V3(0, 1.8, -2.4), null, LOOKS.close, 2.8]]);
+      const b = beat(t, st + d, [[st, V3(0.2, 3.0, 11.0), V3(0, 2.9, 10.4), V3(0, 1.5, -2)], [th + 0.6, V3(0.15, 1.9, 0.6), V3(0.1, 1.9, 0.3), V3(0, 1.8, -2.4), null, LOOKS.close, 2.8]]);
       if (b.i === 1) [...crowd, ...more].forEach((p) => (p.group.visible = false));
       run(G.scene, gAll, b);
       blit();
       if (b.i < 1) BIG('THOUSANDS!', pop(t, th - 0.1), '#B8322D', 280, 130); else BIG('GULP.', pop(t, th + 0.6), INK, 280, 130);
     } });
-    cue(st, 'whoosh'); cue(st, 'crowd', { dur: 2.9, gain: 1.0 }); for (let i = 0; i < 10; i++) cue(st + 0.1 + i * 0.22, 'tock', { gain: 0.3 }); cue(Wd('thousands', 5) + 0.7, 'gulp', { gain: 0.8 }); }
+    cue(st, 'crowd', { dur: 2.9, gain: 1.0 }); cue(Wd('thousands', 5) + 0.7, 'gulp', { gain: 0.8 }); }
 
   // 7 · no orders → they opened the gates
   { const st = cut(6), or = Wd('orders,', 6), op = Wd('opened', 6);
     add({ id: 'S07', at: st, note: 'beat 1: the two guards turn to each other and shrug; beat 2: one pulls the rope — the red-and-white boom swings up; beat 3: the crowd pours through, cheering', draw(lt, d, t, blit) {
       G.tick(t); gReset(); const up = eob(seg(t, op - 0.2, op + 0.4)); boomG.rotation.z = up * 1.4;
       guards.forEach((p, i) => { p.group.visible = true; p.at(-0.6 + i * 1.6, 0, -1.6); p.set({ mood: t > op ? 'happy' : t > or ? 'worried' : 'neutral', flip: t < op ? i === 1 : false, look: t < op ? [i ? -0.7 : 0.7, 0] : [0, 0], armL: t > or && t < op ? [60, 90] : [20, 0], armR: t > or && t < op ? [60, 90] : (i === 0 && t > op - 0.3 ? [150, 0] : [20, 0]), blink: blink(t, i) }); });
-      [...crowd, ...more].forEach((p, i) => { p.group.visible = true; const thr = up > 0.5 ? clamp((t - op - 0.2 - i * 0.12) / 1.2) : 0; p.at(-0.5 + (i % 3) * 0.5, 0, lerp(-1.5 + (i % 4) * 0.25, -6, thr)); p.set({ mood: up > 0.5 ? 'laugh' : 'worried', legs: thr > 0 && thr < 1 ? 'run' : 'stand', phase: t * 10 + i, armL: up > 0.5 ? [160, 20] : [30, 0], armR: up > 0.5 ? [160, 20] : [30, 0], blink: blink(t, i) }); });
+      [...crowd, ...more].forEach((p, i) => { p.group.visible = true; const thr = up > 0.5 ? clamp((t - op - 0.2 - i * 0.14) / 1.6) : 0, sx = -2.2 + (i % 8) * 0.6, sz = -1.0 - (i % 3) * 0.5; p.at(lerp(sx, -0.2 + (i % 2) * 0.4, eo(clamp(thr * 2.2))), 0, lerp(sz, -6, eio(thr))); p.set({ mood: up > 0.5 ? 'laugh' : 'worried', legs: thr > 0 && thr < 1 ? 'run' : 'stand', phase: t * 10 + i, armL: up > 0.5 ? [160, 20] : [30, 0], armR: up > 0.5 ? [160, 20] : [30, 0], blink: blink(t, i) }); });
       const b = beat(t, st + d, [[st, V3(0.5, 1.9, 2.6), V3(0.3, 1.9, 2.2), V3(0.2, 1.7, -1.6), null, LOOKS.close, 4], [op - 0.4, V3(1.8, 1.5, 3.4), V3(1.4, 1.6, 3.0), V3(-0.2, 1.2, -2.6), null, LOOKS.close], [op + 0.5, V3(0.6, 2.6, 7.6), V3(0.2, 2.8, 6.6), V3(0, 1.4, -2.5)]]);
       if (b.i === 0) [...crowd, ...more].forEach((p) => (p.group.visible = false));
       run(G.scene, gAll, b);
       blit();
       if (b.i === 0) { if (t > or - 0.1) BIG('NO ORDERS…', pop(t, or - 0.1), INK, 280, 120); } else BIG('OPEN!', pop(t, op - 0.2), '#2E7D4A', 280, 160);
     } });
-    cue(st, 'whoosh'); cue(or, 'boing', { gain: 0.4 }); cue(op - 0.2, 'slide', { dur: 0.6, gain: 0.7 }); cue(op + 0.2, 'cheer', { dur: 2.4, gain: 1.0 }); cue(op + 0.3, 'sparkle', { dur: 1.4 }); }
+    cue(or, 'boing', { gain: 0.4 }); cue(op - 0.2, 'slide', { dur: 0.6, gain: 0.7 }); cue(op + 0.2, 'cheer', { dur: 2.4, gain: 1.0 }); cue(op + 0.3, 'sparkle', { dur: 1.4 }); }
 
   // 8 · strangers hugged and danced on the Wall
   { const st = cut(7), hu = Wd('hugged', 7), da = Wd('danced', 7);
     add({ id: 'S08', at: st, note: 'beat 1: close on two strangers running into a hug, a paper heart pops; beat 2: wide, fireworks, everyone dancing on top of the Wall', draw(lt, d, t, blit) {
       G.tick(t); gReset(); boomG.rotation.z = 1.4;
       fws.forEach((f, i) => { f.visible = true; const a = ((t * 0.7 + i * 0.37) % 1); f.position.set(-2.5 + i * 2.5, 6 + i * 0.4, -6); f.scale.setScalar(Math.max(0.01, eo(a))); f.mesh.material.opacity = 1 - a; });
-      crowd.forEach((p, i) => { p.group.visible = true; p.at(-3.4 + i * 1.15 + (i > 3 ? 1.15 : 0), 3.0, -3.0); p.set({ mood: 'laugh', armL: [150 + Math.sin(t * 9 + i) * 15, 20], armR: [150 - Math.sin(t * 9 + i) * 15, 20], legs: (Math.floor(t * 6) + i) % 2 ? 'jump' : 'stand', blink: blink(t, i) }); });
+      crowd.forEach((p, i) => { p.group.visible = true; p.at(-3.4 + i * 1.15 + (i > 2 ? 1.15 : 0), 3.0, -3.0); p.set({ mood: 'laugh', armL: [150 + Math.sin(t * 9 + i) * 15, 20], armR: [150 - Math.sin(t * 9 + i) * 15, 20], legs: (Math.floor(t * 6) + i) % 2 ? 'jump' : 'stand', blink: blink(t, i) }); });
       const m = eio(clamp((t - st) / 0.9)); hug.forEach((p, i) => { p.group.visible = true; p.at((i ? 1 : -1) * lerp(0.85, 0.32, m), 0, 0.6); p.set({ mood: 'laugh', legs: m < 1 ? 'run' : 'stand', phase: t * 9, armL: m >= 1 ? [100, 70] : [60, 40], armR: m >= 1 ? [100, 70] : [60, 40], tears: m >= 1 ? 1 : 0, flip: i === 1 }); });
       heart.visible = t > hu; heart.position.set(0, 2.0 + seg(t, hu, hu + 1.5) * 0.7, 0.7); heart.scale.setScalar(Math.max(0.01, eob(clamp((t - hu) * 3))));
       const b = beat(t, st + d, [[st, V3(0.1, 1.6, 4.6), V3(0, 1.7, 4.0), V3(0, 1.5, 0.6), null, LOOKS.close], [da - 0.2, V3(0.1, 3.0, 10.0), V3(0, 3.4, 9.0), V3(0, 3.0, -1.5)]]);
@@ -223,7 +223,7 @@ export function buildShots(E) {
       blit();
       if (b.i === 0) BIG('STRANGERS HUGGED', pop(t, hu - 0.1), '#B8322D', 280, 100); else BIG('FREEDOM!', pop(t, da - 0.2), '#2E7D4A', 280, 150);
     } });
-    cue(st, 'whoosh'); cue(st, 'cheer', { dur: 3.0, gain: 0.8 }); cue(hu, 'pop'); cue(Wd('danced', 7) - 0.2, 'sparkle', { dur: 2 }); }
+    cue(st, 'cheer', { dur: 3.0, gain: 0.8 }); cue(hu, 'pop'); cue(Wd('danced', 7) - 0.2, 'sparkle', { dur: 2 }); }
 
   // 9 · CTA
   { const st = cut(8), mo = Wd('more', 8), li = Wd('Like', 8), su = Wd('subscribe!', 8);
@@ -234,7 +234,7 @@ export function buildShots(E) {
       blit();
       if (t > mo - 0.4) BIG('WANT MORE?', pop(t, mo - 0.4), '#B8322D', 280, 120, -0.04);
     } });
-    cue(st, 'whoosh'); cue(mo - 0.3, 'pop'); cue(li + 0.15, 'pop', { gain: 0.8 }); cue(su + 0.25, 'ding', { gain: 0.8 }); cue(su + 0.3, 'sparkle', { dur: 1.2 }); }
+    cue(li + 0.15, 'pop', { gain: 0.6 }); cue(su + 0.25, 'ding', { gain: 0.6 }); }
 
   return { shots: S, cues: CUES };
 }
