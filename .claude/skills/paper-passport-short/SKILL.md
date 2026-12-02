@@ -39,6 +39,9 @@ Name projects `<country>-story` in the repo root. Read `examples/germany-shots.j
 - **Nobody is clipped:** hats and raised arms must stay whole (Toon cards have `PAD_T`/`PAD_X` padding — keep it).
 - **Entrances are visible:** when the script says people arrive/rush in, show them crossing into frame from the edges.
 - **Props never cover faces** (flying papers, scrolls, letter cards).
+- **Wall pictures float in front of the wall:** cards on a `room()` back wall go at z ≥ back + 0.4 (about -3.6), or the wall beams poke through and flicker.
+- **Writing sits ON the paper:** a card laid flat grows from its bottom edge toward -z — check signatures/ink land inside the sheet.
+- **Never the same sound twice in a row:** e.g. one crowd/cheer per ~10 s at most; use a ding/pop for the next beat instead.
 
 ## Requirements / notes
 - Chromium+Playwright preinstalled (pps.sh finds it); `ffmpeg`; Python 3 with numpy, scipy, Pillow (mix.py, thumb.py).
