@@ -64,12 +64,12 @@ export function buildShots(E) {
 
   // ════ H: the independence hall (Washington-on-the-Brazos, 1836) ════
   const H = room(E, { wall: '#B98A5A', floor: '#7A5238', beams: '#6A4630' });
-  H.put(F(mapCard, 900, 700, 2.4, { halo: 0.8 }), -0.2, 1.5, -3.9);
+  H.put(F(mapCard, 900, 700, 2.4, { halo: 0.8 }), -0.2, 1.5, -3.6);
   box(3.2, 0.85, 1.2, '#6A4630', 0, 0.42, -1.6, H.scene); box(3.3, 0.06, 1.3, '#8A6040', 0, 0.88, -1.6, H.scene);
-  const decl = F((g, w, h) => { g.fillStyle = '#FBF6EA'; g.fillRect(0, 0, w, h); g.fillStyle = '#3E2C1E'; g.font = `700 ${h * 0.09}px Caladea`; g.textAlign = 'center'; g.fillText('DECLARATION', w / 2, h * 0.16); g.fillText('OF INDEPENDENCE', w / 2, h * 0.28); g.fillStyle = '#9B8A70'; for (let k = 0; k < 6; k++) g.fillRect(w * 0.12, h * (0.38 + k * 0.08), w * 0.76, 6); }, 400, 520, 0.6, { halo: 0.3, edge: 3, shadow: false });
+  const decl = F((g, w, h) => { g.fillStyle = '#FBF6EA'; g.fillRect(0, 0, w, h); g.fillStyle = '#3E2C1E'; g.font = `700 ${h * 0.09}px Caladea`; g.textAlign = 'center'; g.fillText('DECLARATION', w / 2, h * 0.16); g.fillText('OF INDEPENDENCE', w / 2, h * 0.28); g.fillStyle = '#9B8A70'; for (let k = 0; k < 4; k++) g.fillRect(w * 0.12, h * (0.36 + k * 0.07), w * 0.76, 6); }, 400, 520, 0.6, { halo: 0.3, edge: 3, shadow: false });
   decl.rotation.x = -Math.PI / 2; decl.position.set(0, 0.92, -1.45); H.scene.add(decl);
   const sigs = F((g, w, h) => { g.strokeStyle = '#2A2A55'; g.lineWidth = 5; g.lineCap = 'round'; for (let k = 0; k < 5; k++) { g.beginPath(); const y = h * (0.2 + k * 0.15); g.moveTo(w * 0.1, y); for (let x = 0; x < 8; x++) g.lineTo(w * (0.1 + x * 0.1), y + Math.sin(x * 2 + k) * 10); g.stroke(); } }, 400, 160, 0.6, { halo: 0, edge: 0, shadow: false });
-  sigs.rotation.x = -Math.PI / 2; sigs.position.set(0, 0.925, -1.3); H.scene.add(sigs);
+  sigs.rotation.x = -Math.PI / 2; sigs.position.set(0, 0.924, -1.5); H.scene.add(sigs);
   const delegates = [0, 1, 2].map((i) => { const p = person(LK.texan(i + 3)); H.scene.add(p.group); return p; }); const writer = person(LK.leader(0)); H.scene.add(writer.group);
 
   // overlay: a paper stopwatch that ticks 0 → 18 minutes
@@ -173,7 +173,7 @@ export function buildShots(E) {
       blit();
       if (b.i === 0) BIG('CHARGE!', pop(t, ch - 0.1), '#B8322D', 280, 160); else bubble('REMEMBER', 'THE ALAMO!', 540, 520, pop(t, rm - 0.1), [-60, 200], 84);
     } });
-    cue(ch - 0.1, 'slam', { gain: 0.6 }); cue(ch, 'crowd', { dur: 2.0, gain: 0.8 }); cue(rm - 0.1, 'cheer', { dur: 1.6, gain: 0.9 }); }
+    cue(ch - 0.1, 'slam', { gain: 0.6 }); cue(ch, 'crowd', { dur: 2.0, gain: 0.8 }); cue(rm - 0.1, 'slam', { gain: 0.5 }); }
 
   // 7 · 18 minutes later it was over → next day Santa Anna is caught, disguised as a plain soldier
   { const st = cut(6), ov = Wd('over', 6), ca = Wd('caught', 6), pl = Wd('plain', 6);
@@ -192,7 +192,7 @@ export function buildShots(E) {
       const b = beat(t, st + d, [[ca - 0.15, V3(4.6, 1.7, 3.8), V3(4.6, 1.7, 3.4), V3(4.6, 1.3, 0.2), null, LOOKS.close]]); run(P.scene, all, b); if (t > ca + 0.3 && t < ca + 0.6) window.SHAKE = 6;
       blit(); badge('NEXT DAY', 540, 1560, pop(t, ca - 0.1), 80); if (t < pl - 0.1) BIG('CAUGHT!', pop(t, ca + 0.2), '#B8322D', 280, 160); else BIG('IN DISGUISE!', pop(t, pl - 0.1), '#2E4E8A', 280, 130);
     } });
-    cue(st + 0.1, 'tock', { gain: 0.35 }); cue(ov, 'ding', { gain: 0.7 }); cue(ov + 0.1, 'cheer', { dur: 1.2, gain: 0.7 }); cue(ca + 0.3, 'boing', { gain: 0.6 }); }
+    cue(st + 0.1, 'tock', { gain: 0.35 }); cue(ov, 'ding', { gain: 0.7 });  cue(ca + 0.3, 'boing', { gain: 0.6 }); }
 
   // 8 · RESOLUTION: Texas becomes its own country, with its own president, for almost ten years
   { const st = cut(7), co = Wd('country', 7), pr = Wd('president', 7), te = Wd('ten', 7);
