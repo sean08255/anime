@@ -21,11 +21,16 @@ const lone = (g, w, h) => { g.fillStyle = '#7A4A2C'; g.fillRect(0, 0, 10, h); co
   g.fillStyle = '#FFFFFF'; g.beginPath(); const cx = fx + fw / 6, cy = 4 + fh / 2, r = fw * 0.11; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * 0.42 : r; g.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } g.fill(); };
 const mexFlag = (g, w, h) => { g.fillStyle = '#7A4A2C'; g.fillRect(0, 0, 10, h); const fx = 12, fw = w - 12, fh = h * 0.42; ['#006847', '#FFFFFF', '#CE1126'].forEach((c, i) => { g.fillStyle = c; g.fillRect(fx + i * fw / 3, 4, fw / 3 + 1, fh); }); g.fillStyle = '#8A6A40'; g.beginPath(); g.arc(fx + fw / 2, 4 + fh / 2, fh * 0.14, 0, 7); g.fill(); };
 // 1836 map card: Mexico with Texas marked
-const mapCard = (g, w, h) => { g.fillStyle = '#F4E9CF'; g.fillRect(0, 0, w, h); g.fillStyle = '#9FC6DE'; g.fillRect(0, h * 0.62, w, h * 0.38); g.fillRect(w * 0.8, 0, w * 0.2, h);
+const mapCard = (withTexas) => (g, w, h) => { g.fillStyle = '#F4E9CF'; g.fillRect(0, 0, w, h); g.fillStyle = '#9FC6DE'; g.fillRect(0, h * 0.62, w, h * 0.38); g.fillRect(w * 0.8, 0, w * 0.2, h);
   g.fillStyle = '#D9C08A'; g.beginPath(); [[0.05, 0.05], [0.78, 0.05], [0.78, 0.5], [0.66, 0.62], [0.52, 0.95], [0.3, 0.95], [0.12, 0.6], [0.05, 0.4]].forEach(([x, y], i) => (i ? g.lineTo(x * w, y * h) : g.moveTo(x * w, y * h))); g.fill();
-  g.fillStyle = '#E58A6A'; g.beginPath(); [[0.45, 0.08], [0.6, 0.08], [0.6, 0.2], [0.78, 0.25], [0.78, 0.5], [0.66, 0.6], [0.5, 0.42], [0.42, 0.3]].forEach(([x, y], i) => (i ? g.lineTo(x * w, y * h) : g.moveTo(x * w, y * h))); g.fill();
+  g.fillStyle = withTexas ? '#E58A6A' : '#6A4630'; g.beginPath(); [[0.45, 0.08], [0.6, 0.08], [0.6, 0.2], [0.78, 0.25], [0.78, 0.5], [0.66, 0.6], [0.5, 0.42], [0.42, 0.3]].forEach(([x, y], i) => (i ? g.lineTo(x * w, y * h) : g.moveTo(x * w, y * h))); g.fill();
   g.strokeStyle = '#B8322D'; g.setLineDash([16, 10]); g.lineWidth = 8; g.stroke(); g.setLineDash([]);
-  g.fillStyle = '#3E2C1E'; g.font = `700 ${h * 0.09}px Caladea`; g.textAlign = 'center'; g.fillText('MEXICO', w * 0.33, h * 0.6); g.fillStyle = '#B8322D'; g.fillText('TEXAS', w * 0.61, h * 0.38); g.strokeStyle = '#6A4630'; g.lineWidth = 16; g.strokeRect(0, 0, w, h); };
+  g.fillStyle = '#3E2C1E'; g.font = `700 ${h * 0.09}px Caladea`; g.textAlign = 'center'; g.fillText('MEXICO', w * 0.33, h * 0.6); if (withTexas) { g.fillStyle = '#B8322D'; g.fillText('TEXAS', w * 0.61, h * 0.38); } g.strokeStyle = '#6A4630'; g.lineWidth = 16; g.strokeRect(0, 0, w, h); };
+
+const TX = [[0.45, 0.08], [0.6, 0.08], [0.6, 0.2], [0.78, 0.25], [0.78, 0.5], [0.66, 0.6], [0.5, 0.42], [0.42, 0.3]];
+const texasPiece = (g, w, h) => { g.fillStyle = '#E58A6A'; g.beginPath(); TX.forEach(([x, y], i) => { const px = (x - 0.42) / 0.36 * w, py = (y - 0.08) / 0.52 * h; i ? g.lineTo(px, py) : g.moveTo(px, py); }); g.closePath(); g.fill(); g.strokeStyle = '#B8322D'; g.lineWidth = 8; g.stroke();
+  g.fillStyle = '#B8322D'; g.font = `700 ${h * 0.17}px Caladea`; g.textAlign = 'center'; g.fillText('TEXAS', w * 0.53, h * 0.58); };
+const HAT = (col) => (g, w, h) => { g.fillStyle = col; g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.ellipse(w / 2, h * 0.72, w * 0.46, h * 0.18, 0, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.roundRect(w * 0.27, h * 0.2, w * 0.46, h * 0.52, [20, 20, 4, 4]); g.fill(); g.stroke(); g.fillStyle = '#3E2C1E'; g.fillRect(w * 0.27, h * 0.56, w * 0.46, h * 0.1); };
 
 export function buildShots(E) {
   const S = [], CUES = [], add = (o) => S.push(o), cue = (t, type, o = {}) => CUES.push({ t: +t.toFixed(3), type, ...o });
@@ -52,19 +57,23 @@ export function buildShots(E) {
   const houston = person(LK.houston); P.scene.add(houston.group);
   const texans = [0, 1, 2, 3, 4, 5].map((i) => { const p = person(LK.texan(i)); P.scene.add(p.group); return p; });
   const mex = Array.from({ length: 8 }, (_, i) => { const p = person(LK.mex(i)); P.scene.add(p.group); return p; });
+  const mexMore = Array.from({ length: 8 }, (_, i) => { const p = person(LK.mex(i + 3)); P.scene.add(p.group); return p; });
   const santa = person(LK.santa); P.scene.add(santa.group); const santaPlain = person(LK.santaPlain); P.scene.add(santaPlain.group);
   const leaders = [0, 1].map((i) => { const p = person(LK.leader(i)); P.scene.add(p.group); return p; });
   const crowd = Array.from({ length: 6 }, (_, i) => { const p = person(LK.texan(i + 2)); P.scene.add(p.group); return p; });
   const pip = person(PIP); P.scene.add(pip.group); const LS = likeSub(P.scene, -0.5, 0, 1.8);
   const zzMk = () => { const f = F((g, w, h) => { g.fillStyle = '#FBF3E2'; g.strokeStyle = INK; g.lineWidth = 6; g.font = `700 ${h * 0.5}px Caladea`; g.textAlign = 'center'; g.strokeText('z', w * 0.3, h * 0.9); g.fillText('z', w * 0.3, h * 0.9); g.font = `700 ${h * 0.7}px Caladea`; g.strokeText('Z', w * 0.7, h * 0.6); g.fillText('Z', w * 0.7, h * 0.6); }, 200, 200, 0.45, { halo: 0.4, shadow: false }); f.mesh.geometry.center(); P.scene.add(f); return f; };
   const zz = [0, 1, 2, 3].map(zzMk);
-  const bushHide = P.put(F(D.bush('#7E9A4A'), 400, 220, 1.6, { halo: 1 }), 5.6, 0, 0.4);
-  const all = [houston, ...texans, ...mex, santa, santaPlain, ...leaders, ...crowd, pip];
-  const reset = (t) => { all.forEach((p) => (p.group.visible = false)); LS.hide(); zz.forEach((z) => (z.visible = false)); capitol.visible = false; loneF.visible = false; tents.forEach((x) => (x.visible = true)); mexF.visible = true; fire.visible = true; signSJ.visible = false; bushHide.visible = false; flame.scale.y = 1 + Math.sin(t * 14) * 0.25; };
+  const bushHide = P.put(F(D.bush('#7E9A4A'), 400, 220, 1.6, { halo: 1 }), 5.0, 0, 0.55);
+  const grass = P.put(F(D.bush('#8A9A4A'), 500, 240, 2.4, { halo: 1 }), -1.2, 0, 2.3);
+  const hats = ['#8A6A40', '#3E2C1E', '#C9A86A', '#6A4A2E', '#5A3A22'].map((c) => { const f = F(HAT(c), 200, 160, 0.4, { halo: 0.4, shadow: false }); f.mesh.geometry.center(); P.scene.add(f); return f; });
+  const all = [houston, ...texans, ...mex, ...mexMore, santa, santaPlain, ...leaders, ...crowd, pip];
+  const reset = (t) => { all.forEach((p) => (p.group.visible = false)); LS.hide(); zz.forEach((z) => (z.visible = false)); capitol.visible = false; loneF.visible = false; tents.forEach((x) => (x.visible = true)); mexF.visible = true; fire.visible = true; signSJ.visible = false; bushHide.visible = false; grass.visible = false; hats.forEach((h) => (h.visible = false)); flame.scale.y = 1 + Math.sin(t * 14) * 0.25; };
 
   // ════ H: the independence hall (Washington-on-the-Brazos, 1836) ════
   const H = room(E, { wall: '#B98A5A', floor: '#7A5238', beams: '#6A4630' });
-  H.put(F(mapCard, 900, 700, 2.4, { halo: 0.8 }), -0.2, 1.5, -3.6);
+  const mapA = H.put(F(mapCard(true), 900, 700, 2.4, { halo: 0.8 }), -0.2, 1.5, -3.6), mapB = H.put(F(mapCard(false), 900, 700, 2.4, { halo: 0.8 }), -0.2, 1.5, -3.6);
+  const piece = F(texasPiece, 324, 364, 0.86, { halo: 0.8 }); piece.mesh.geometry.center(); H.scene.add(piece);
   box(3.2, 0.85, 1.2, '#6A4630', 0, 0.42, -1.6, H.scene); box(3.3, 0.06, 1.3, '#8A6040', 0, 0.88, -1.6, H.scene);
   const decl = F((g, w, h) => { g.fillStyle = '#FBF6EA'; g.fillRect(0, 0, w, h); g.fillStyle = '#3E2C1E'; g.font = `700 ${h * 0.09}px Caladea`; g.textAlign = 'center'; g.fillText('DECLARATION', w / 2, h * 0.16); g.fillText('OF INDEPENDENCE', w / 2, h * 0.28); g.fillStyle = '#9B8A70'; for (let k = 0; k < 4; k++) g.fillRect(w * 0.12, h * (0.36 + k * 0.07), w * 0.76, 6); }, 400, 520, 0.6, { halo: 0.3, edge: 3, shadow: false });
   decl.rotation.x = -Math.PI / 2; decl.position.set(0, 0.92, -1.45); H.scene.add(decl);
@@ -84,19 +93,23 @@ export function buildShots(E) {
   const armyAt = (i) => [-3.6 + (i % 3) * 0.75, -0.2 - Math.floor(i / 3) * 0.7];
   const camp = (i) => [1.6 + (i % 4) * 1.1, -1.0 - Math.floor(i / 4) * 1.2];
 
-  // 1 · HOOK: THIS TINY ARMY… won Texas its freedom in 18 MINUTES
-  { const fr = Wd('freedom', 0), ei = Wd('eighteen', 0);
-    add({ id: 'S01', at: 0, note: 'HOOK: first frame = the small Texan army on the prairie, Sam Houston in front, rifles up, determined: THIS TINY ARMY…; on "eighteen" the camera pulls back as they cheer and jump, a paper stopwatch ticks to 18 MIN: 18 MINUTES?!', draw(lt, d, t, blit) {
+  // 1 · HOOK: the tiny army CHARGES straight at the camera (stopwatch already ticking) → on "eighteen": the enemy flees, 18 MINUTES?!
+  { const ei = Wd('eighteen', 0);
+    add({ id: 'S01', at: 0, note: 'HOOK: frame 1 = low angle, the Texan army charging straight at the camera across the prairie, rifles up, yelling, dust shake; a paper stopwatch already ticking: THIS TINY ARMY…; on "eighteen": wide — blue soldiers flee off to the right, the Texans throw their arms up, the stopwatch hits 18: 18 MINUTES?!', draw(lt, d, t, blit) {
       P.tick(t); reset(t); const win = t > ei - 0.1;
-      houston.group.visible = true; houston.at(-1.0, 0, 0.9); houston.set({ mood: win ? 'laugh' : 'proud', armR: win ? [160, 20] : [70, -60], holdR: win ? null : RIFLE, v: win ? 'w' : 'r', armL: win ? [150, 30] : [30, 0], legs: win && (Math.floor(t * 5) % 2) ? 'jump' : 'stand', blink: blink(t) });
-      texans.forEach((p, i) => { p.group.visible = true; p.at(-2.2 + (i % 3) * 0.75, 0, 0.2 - Math.floor(i / 3) * 0.6); p.set({ mood: win ? 'laugh' : 'angry', armR: win ? [150, 20] : [80, -50], holdR: RIFLE, v: 'r', armL: win ? [150, 30] : [20, 0], legs: win && (Math.floor(t * 5) + i) % 2 ? 'jump' : 'stand', blink: blink(t, i) }); });
-      const b = beat(t, d, [[0, V3(-1.5, 1.75, 5.6), V3(-1.5, 1.75, 5.2), V3(-1.6, 1.35, 0.3), null, LOOKS.close], [ei - 0.1, V3(-1.4, 2.2, 7.4), V3(-1.4, 2.3, 8.2), V3(-1.6, 1.4, 0)]]);
-      run(P.scene, all, b);
-      blit();
-      if (b.i === 0) { BIG('THIS TINY ARMY…', pop(t, 0.12), INK, 280, 120); if (t > fr - 0.1) badge('TEXAS', 540, 1560, pop(t, fr - 0.1), 90); }
-      else { watch(t, ei - 0.1, ei + 0.9, 790, 1480, 0.6); BIG('18 MINUTES?!', pop(t, ei - 0.1), '#B8322D', 280, 150); }
+      if (!win) { tents.forEach((x) => (x.visible = false)); mexF.visible = false; fire.visible = false;
+        const c = clamp(t / (ei + 0.3));
+        houston.group.visible = true; houston.at(0.1, 0, lerp(-5.2, 0.6, c)); houston.set({ mood: 'angry', legs: 'run', phase: t * 12, armR: [150, -10], armL: [70, 40], talk: talk(t), blink: 0 });
+        texans.forEach((p, i) => { p.group.visible = true; p.at([-1.1, 1.2, -0.5, 0.7, -1.7, 1.8][i], 0, lerp(-6.2 - (i % 3) * 0.5, -0.4 - (i % 3) * 0.5, c)); p.set({ mood: 'angry', legs: 'run', phase: t * 12 + i, armR: [100, -30], holdR: RIFLE, v: 'r', armL: [60, 40], talk: talk(t + i), blink: 0 }); });
+        const b = beat(t, ei - 0.1, [[0, V3(0.0, 0.75, 4.4), V3(0.0, 0.8, 4.2), V3(0.0, 1.6, -3)]]); run(P.scene, all, b); window.SHAKE = 2.5;
+        blit(); BIG('THIS TINY ARMY…', pop(t, 0.08), INK, 280, 125); watch(t, 0.1, ei + 0.9, 800, 1500, 0.55); return; }
+      houston.group.visible = true; houston.at(0.2, 0, 0.9); houston.set({ mood: 'laugh', armR: [160, 20], armL: [150, 30], legs: Math.floor(t * 5) % 2 ? 'jump' : 'stand', blink: blink(t) });
+      texans.forEach((p, i) => { p.group.visible = true; p.at(-1.4 + (i % 3) * 0.75, 0, 0.3 - Math.floor(i / 3) * 0.6); p.set({ mood: 'laugh', armR: [150, 20], holdR: RIFLE, v: 'r', armL: [150, 30], legs: (Math.floor(t * 5) + i) % 2 ? 'jump' : 'stand', blink: blink(t, i) }); });
+      const fl = clamp((t - ei + 0.1) / 1.4); mex.forEach((p, i) => { p.group.visible = fl < 1; const [cx, cz] = camp(i); p.at(cx + eo(fl) * 5, 0, cz); p.set({ mood: 'shock', legs: 'run', phase: t * 12 + i, armL: [150, 40], armR: [150, 40], flip: true, sweat: 1, blink: 0 }); });
+      const b = beat(t, d, [[ei - 0.1, V3(1.4, 2.3, 7.6), V3(1.4, 2.4, 8.2), V3(1.2, 1.3, -0.8)]]); run(P.scene, all, b);
+      blit(); watch(t, 0.1, ei + 0.9, 800, 1500, 0.55); BIG('18 MINUTES?!', pop(t, ei - 0.1), '#B8322D', 280, 155);
     } });
-    cue(ei - 0.1, 'boing', { gain: 0.6 }); cue(ei, 'cheer', { dur: 1.2, gain: 0.8 }); }
+    cue(0, 'crowd', { dur: 3.2, gain: 0.85 }); for (let i = 0; i < 5; i++) cue(0.2 + i * 0.6, 'thud', { gain: 0.35 }); cue(ei - 0.1, 'ding', { gain: 0.8 }); cue(ei, 'cheer', { dur: 1.2, gain: 0.8 }); }
 
   // 2 · SETTING: 1836, Texas is part of Mexico → the Texans declare independence
   { const st = cut(1), ei = Wd('eighteen', 1), mx = Wd('Mexico', 1), de = Wd('declared', 1);
@@ -104,14 +117,16 @@ export function buildShots(E) {
       const signing = t > de - 0.1;
       writer.group.visible = true; writer.at(0.2, 0, -2.4); writer.set({ mood: signing ? 'proud' : 'neutral', armR: signing ? [100 + Math.sin(t * 20) * 12, -30 + Math.cos(t * 20) * 12] : [30, 0], holdR: QUILL, v: 'q', look: signing ? [0, 0.6] : [0, 0], blink: blink(t) });
       delegates.forEach((p, i) => { p.group.visible = true; p.at([-1.5, 1.6, -0.8][i], 0, [-2.2, -2.1, -2.7][i]); p.set({ mood: t > Wd('independence', 1) ? 'laugh' : 'neutral', armL: t > Wd('independence', 1) ? [150, 30] : [20, 0], look: [i === 1 ? -0.5 : 0.5, 0.2], flip: i !== 1, blink: blink(t, i) }); });
-      sigs.scale.x = Math.max(0.001, clamp((t - de) / 1.0));
-      const b = beat(t, st + d, [[st, V3(0.1, 1.9, 4.2), V3(0, 1.85, 3.7), V3(-0.1, 1.5, -2.4)], [de - 0.1, V3(0.1, 2.0, 0.2), V3(0.05, 1.9, 0.0), V3(0, 0.95, -1.45), null, LOOKS.close, 2.0]]);
+      sigs.scale.x = Math.max(0.001, clamp((t - de) / 0.8));
+      const ind = Wd('independence', 1), rip = eob(clamp((t - ind + 0.05) / 0.7)); mapA.visible = t < ind - 0.05; mapB.visible = !mapA.visible;
+      piece.visible = !mapA.visible; piece.position.set(lerp(0.04, 0.0, rip), lerp(2.72, 2.4, rip), lerp(-3.55, -1.0, rip)); piece.rotation.set(0, Math.sin(t * 6) * 0.25 * rip, lerp(0, -0.25, rip) + Math.sin(t * 4) * 0.06 * rip); piece.scale.setScalar(lerp(1, 1.25, rip));
+      const b = beat(t, st + d, [[st, V3(0.1, 1.9, 4.2), V3(0, 1.85, 3.7), V3(-0.1, 1.5, -2.4)], [de - 0.1, V3(0.1, 2.0, 0.2), V3(0.05, 1.9, 0.0), V3(0, 0.95, -1.45), null, LOOKS.close, 2.0], [ind - 0.12, V3(-0.05, 2.35, 1.6), V3(-0.05, 2.4, 1.3), V3(-0.1, 2.45, -3.6), null, LOOKS.close, 2.6]]);
       run(H.scene, [writer, ...delegates], b);
       blit();
       if (b.i === 0) { badge('1836', 540, 1560, pop(t, ei - 0.1), 110); if (t > mx - 0.1) BIG('PART OF MEXICO', pop(t, mx - 0.1), '#2E7D4A', 280, 115); }
-      else BIG('INDEPENDENCE!', pop(t, de + 0.3), '#B8322D', 280, 130);
+      else if (b.i === 1) BIG('SIGNED!', pop(t, de + 0.1), INK, 280, 140); else BIG('INDEPENDENCE!', pop(t, ind), '#B8322D', 280, 130);
     } });
-    cue(de - 0.1, 'typewriter', { dur: 0.9, gain: 0.35 }); cue(Wd('independence', 1), 'stamp', { gain: 0.8 }); }
+    cue(de - 0.1, 'typewriter', { dur: 0.9, gain: 0.35 }); cue(Wd('independence', 1) - 0.05, 'zip', { gain: 0.9 }); cue(Wd('independence', 1) + 0.1, 'stamp', { gain: 0.7 }); }
 
   // 3 · CONFLICT: Santa Anna marches in with a huge army → the Texans retreat
   { const st = cut(2), sa = Wd('Santa', 2), hu = Wd('huge', 2), tx = Wd('Texans', 2);
@@ -120,15 +135,16 @@ export function buildShots(E) {
       const m = clamp((t - st) / 3.2);
       santa.group.visible = true; santa.at(lerp(4.0, 2.0, eo(m)), 0, -0.4); santa.set({ mood: 'smug', legs: m < 1 ? 'walk' : 'stand', phase: t * 6, armR: [150, 0], flip: false, blink: blink(t) });
       mex.forEach((p, i) => { p.group.visible = true; p.at(lerp(4.9, 2.9, eo(m)) + (i % 4) * 0.8, 0, -0.2 - Math.floor(i / 4) * 0.8); p.set({ mood: 'angry', legs: m < 1 ? 'walk' : 'stand', phase: t * 6 + i, armR: [80, -50], holdR: RIFLE, v: 'r', flip: false, blink: blink(t, i) }); });
-      const r = clamp((t - tx) / 1.6);
-      houston.group.visible = true; houston.at(lerp(-1.2, -3.4, eo(r)), 0, 0.4); houston.set({ mood: 'worried', legs: r > 0 && r < 1 ? 'walk' : 'stand', phase: t * 7, flip: r > 0 ? false : true, look: r > 0 ? [0.6, 0] : [0.4, 0], blink: blink(t) });
-      texans.forEach((p, i) => { p.group.visible = true; const [ax, az] = armyAt(i); p.at(lerp(ax + 1.2, ax - 1.4, eo(r)), 0, az); p.set({ mood: 'worried', legs: r > 0 && r < 1 ? 'walk' : 'stand', phase: t * 7 + i, armR: [80, -50], holdR: RIFLE, v: 'r', flip: r > 0 ? false : true, look: [0.6, 0], sweat: r > 0 ? 1 : 0, blink: blink(t, i) }); });
-      const b = beat(t, st + d, [[st, V3(1.6, 2.4, 8.6), V3(1.8, 2.4, 8.0), V3(2.6, 1.3, -0.6)], [tx - 0.1, V3(-2.2, 1.8, 5.4), V3(-2.5, 1.8, 5.0), V3(-2.4, 1.3, -0.2)]]);
+      mexMore.forEach((p, i) => { p.group.visible = true; p.at(lerp(5.6, 3.3, eo(m)) + (i % 4) * 0.8, 0, -1.9 - Math.floor(i / 4) * 0.8); p.set({ mood: 'angry', legs: m < 1 ? 'walk' : 'stand', phase: t * 6 + i + 3, armR: [80, -50], holdR: RIFLE, v: 'r', flip: false, blink: blink(t, i + 3) }); });
+      const r = clamp((t - tx) / 1.1);
+      houston.group.visible = true; houston.at(lerp(-1.2, -3.4, eo(r)), 0, 0.4); houston.set({ mood: r > 0 ? 'shock' : 'worried', legs: r > 0 && r < 1 ? 'run' : 'stand', phase: t * 12, armL: r > 0 ? [150, 40] : [20, 0], flip: r > 0 ? false : true, look: r > 0 ? [0.6, 0] : [0.4, 0], sweat: r > 0 ? 1 : 0, blink: blink(t) });
+      texans.forEach((p, i) => { p.group.visible = true; const [ax, az] = armyAt(i); p.at(lerp(ax + 1.2, ax - 1.4, eo(r)), 0, az); p.set({ mood: r > 0 ? 'shock' : 'worried', legs: r > 0 && r < 1 ? 'run' : 'stand', phase: t * 12 + i, armR: [80, -50], holdR: RIFLE, v: 'r', armL: r > 0 ? [150, 40] : [20, 0], flip: r > 0 ? false : true, look: [0.6, 0], sweat: r > 0 ? 1 : 0, blink: blink(t, i) }); });
+      const b = beat(t, st + d, [[st, V3(1.2, 0.55, 4.6), V3(1.4, 0.6, 4.2), V3(2.8, 1.9, -1.0)], [tx - 0.1, V3(-2.2, 1.8, 5.4), V3(-2.5, 1.8, 5.0), V3(-2.4, 1.3, -0.2)]]);
       run(P.scene, all, b);
       blit();
       if (b.i === 0) { if (t < hu - 0.1) BIG('SANTA ANNA', pop(t, sa - 0.1), '#2E4E8A', 280, 130); else BIG('HUGE ARMY', pop(t, hu - 0.1), '#B8322D', 280, 140); } else BIG('RETREAT!', pop(t, tx), INK, 280, 150);
     } });
-    for (let i = 0; i < 4; i++) cue(st + 0.3 + i * 0.6, 'thud', { gain: 0.3 }); cue(hu - 0.1, 'pop'); cue(tx + 0.2, 'gulp', { gain: 0.6 }); }
+    for (let i = 0; i < 6; i++) cue(st + 0.2 + i * 0.55, 'thud', { gain: 0.4 }); cue(hu - 0.1, 'slam', { gain: 0.5 }); cue(tx, 'boing', { gain: 0.6 }); cue(tx + 0.3, 'whoosh', { gain: 0.5 }); }
 
   // 4 · their own leaders are furious with Sam Houston (he stays calm)
   { const st = cut(3), fu = Wd('furious', 3), ho = Wd('Houston', 3);
@@ -146,18 +162,20 @@ export function buildShots(E) {
     cue(fu - 0.2, 'pop'); cue(ho, 'ding', { gain: 0.5 }); }
 
   // 5 · San Jacinto: one afternoon, Santa Anna's whole camp is resting
-  { const st = cut(4), sj = Wd('San', 4), cp = Wd('camp', 4), re = Wd('resting', 4);
+  { const st = cut(4), sj = Wd('San', 4), sa = Wd('Santa', 4), cp = Wd('camp', 4), re = Wd('resting', 4);
     add({ id: 'S05', at: st, note: 'beat 1: wide on the camp by the oaks — tents, a lazy campfire, the SAN JACINTO sign; soldiers sit with eyes shut, rifles down; beat 2 (on "camp"): close on Santa Anna dozing by his tent, Zzz floats up: RESTING…', draw(lt, d, t, blit) {
       P.tick(t); reset(t); signSJ.visible = true;
       santa.group.visible = true; santa.at(5.1, 0, -1.6); santa.set({ mood: 'tired', legs: 'sit', blink: 1, armR: [20, 0], bob: Math.sin(t * 2) * 4 });
       mex.forEach((p, i) => { p.group.visible = true; const [cx, cz] = camp(i); p.at(cx, 0, cz); p.set({ mood: 'tired', legs: 'sit', blink: 1, armL: [20, 0], armR: [20, 0], bob: Math.sin(t * 2 + i) * 4 }); });
       zz.forEach((z, i) => { const who = i === 0 ? [5.1, -1.6] : camp(i * 2); z.visible = true; z.position.set(who[0] + 0.35, 1.2 + ((t * 0.35 + i * 0.3) % 0.5), who[1]); z.scale.setScalar(1); });
-      const b = beat(t, st + d, [[st, V3(0.2, 2.6, 7.4), V3(0.6, 2.5, 6.8), V3(3.2, 1.0, -2)], [cp - 0.1, V3(4.5, 1.4, 1.2), V3(4.6, 1.35, 0.9), V3(5.0, 1.0, -1.6), null, LOOKS.close, 2.6]]);
+      const sneak = t > re - 0.35; grass.visible = sneak;
+      texans.forEach((p, i) => { if (!sneak || i > 2) return; p.group.visible = true; p.at(-2.0 + i * 0.6, 0, 1.6 - i * 0.15); p.set({ mood: 'sly', armR: i === 1 ? [100, -80] : [80, -50], holdR: i === 1 ? null : RIFLE, v: 'r' + i, flip: true, look: [0.7, 0], blink: blink(t, i) }); });
+      const b = beat(t, st + d, [[st, V3(0.2, 2.6, 7.4), V3(0.6, 2.5, 6.8), V3(3.2, 1.0, -2)], [sa - 0.1, V3(4.6, 1.35, 1.0), V3(4.7, 1.3, 0.6), V3(5.0, 1.0, -1.6), null, LOOKS.close, 2.4], [re - 0.35, V3(-2.4, 1.3, 4.6), V3(-2.3, 1.3, 4.3), V3(1.5, 1.1, -1.2), null, LOOKS.close, 3.3]]);
       run(P.scene, all, b);
       blit();
-      if (b.i === 0) { BIG('ONE AFTERNOON…', pop(t, st + 0.2), INK, 280, 120); } else BIG('RESTING…', pop(t, re - 0.1), '#2E4E8A', 280, 140);
+      if (b.i === 0) { if (t < sj - 0.1) BIG('ONE AFTERNOON…', pop(t, st + 0.2), INK, 280, 120); else BIG('SAN JACINTO', pop(t, sj - 0.1), '#6A4630', 280, 130); } else if (b.i === 1) BIG('ZZZ…', pop(t, sa), '#2E4E8A', 280, 150); else BIG('SHHH…', pop(t, re - 0.3), INK, 280, 150);
     } });
-    cue(st + 0.3, 'chirp', { dur: 1.6, gain: 0.5 }); cue(cp, 'bubbles', { dur: 1.4, gain: 0.25 }); }
+    cue(st + 0.3, 'chirp', { dur: 1.4, gain: 0.5 }); cue(sa, 'bubbles', { dur: 1.6, gain: 0.3 }); cue(re - 0.35, 'heartbeat', { gain: 0.6 }); }
 
   // 6 · Houston's men charge: "Remember the Alamo!"
   { const st = cut(5), ch = Wd('charged', 5), rm = Wd('Remember', 5);
@@ -186,13 +204,13 @@ export function buildShots(E) {
         const b = beat(t, ca - 0.15, [[st, V3(1.0, 2.6, 8.4), V3(1.0, 2.7, 8.8), V3(1.2, 1.4, -1.0)]]); run(P.scene, all, b);
         blit(); watch(t, st, ov, 790, 1480, 0.6); BIG(t < ov ? '18 MINUTES…' : "IT'S OVER!", pop(t, t < ov ? st + 0.1 : ov), '#B8322D', 280, 140); return; }
       tents.forEach((x) => (x.visible = false)); mexF.visible = false; fire.visible = false; bushHide.visible = true;
-      santaPlain.group.visible = true; santaPlain.at(5.0, 0, 0.1); const found = t > ca + 0.3;
+      const found = t > ca + 0.3; santaPlain.group.visible = true; santaPlain.at(5.0, lerp(-0.95, 0, eob(seg(t, ca + 0.15, ca + 0.5))), 0.1);
       santaPlain.set({ mood: found ? 'shock' : 'worried', armL: found ? [150, 40] : [20, 0], armR: found ? [150, 40] : [20, 0], sweat: 1, look: [-0.5, 0], blink: blink(t) });
-      texans[1].group.visible = true; texans[1].at(3.9, 0, 0.6); texans[1].set({ mood: found ? 'laugh' : 'sly', armR: [100, 0], armL: [20, 0], flip: true, look: [0.6, 0], blink: blink(t, 1) });
+      texans[1].group.visible = true; texans[1].at(3.9, 0, 0.6); texans[1].set({ mood: found ? 'laugh' : 'sly', armR: found ? [100, 0] : [80, -50], holdR: found ? null : RIFLE, v: 'p' + found, armL: [20, 0], flip: true, look: [0.6, 0], blink: blink(t, 1) }); bushHide.rotation.z = t < ca + 0.15 ? Math.sin(t * 40) * 0.04 : 0;
       const b = beat(t, st + d, [[ca - 0.15, V3(4.6, 1.7, 3.8), V3(4.6, 1.7, 3.4), V3(4.6, 1.3, 0.2), null, LOOKS.close]]); run(P.scene, all, b); if (t > ca + 0.3 && t < ca + 0.6) window.SHAKE = 6;
       blit(); badge('NEXT DAY', 540, 1560, pop(t, ca - 0.1), 80); if (t < pl - 0.1) BIG('CAUGHT!', pop(t, ca + 0.2), '#B8322D', 280, 160); else BIG('IN DISGUISE!', pop(t, pl - 0.1), '#2E4E8A', 280, 130);
     } });
-    cue(st + 0.1, 'tock', { gain: 0.35 }); cue(ov, 'ding', { gain: 0.7 });  cue(ca + 0.3, 'boing', { gain: 0.6 }); }
+    cue(st + 0.1, 'tock', { gain: 0.35 }); cue(ov, 'ding', { gain: 0.7 });  cue(ca - 0.1, 'slide', { dur: 0.3, gain: 0.4 }); cue(ca + 0.2, 'boing', { gain: 0.7 }); }
 
   // 8 · RESOLUTION: Texas becomes its own country, with its own president, for almost ten years
   { const st = cut(7), co = Wd('country', 7), pr = Wd('president', 7), te = Wd('ten', 7);
@@ -201,6 +219,7 @@ export function buildShots(E) {
       loneF.position.y = lerp(-1.4, 0, eo(clamp((t - st) / 1.4)));
       houston.group.visible = true; houston.at(0, 0, -4.4); houston.set({ mood: t > pr - 0.2 ? 'proud' : 'laugh', armR: t > pr - 0.2 ? [40, -70] : [150, 20], armL: [40, -70], blink: blink(t) });
       crowd.forEach((p, i) => { p.group.visible = true; p.at(-2.6 + i * 1.05, 0, -1.6 + (i % 2) * 0.5); p.set({ mood: 'laugh', armR: [150, 20], armL: [140, 30], legs: (Math.floor(t * 5) + i) % 2 ? 'jump' : 'stand', blink: blink(t, i) }); });
+      hats.forEach((h, i) => { const a = clamp((t - co + 0.1 - i * 0.12) / 1.3); h.visible = a > 0 && a < 1; h.position.set(-2.4 + i * 1.2 + a * (i % 2 ? 0.3 : -0.3), 1.9 + Math.sin(a * Math.PI) * 2.2, -1.4); h.rotation.z = a * (i % 2 ? 6 : -6); });
       const b = beat(t, st + d, [[st, V3(0.3, 2.6, 6.6), V3(0.2, 2.8, 7.4), V3(0.5, 2.0, -5)], [pr - 0.2, V3(0.05, 1.85, -2.1), V3(0.05, 1.85, -2.3), V3(0, 1.7, -4.4), null, LOOKS.close, 2.2]]);
       if (b.i === 1) crowd.forEach((p) => (p.group.visible = false));
       run(P.scene, all, b);
