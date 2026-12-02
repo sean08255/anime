@@ -138,7 +138,7 @@ export function buildShots(E) {
       const w = clamp((t - st) / 0.9);
       leaders.forEach((p, i) => { p.group.visible = true; p.at(lerp(-0.6, -2.3, eo(w)) + i * 0.75, 0, 0.0 + i * 0.4); p.set({ mood: 'angry', legs: w < 1 ? 'walk' : 'stand', phase: t * 7, armR: [130 + Math.sin(t * 10 + i) * 25, 20], flip: false, sweat: 1, talk: t > fu - 0.2 ? talk(t + i) : 0, blink: blink(t, i) }); });
       texans.forEach((p, i) => { const [ax, az] = armyAt(i); p.group.visible = true; p.at(ax - 1.4, 0, az - 1.4); p.set({ mood: 'worried', armR: [80, -50], holdR: RIFLE, v: 'r', blink: blink(t, i) }); });
-      const b = beat(t, st + d, [[st, V3(-2.5, 1.9, 5.8), V3(-2.5, 1.9, 5.4), V3(-2.5, 1.45, 0.3), null, LOOKS.close], [ho - 0.2, V3(-3.3, 1.82, 2.4), V3(-3.35, 1.82, 2.2), V3(-3.4, 1.7, 0.4), null, LOOKS.close, 1.9]]);
+      const b = beat(t, st + d, [[st, V3(-2.85, 1.9, 5.8), V3(-2.85, 1.9, 5.4), V3(-2.85, 1.45, 0.3), null, LOOKS.close], [ho - 0.2, V3(-3.3, 1.82, 2.4), V3(-3.35, 1.82, 2.2), V3(-3.4, 1.7, 0.4), null, LOOKS.close, 1.9]]);
       run(P.scene, all, b);
       blit();
       if (b.i === 0) bubble("Why won't", 'you FIGHT?!', 560, 560, pop(t, fu - 0.2), [-80, 200], 70); else BIG('SAM HOUSTON', pop(t, ho - 0.2), '#2E4E8A', 280, 130);
@@ -168,7 +168,7 @@ export function buildShots(E) {
       texans.forEach((p, i) => { p.group.visible = true; const [ax, az] = armyAt(i); p.at(lerp(ax - 0.3, ax + 2.6, eo(clamp(c * 1.1 - i * 0.03))), 0, az + 0.3); p.set({ mood: 'angry', legs: c > 0 && c < 1 ? 'run' : 'stand', phase: t * 11 + i, armR: [90, -40], holdR: RIFLE, v: 'r', flip: true, talk: t > rm ? talk(t + i) : 0, blink: blink(t, i) }); });
       const woke = t > rm + 0.2; mex.forEach((p, i) => { p.group.visible = true; const [cx, cz] = camp(i); p.at(cx, 0, cz); p.set({ mood: woke ? 'shock' : 'tired', legs: woke ? (t < rm + 0.6 ? 'jump' : 'stand') : 'sit', blink: woke ? 0 : 1, armL: woke ? [150, 40] : [20, 0], armR: woke ? [150, 40] : [20, 0], sweat: woke ? 1 : 0 }); });
       santa.group.visible = true; santa.at(5.1, 0, -1.6); santa.set({ mood: woke ? 'shock' : 'tired', legs: woke ? 'stand' : 'sit', blink: woke ? 0 : 1, armL: woke ? [150, 40] : [20, 0], armR: woke ? [150, 40] : [20, 0], sweat: woke ? 1 : 0 });
-      const b = beat(t, st + d, [[st, V3(-0.6, 2.6, 9.6), V3(-0.4, 2.6, 9.0), V3(-0.4, 1.3, -1.0)], [rm - 0.12, V3(-0.6, 1.6, 3.6), V3(-0.4, 1.6, 3.2), V3(-0.6, 1.4, 0.2), null, LOOKS.close]]);
+      const b = beat(t, st + d, [[st, V3(-1.4, 2.6, 9.6), V3(-1.1, 2.6, 9.0), V3(-1.2, 1.3, -1.0)], [rm - 0.12, V3(-0.6, 1.6, 3.6), V3(-0.4, 1.6, 3.2), V3(-0.6, 1.4, 0.2), null, LOOKS.close]]);
       run(P.scene, all, b); if (b.i === 1 && t < rm + 0.4) window.SHAKE = 8;
       blit();
       if (b.i === 0) BIG('CHARGE!', pop(t, ch - 0.1), '#B8322D', 280, 160); else bubble('REMEMBER', 'THE ALAMO!', 540, 520, pop(t, rm - 0.1), [-60, 200], 84);
