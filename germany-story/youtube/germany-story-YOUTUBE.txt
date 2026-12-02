@@ -2,7 +2,7 @@
  PAPER PASSPORT · GERMANY · YouTube Short upload sheet
 =====================================================================
 
-VIDEO FILE ............ germany-story.mp4   (1080x1920, 34 s)
+VIDEO FILE ............ germany-story.mp4   (1080x1920, 35 s)
 THUMBNAIL (Shorts) .... germany-story-thumb.jpg        (1080x1920, set it in the YouTube app)
 THUMBNAIL (16:9) ...... germany-story-thumb-16x9.jpg   (1280x720, for YouTube Studio / community post)
 CAPTIONS .............. germany-story.srt  (Studio > Subtitles > Upload file > "With timing")
@@ -10,16 +10,16 @@ CAPTIONS .............. germany-story.srt  (Studio > Subtitles > Upload file > "
 ---------------------------------------------------------------------
 TITLE  (copy this)
 ---------------------------------------------------------------------
-The Berlin Wall Fell Because of a MISTAKE 🇩🇪 #shorts
+This Man Opened the Berlin Wall by ACCIDENT 🇩🇪 #shorts
 
   Other title options:
-  • One Wrong Answer Opened the Berlin Wall 🇩🇪
   • He Said ONE Word… and the Berlin Wall Opened 🇩🇪
+  • The Berlin Wall Fell Because of a MISTAKE 🇩🇪
 
 ---------------------------------------------------------------------
 DESCRIPTION  (copy everything between the lines)
 ---------------------------------------------------------------------
-Did you know the Berlin Wall opened because of a mistake? 🤯
+This man opened the Berlin Wall by accident, with just one word. 🤯
 
 On 9 November 1989, an East German official announced new travel rules on live TV — but nobody had told him the details. When a reporter asked when the rules would start, he shuffled his papers and said: "Immediately, without delay." That night, thousands of people rushed to the Wall… and the guards, with no orders, opened the gates. 🎉
 
