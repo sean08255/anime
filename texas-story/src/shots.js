@@ -48,7 +48,7 @@ export function buildShots(E) {
   const fire = new THREE.Group(); [0, 1, 2].forEach((k) => { const l = cyl(0.05, 0.6, '#5A3A22', 0, 0.05, 0, fire, 8); l.rotation.z = Math.PI / 2; l.rotation.y = k * 1.05; }); const flame = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.4, 8), new THREE.MeshBasicMaterial({ color: '#F2A23A' })); flame.position.y = 0.25; fire.add(flame); fire.position.set(3.6, 0, -1.4); P.scene.add(fire);
   // the Republic's little capitol (wooden, porch columns) + Lone Star flag
   const capitol = new THREE.Group(); box(5.6, 2.8, 2.6, '#E9DCC0', 0, 1.4, 0, capitol); const r1 = box(6.0, 0.12, 1.8, '#8A5A3A', 0, 3.25, -0.6, capitol); r1.rotation.x = 0.45; const r2 = box(6.0, 0.12, 1.8, '#8A5A3A', 0, 3.25, 0.6, capitol); r2.rotation.x = -0.45; for (let k = 0; k < 4; k++) cyl(0.1, 2.6, '#FBF3E2', -2.1 + k * 1.4, 1.3, 1.5, capitol, 10); box(5.8, 0.15, 1.2, '#B98A5A', 0, 2.65, 1.5, capitol); for (let k = 0; k < 4; k++) box(0.6, 0.8, 0.05, '#5E7FA8', -2.1 + k * 1.4, 1.6, 1.31, capitol); box(0.8, 1.6, 0.05, '#6A4630', 0, 0.8, 1.31, capitol);
-  capitol.position.set(0, 0, -6.5); P.scene.add(capitol); const loneF = P.put(F(lone, 420, 640, 2.2, { halo: 1 }), 3.6, 0, -4.6);
+  capitol.position.set(0, 0, -6.5); P.scene.add(capitol); const loneF = P.put(F(lone, 420, 640, 2.2, { halo: 1 }), 2.1, 0, -4.2);
   const houston = person(LK.houston); P.scene.add(houston.group);
   const texans = [0, 1, 2, 3, 4, 5].map((i) => { const p = person(LK.texan(i)); P.scene.add(p.group); return p; });
   const mex = Array.from({ length: 8 }, (_, i) => { const p = person(LK.mex(i)); P.scene.add(p.group); return p; });
@@ -90,11 +90,11 @@ export function buildShots(E) {
       P.tick(t); reset(t); const win = t > ei - 0.1;
       houston.group.visible = true; houston.at(-1.0, 0, 0.9); houston.set({ mood: win ? 'laugh' : 'proud', armR: win ? [160, 20] : [70, -60], holdR: win ? null : RIFLE, v: win ? 'w' : 'r', armL: win ? [150, 30] : [30, 0], legs: win && (Math.floor(t * 5) % 2) ? 'jump' : 'stand', blink: blink(t) });
       texans.forEach((p, i) => { p.group.visible = true; p.at(-2.2 + (i % 3) * 0.75, 0, 0.2 - Math.floor(i / 3) * 0.6); p.set({ mood: win ? 'laugh' : 'angry', armR: win ? [150, 20] : [80, -50], holdR: RIFLE, v: 'r', armL: win ? [150, 30] : [20, 0], legs: win && (Math.floor(t * 5) + i) % 2 ? 'jump' : 'stand', blink: blink(t, i) }); });
-      const b = beat(t, d, [[0, V3(-1.2, 1.7, 4.4), V3(-1.25, 1.7, 4.0), V3(-1.5, 1.4, 0.2), null, LOOKS.close], [ei - 0.1, V3(-1.4, 2.2, 7.4), V3(-1.4, 2.3, 8.2), V3(-1.6, 1.4, 0)]]);
+      const b = beat(t, d, [[0, V3(-1.5, 1.75, 5.6), V3(-1.5, 1.75, 5.2), V3(-1.6, 1.35, 0.3), null, LOOKS.close], [ei - 0.1, V3(-1.4, 2.2, 7.4), V3(-1.4, 2.3, 8.2), V3(-1.6, 1.4, 0)]]);
       run(P.scene, all, b);
       blit();
       if (b.i === 0) { BIG('THIS TINY ARMY…', pop(t, 0.12), INK, 280, 120); if (t > fr - 0.1) badge('TEXAS', 540, 1560, pop(t, fr - 0.1), 90); }
-      else { watch(t, ei - 0.1, ei + 0.9, 540, 1250, 0.9); BIG('18 MINUTES?!', pop(t, ei - 0.1), '#B8322D', 280, 150); }
+      else { watch(t, ei - 0.1, ei + 0.9, 790, 1480, 0.6); BIG('18 MINUTES?!', pop(t, ei - 0.1), '#B8322D', 280, 150); }
     } });
     cue(ei - 0.1, 'boing', { gain: 0.6 }); cue(ei, 'cheer', { dur: 1.2, gain: 0.8 }); }
 
@@ -118,8 +118,8 @@ export function buildShots(E) {
     add({ id: 'S03', at: st, note: 'beat 1: wide — Santa Anna in gold braid marches in from the right at the head of a long blue column: SANTA ANNA / HUGE ARMY; beat 2 (on "Texans"): the Texans hurry away to the left, glancing back, worried: RETREAT!', draw(lt, d, t, blit) {
       P.tick(t); reset(t); tents.forEach((x) => (x.visible = false)); mexF.visible = false; fire.visible = false;
       const m = clamp((t - st) / 3.2);
-      santa.group.visible = true; santa.at(lerp(6.5, 2.0, eo(m)), 0, -0.4); santa.set({ mood: 'smug', legs: m < 1 ? 'walk' : 'stand', phase: t * 6, armR: [150, 0], flip: false, blink: blink(t) });
-      mex.forEach((p, i) => { p.group.visible = true; p.at(lerp(7.4, 2.9, eo(m)) + (i % 4) * 0.8, 0, -0.2 - Math.floor(i / 4) * 0.8); p.set({ mood: 'angry', legs: m < 1 ? 'walk' : 'stand', phase: t * 6 + i, armR: [80, -50], holdR: RIFLE, v: 'r', flip: false, blink: blink(t, i) }); });
+      santa.group.visible = true; santa.at(lerp(4.0, 2.0, eo(m)), 0, -0.4); santa.set({ mood: 'smug', legs: m < 1 ? 'walk' : 'stand', phase: t * 6, armR: [150, 0], flip: false, blink: blink(t) });
+      mex.forEach((p, i) => { p.group.visible = true; p.at(lerp(4.9, 2.9, eo(m)) + (i % 4) * 0.8, 0, -0.2 - Math.floor(i / 4) * 0.8); p.set({ mood: 'angry', legs: m < 1 ? 'walk' : 'stand', phase: t * 6 + i, armR: [80, -50], holdR: RIFLE, v: 'r', flip: false, blink: blink(t, i) }); });
       const r = clamp((t - tx) / 1.6);
       houston.group.visible = true; houston.at(lerp(-1.2, -3.4, eo(r)), 0, 0.4); houston.set({ mood: 'worried', legs: r > 0 && r < 1 ? 'walk' : 'stand', phase: t * 7, flip: r > 0 ? false : true, look: r > 0 ? [0.6, 0] : [0.4, 0], blink: blink(t) });
       texans.forEach((p, i) => { p.group.visible = true; const [ax, az] = armyAt(i); p.at(lerp(ax + 1.2, ax - 1.4, eo(r)), 0, az); p.set({ mood: 'worried', legs: r > 0 && r < 1 ? 'walk' : 'stand', phase: t * 7 + i, armR: [80, -50], holdR: RIFLE, v: 'r', flip: r > 0 ? false : true, look: [0.6, 0], sweat: r > 0 ? 1 : 0, blink: blink(t, i) }); });
@@ -136,9 +136,9 @@ export function buildShots(E) {
       P.tick(t); reset(t); tents.forEach((x) => (x.visible = false)); mexF.visible = false; fire.visible = false;
       houston.group.visible = true; houston.at(-3.4, 0, 0.4); houston.set({ mood: t > ho - 0.2 ? 'sly' : 'neutral', armR: [40, -70], armL: [40, -70], look: t > ho - 0.2 ? [0, 0] : [0.5, 0], blink: blink(t) });
       const w = clamp((t - st) / 0.9);
-      leaders.forEach((p, i) => { p.group.visible = true; p.at(lerp(-0.4, -2.0, eo(w)) + i * 0.8, 0, 0.1 + i * 0.4); p.set({ mood: 'angry', legs: w < 1 ? 'walk' : 'stand', phase: t * 7, armR: [130 + Math.sin(t * 10 + i) * 25, 20], flip: false, sweat: 1, talk: t > fu - 0.2 ? talk(t + i) : 0, blink: blink(t, i) }); });
-      texans.forEach((p, i) => { const [ax, az] = armyAt(i); p.group.visible = true; p.at(ax - 1.4, 0, az - 0.8); p.set({ mood: 'worried', armR: [80, -50], holdR: RIFLE, v: 'r', blink: blink(t, i) }); });
-      const b = beat(t, st + d, [[st, V3(-2.4, 1.85, 4.4), V3(-2.5, 1.85, 4.0), V3(-2.6, 1.45, 0.3), null, LOOKS.close], [ho - 0.2, V3(-3.3, 1.82, 2.4), V3(-3.35, 1.82, 2.2), V3(-3.4, 1.7, 0.4), null, LOOKS.close, 1.9]]);
+      leaders.forEach((p, i) => { p.group.visible = true; p.at(lerp(-0.6, -2.3, eo(w)) + i * 0.75, 0, 0.0 + i * 0.4); p.set({ mood: 'angry', legs: w < 1 ? 'walk' : 'stand', phase: t * 7, armR: [130 + Math.sin(t * 10 + i) * 25, 20], flip: false, sweat: 1, talk: t > fu - 0.2 ? talk(t + i) : 0, blink: blink(t, i) }); });
+      texans.forEach((p, i) => { const [ax, az] = armyAt(i); p.group.visible = true; p.at(ax - 1.4, 0, az - 1.4); p.set({ mood: 'worried', armR: [80, -50], holdR: RIFLE, v: 'r', blink: blink(t, i) }); });
+      const b = beat(t, st + d, [[st, V3(-2.5, 1.9, 5.8), V3(-2.5, 1.9, 5.4), V3(-2.5, 1.45, 0.3), null, LOOKS.close], [ho - 0.2, V3(-3.3, 1.82, 2.4), V3(-3.35, 1.82, 2.2), V3(-3.4, 1.7, 0.4), null, LOOKS.close, 1.9]]);
       run(P.scene, all, b);
       blit();
       if (b.i === 0) bubble("Why won't", 'you FIGHT?!', 560, 560, pop(t, fu - 0.2), [-80, 200], 70); else BIG('SAM HOUSTON', pop(t, ho - 0.2), '#2E4E8A', 280, 130);
@@ -164,11 +164,11 @@ export function buildShots(E) {
     add({ id: 'S06', at: st, note: 'beat 1: wide — Houston waves his arm and the Texans run in from the left edge across the grass toward the camp; beat 2 (on "Remember"): close on the running Texans, mouths wide: REMEMBER THE ALAMO! (shake); the sleepy soldiers in the background leap up in shock', draw(lt, d, t, blit) {
       P.tick(t); reset(t);
       const c = clamp((t - ch + 0.3) / 3.0);
-      houston.group.visible = true; houston.at(lerp(-4.6, -0.6, eo(c)), 0, 0.5); houston.set({ mood: 'angry', legs: c > 0 && c < 1 ? 'run' : 'stand', phase: t * 11, armR: [150, -10], armL: [60, 40], flip: true, talk: t > rm ? talk(t) : 0, blink: blink(t) });
-      texans.forEach((p, i) => { p.group.visible = true; const [ax, az] = armyAt(i); p.at(lerp(ax - 1.6, ax + 2.6, eo(clamp(c * 1.1 - i * 0.03))), 0, az + 0.3); p.set({ mood: 'angry', legs: c > 0 && c < 1 ? 'run' : 'stand', phase: t * 11 + i, armR: [90, -40], holdR: RIFLE, v: 'r', flip: true, talk: t > rm ? talk(t + i) : 0, blink: blink(t, i) }); });
+      houston.group.visible = true; houston.at(lerp(-3.2, -0.6, eo(c)), 0, 0.5); houston.set({ mood: 'angry', legs: c > 0 && c < 1 ? 'run' : 'stand', phase: t * 11, armR: [150, -10], armL: [60, 40], flip: true, talk: t > rm ? talk(t) : 0, blink: blink(t) });
+      texans.forEach((p, i) => { p.group.visible = true; const [ax, az] = armyAt(i); p.at(lerp(ax - 0.3, ax + 2.6, eo(clamp(c * 1.1 - i * 0.03))), 0, az + 0.3); p.set({ mood: 'angry', legs: c > 0 && c < 1 ? 'run' : 'stand', phase: t * 11 + i, armR: [90, -40], holdR: RIFLE, v: 'r', flip: true, talk: t > rm ? talk(t + i) : 0, blink: blink(t, i) }); });
       const woke = t > rm + 0.2; mex.forEach((p, i) => { p.group.visible = true; const [cx, cz] = camp(i); p.at(cx, 0, cz); p.set({ mood: woke ? 'shock' : 'tired', legs: woke ? (t < rm + 0.6 ? 'jump' : 'stand') : 'sit', blink: woke ? 0 : 1, armL: woke ? [150, 40] : [20, 0], armR: woke ? [150, 40] : [20, 0], sweat: woke ? 1 : 0 }); });
       santa.group.visible = true; santa.at(5.1, 0, -1.6); santa.set({ mood: woke ? 'shock' : 'tired', legs: woke ? 'stand' : 'sit', blink: woke ? 0 : 1, armL: woke ? [150, 40] : [20, 0], armR: woke ? [150, 40] : [20, 0], sweat: woke ? 1 : 0 });
-      const b = beat(t, st + d, [[st, V3(-0.4, 2.4, 7.6), V3(-0.2, 2.4, 7.0), V3(0.2, 1.3, -1.0)], [rm - 0.12, V3(-0.6, 1.6, 3.6), V3(-0.4, 1.6, 3.2), V3(-0.6, 1.4, 0.2), null, LOOKS.close]]);
+      const b = beat(t, st + d, [[st, V3(-0.6, 2.6, 9.6), V3(-0.4, 2.6, 9.0), V3(-0.4, 1.3, -1.0)], [rm - 0.12, V3(-0.6, 1.6, 3.6), V3(-0.4, 1.6, 3.2), V3(-0.6, 1.4, 0.2), null, LOOKS.close]]);
       run(P.scene, all, b); if (b.i === 1 && t < rm + 0.4) window.SHAKE = 8;
       blit();
       if (b.i === 0) BIG('CHARGE!', pop(t, ch - 0.1), '#B8322D', 280, 160); else bubble('REMEMBER', 'THE ALAMO!', 540, 520, pop(t, rm - 0.1), [-60, 200], 84);
@@ -184,7 +184,7 @@ export function buildShots(E) {
         texans.forEach((p, i) => { p.group.visible = true; const [ax, az] = armyAt(i); p.at(ax + 2.6, 0, az + 0.3); p.set({ mood: 'laugh', armR: [150, 20], holdR: RIFLE, v: 'r', armL: [150, 30], legs: (Math.floor(t * 5) + i) % 2 ? 'jump' : 'stand', blink: blink(t, i) }); });
         const fl = clamp((t - st) / 2.4); mex.forEach((p, i) => { p.group.visible = fl < 1; const [cx, cz] = camp(i); p.at(cx + eo(fl) * 6, 0, cz); p.set({ mood: 'shock', legs: 'run', phase: t * 12 + i, armL: [150, 40], armR: [150, 40], flip: true, sweat: 1, blink: 0 }); });
         const b = beat(t, ca - 0.15, [[st, V3(1.0, 2.6, 8.4), V3(1.0, 2.7, 8.8), V3(1.2, 1.4, -1.0)]]); run(P.scene, all, b);
-        blit(); watch(t, st, ov, 540, 1250, 0.9); BIG(t < ov ? '18 MINUTES…' : "IT'S OVER!", pop(t, t < ov ? st + 0.1 : ov), '#B8322D', 280, 140); return; }
+        blit(); watch(t, st, ov, 790, 1480, 0.6); BIG(t < ov ? '18 MINUTES…' : "IT'S OVER!", pop(t, t < ov ? st + 0.1 : ov), '#B8322D', 280, 140); return; }
       tents.forEach((x) => (x.visible = false)); mexF.visible = false; fire.visible = false; bushHide.visible = true;
       santaPlain.group.visible = true; santaPlain.at(5.0, 0, 0.1); const found = t > ca + 0.3;
       santaPlain.set({ mood: found ? 'shock' : 'worried', armL: found ? [150, 40] : [20, 0], armR: found ? [150, 40] : [20, 0], sweat: 1, look: [-0.5, 0], blink: blink(t) });
