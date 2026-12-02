@@ -1,0 +1,5 @@
+work/frames/
+review/proxy/
+review/t*/
+review/s*/
+*.log
