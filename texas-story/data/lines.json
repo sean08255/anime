@@ -1,0 +1,61 @@
+{
+ "duration": 44.39,
+ "voice": "elevenlabs:Mike",
+ "speed": 1.05,
+ "lines": [
+  {
+   "i": 0,
+   "text": "This tiny army won Texas its freedom in just eighteen minutes.",
+   "start": 0.18,
+   "end": 4.315
+  },
+  {
+   "i": 1,
+   "text": "In eighteen thirty-six, Texas was part of Mexico, and the Texans declared independence.",
+   "start": 4.887,
+   "end": 9.873
+  },
+  {
+   "i": 2,
+   "text": "Mexico's General Santa Anna marched in with a huge army, and the Texans kept retreating.",
+   "start": 10.323,
+   "end": 15.421
+  },
+  {
+   "i": 3,
+   "text": "Even their own leaders were furious with General Sam Houston.",
+   "start": 15.926,
+   "end": 19.113
+  },
+  {
+   "i": 4,
+   "text": "Then one afternoon, at San Jacinto, Santa Anna's whole camp was resting.",
+   "start": 19.732,
+   "end": 24.348
+  },
+  {
+   "i": 5,
+   "text": "Houston's men charged, shouting: Remember the Alamo!",
+   "start": 24.921,
+   "end": 28.42
+  },
+  {
+   "i": 6,
+   "text": "Eighteen minutes later, it was over. Santa Anna was caught the next day, hiding in a plain soldier's uniform.",
+   "start": 29.035,
+   "end": 35.135
+  },
+  {
+   "i": 7,
+   "text": "And Texas became its own country, with its own president, for almost ten years.",
+   "start": 35.574,
+   "end": 40.253
+  },
+  {
+   "i": 8,
+   "text": "Want more stories like this? Like and subscribe!",
+   "start": 40.855,
+   "end": 43.387
+  }
+ ]
+}

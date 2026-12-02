@@ -1,0 +1,26 @@
+{
+  "title": "Texas Won Its Freedom in 18 Minutes (Paper Diorama story)",
+  "voice": "elevenlabs:Mike",
+  "speed": 1.05,
+  "lead": 0.15,
+  "outro": 1.0,
+  "gap": 0.22,
+  "music": "bounce",
+  "sources": [
+    "Texas State Historical Association, Handbook of Texas, 'San Jacinto, Battle of': on the afternoon of 21 April 1836 Sam Houston's smaller army surprised Santa Anna's resting camp; the battle lasted about 18 minutes; Santa Anna was captured the next day, disguised in the clothes of a common soldier",
+    "Texas State Library and Archives Commission: Texas Declaration of Independence, 2 March 1836, at Washington-on-the-Brazos",
+    "Handbook of Texas, 'Runaway Scrape' and 'Houston, Sam': Houston's long retreat drew sharp criticism, including from interim President David G. Burnet",
+    "Britannica / Handbook of Texas, 'Republic of Texas': an independent nation from 1836 until annexation by the United States in 1845, with Sam Houston as its first elected president"
+  ],
+  "lines": [
+    { "text": "This tiny army won Texas its freedom in just eighteen minutes." },
+    { "text": "In eighteen thirty-six, Texas was part of Mexico, and the Texans declared independence." },
+    { "text": "Mexico's General Santa Anna marched in with a huge army, and the Texans kept retreating." },
+    { "text": "Even their own leaders were furious with General Sam Houston." },
+    { "text": "Then one afternoon, at San Jacinto, Santa Anna's whole camp was resting." },
+    { "text": "Houston's men charged, shouting: Remember the Alamo!" },
+    { "text": "Eighteen minutes later, it was over. Santa Anna was caught the next day, hiding in a plain soldier's uniform." },
+    { "text": "And Texas became its own country, with its own president, for almost ten years." },
+    { "text": "Want more stories like this? Like and subscribe!", "gap": 0.25 }
+  ]
+}
