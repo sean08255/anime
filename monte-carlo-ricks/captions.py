@@ -41,6 +41,6 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 lines = []
 for k, w in enumerate(W):
     end = W[k + 1]["s"] if k + 1 < len(W) and W[k + 1]["s"] - w["e"] < 0.4 else w["e"] + 0.1
-    lines.append(f"Dialogue: 0,{ts(w['s'])},{ts(end)},W,,0,0,0,,{{\\pos(540,1250)\\fscx88\\fscy88\\t(0,70,\\fscx100\\fscy100)}}{w['w']}")
+    lines.append(f"Dialogue: 0,{ts(w['s'])},{ts(end)},W,,0,0,0,,{{\\pos(540,1350)\\fscx88\\fscy88\\t(0,70,\\fscx100\\fscy100)}}{w['w']}")
 open(dst, "w", encoding="utf-8").write(head + "\n".join(lines) + "\n")
 print(len(lines), "words ->", dst)
