@@ -118,7 +118,7 @@ export function buildShots(E) {
       onair.visible = Math.floor(t * 3) % 2 === 0; lamp.visible = onair.visible; stamp.visible = false; sheets.forEach((s) => (s.visible = false)); reps.forEach((p) => (p.group.visible = false));
       official.group.visible = true; official.at(0, 0, -2.75);
       const after = t >= ac; official.set({ mood: after ? (t > on ? 'shock' : 'worried') : 'happy', armR: [70, -60], holdR: NOTE, v: 'n', sweat: after ? 1 : 0, talk: !after ? talk(t) : 0, blink: after ? 0 : blink(t) });
-      const b = after ? beat(t, d, [[ac, V3(0.1, 1.85, 1.0), V3(0.05, 1.85, 0.8), V3(0, 1.72, -2.75), null, LOOKS.close, 3.6]]) : beat(t, be, [[0, V3(0.2, 1.9, 2.0), V3(0.1, 1.88, 1.6), V3(0, 1.7, -2.75), null, LOOKS.close, 4.4]]);
+      const b = after ? beat(t, d, [[ac, V3(0.08, 1.85, 0.05), V3(0.04, 1.85, -0.1), V3(0, 1.72, -2.75), null, LOOKS.close, 2.75]]) : beat(t, be, [[0, V3(0.14, 1.88, 0.5), V3(0.1, 1.86, 0.3), V3(0, 1.7, -2.75), null, LOOKS.close, 3.15]]);
       run(P.scene, [official], b); if (after && t > on && t < on + 0.3) window.SHAKE = 7;
       blit();
       if (!after) { BIG('THIS MAN…', pop(t, 0.12), INK, 280, 140); badge('● LIVE TV', 540, 1560, pop(t, 0.3), 80, '#D2312E', '#FBF3E2'); }
@@ -216,7 +216,7 @@ export function buildShots(E) {
       G.tick(t); gReset(); boomG.rotation.z = 1.4;
       fws.forEach((f, i) => { f.visible = true; const a = ((t * 0.7 + i * 0.37) % 1); f.position.set(-2.5 + i * 2.5, 6 + i * 0.4, -6); f.scale.setScalar(Math.max(0.01, eo(a))); f.mesh.material.opacity = 1 - a; });
       crowd.forEach((p, i) => { p.group.visible = true; p.at(-3.4 + i * 1.15 + (i > 3 ? 1.15 : 0), 3.0, -3.0); p.set({ mood: 'laugh', armL: [150 + Math.sin(t * 9 + i) * 15, 20], armR: [150 - Math.sin(t * 9 + i) * 15, 20], legs: (Math.floor(t * 6) + i) % 2 ? 'jump' : 'stand', blink: blink(t, i) }); });
-      const m = eio(clamp((t - st) / 0.9)); hug.forEach((p, i) => { p.group.visible = true; p.at((i ? 1 : -1) * lerp(1.3, 0.32, m), 0, 0.6); p.set({ mood: 'laugh', legs: m < 1 ? 'run' : 'stand', phase: t * 9, armL: m >= 1 ? [100, 70] : [60, 40], armR: m >= 1 ? [100, 70] : [60, 40], tears: m >= 1 ? 1 : 0, flip: i === 1 }); });
+      const m = eio(clamp((t - st) / 0.9)); hug.forEach((p, i) => { p.group.visible = true; p.at((i ? 1 : -1) * lerp(0.85, 0.32, m), 0, 0.6); p.set({ mood: 'laugh', legs: m < 1 ? 'run' : 'stand', phase: t * 9, armL: m >= 1 ? [100, 70] : [60, 40], armR: m >= 1 ? [100, 70] : [60, 40], tears: m >= 1 ? 1 : 0, flip: i === 1 }); });
       heart.visible = t > hu; heart.position.set(0, 2.0 + seg(t, hu, hu + 1.5) * 0.7, 0.7); heart.scale.setScalar(Math.max(0.01, eob(clamp((t - hu) * 3))));
       const b = beat(t, st + d, [[st, V3(0.1, 1.6, 4.6), V3(0, 1.7, 4.0), V3(0, 1.5, 0.6), null, LOOKS.close], [da - 0.2, V3(0.1, 3.0, 10.0), V3(0, 3.4, 9.0), V3(0, 3.0, -1.5)]]);
       run(G.scene, gAll, b);
