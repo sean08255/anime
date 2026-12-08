@@ -56,9 +56,9 @@ const ALLKEYS = () => [
   k(0, [0.8, 1.7, 3.0], [0.8, 1.15, -1.6], 48, -2),
   k(WF(0, 2) - 1, [0.75, 1.62, 2.8], [0.8, 1.15, -1.6], 47, 0),
   k(WF(0, 2), [0.05, 1.05, 0.75], [0.0, 0.95, -0.9], 36, -2),                 // "Utoy!" punch-in
-  k(PF(1) - 1, [0.0, 1.03, 0.6], [0.0, 0.95, -0.9], 35, 1),
+  k(PF(1) - 1, [-0.15, 1.0, 0.45], [0.0, 0.95, -0.9], 34, 1, 'lin'),
   k(PF(1), [1.6, 1.05, 0.75], [1.55, 0.95, -0.95], 36, 2),                    // "Ineng!" punch-in
-  k(PF(2) - 1, [1.62, 1.03, 0.6], [1.55, 0.95, -0.95], 35, -1),
+  k(PF(2) - 1, [1.75, 1.0, 0.45], [1.55, 0.95, -0.95], 34, -1, 'lin'),
   k(PF(2), [0.7, 1.55, 2.5], [0.78, 1.15, -1.6], 46, 2),
   k(WF(2, 8), [3.2, 2.6, 3.0], [0.6, 1.2, -3.2], 52, -2, 'sm'),                 // "...ang Lipa": wide on the kapihan + sign
   k(WF(2, 13), [1.9, 1.5, 1.0], [0.9, 1.25, -2.4], 38, 2, 'eo'),                // "...Pilipinas?": Lolo close
@@ -69,84 +69,84 @@ const ALLKEYS = () => [
   // FARM 1700s — friars plant, rich soil, rain, the shrubs shoot up
   k(PF(5), F(-1.5, 2.6, 9.5), F(-2.5, 1.0, 3.5), 50, -2),
   k(WF(5, 4) - 1, F(-1.7, 2.3, 9.0), F(-2.5, 1.0, 3.5), 49, -1),
-  k(WF(5, 4), F(-3.0, 1.25, 5.6), F(-3.0, 0.95, 3.9), 38, 2),                // "...mga prayle": the friar close
-  k(WF(5, 9) - 1, F(-3.0, 1.2, 5.4), F(-3.0, 0.95, 3.9), 37, -1),
+  k(WF(5, 4), F(-2.5, 1.35, 6.0), F(-3.0, 0.95, 3.9), 40, 2),                // "...mga prayle": the friar close
+  k(WF(5, 9) - 1, F(-3.35, 1.15, 5.25), F(-3.0, 0.95, 3.9), 36, -1, 'lin'),
   k(WF(5, 9), F(-1.6, 1.5, 7.6), F(-1.6, 0.9, 4.0), 46, -2),                 // "...kape dine sa Lipa": all three
   k(PF(6) - 14, F(-1.6, 1.5, 6.9), F(-2.5, 1.0, 3.9), 45, -1),
   k(PF(6) + 4, F(-1.8, 0.7, 4.15), F(-2.25, 0.25, 2.8), 40, 2, 'eo'),                 // "Ang lupa, mataba": macro on soil + seedling
   k(PF(7), F(-1.4, 1.3, 10.5), F(-1.4, 2.4, 3.0), 54, -2, 'eo'),                             // "Ang ulan, sakto": tilt up to the rain cloud
-  k(PF(8) - 1, F(-1.4, 1.35, 10.3), F(-1.4, 2.45, 3.0), 53, -1),
+  k(PF(8) - 1, F(-1.2, 1.4, 9.6), F(-1.4, 2.5, 3.0), 52, -1, 'lin'),
   k(PF(8), F(-1.0, 0.45, 8.0), F(-1.2, 1.3, 3.0), 52, 2),                        // low angle: the shrubs shoot up                             // "tumubo nang tumubo": the field shoots up
   k(PF(9) - 1, F(0.3, 3.2, 12), F(-1.3, 1.0, 2.5), 54, -1),
   // MAP — Lolo's table map: Java + Ceylon wilt, arrows to Lipa, the pin
   k(PF(9), [MAPT[0], 2.4, MAPT[2] + 3.4], [MAPT[0], 1.0, MAPT[2] - 0.7], 50, -2),
-  k(WF(9, 10), [MAPT[0] - 0.1, 1.5, MAPT[2] + 2.1], [MAPT[0], 0.95, MAPT[2] - 0.5], 44, 2, 'eo'),   // "...Java at Ceylon": the sick trees
-  k(WF(9, 12) - 1, [MAPT[0] - 0.1, 1.48, MAPT[2] + 2.0], [MAPT[0], 0.95, MAPT[2] - 0.5], 43, 1),
+  k(WF(9, 10), [MAPT[0] - 0.1, 1.5, MAPT[2] + 2.1], [MAPT[0], 0.95, MAPT[2] - 0.5], 44, 2, 'sm'),   // "...Java at Ceylon": the sick trees
+  k(WF(9, 12) - 1, [MAPT[0] + 0.3, 1.42, MAPT[2] + 1.75], [MAPT[0] + 0.1, 0.95, MAPT[2] - 0.5], 42, 1, 'lin'),
   k(WF(9, 12), [MAPT[0] + 0.45, 1.35, MAPT[2] + 1.55], [MAPT[0] + 0.4, 0.8, MAPT[2] + 0.55], 40, -2),      // "Java" insert
-  k(WF(9, 15) - 1, [MAPT[0] + 0.42, 1.33, MAPT[2] + 1.45], [MAPT[0] + 0.4, 0.8, MAPT[2] + 0.55], 39, 1),
+  k(WF(9, 15) - 1, [MAPT[0] + 0.3, 1.3, MAPT[2] + 1.35], [MAPT[0] + 0.35, 0.8, MAPT[2] + 0.55], 38, 1, 'lin'),
   k(WF(9, 15), [MAPT[0] - 0.75, 1.4, MAPT[2] + 1.45], [MAPT[0] - 0.8, 0.8, MAPT[2] + 0.45], 40, 2),       // "Ceylon" insert
   k(PF(10), [MAPT[0] + 0.5, 1.35, MAPT[2] + 1.7], [MAPT[0] + 0.3, 0.95, MAPT[2] - 0.4], 40, -2, 'sm'),
-  k(PF(11), [MAPT[0] - 0.4, 2.3, MAPT[2] + 2.9], [MAPT[0], 1.0, MAPT[2] - 0.6], 48, 2, 'eo'),            // arrows from the world
-  k(PF(12) - 1, [MAPT[0] - 0.35, 2.25, MAPT[2] + 2.8], [MAPT[0], 1.0, MAPT[2] - 0.6], 47, 1),
+  k(PF(11), [MAPT[0] - 0.4, 2.3, MAPT[2] + 2.9], [MAPT[0], 1.0, MAPT[2] - 0.6], 48, 2, 'sm'),            // arrows from the world
+  k(PF(12) - 1, [MAPT[0] + 0.2, 1.7, MAPT[2] + 2.0], [MAPT[0] + 0.3, 0.95, MAPT[2] - 0.5], 44, 1, 'lin'),
   k(PF(12), [MAPT[0] + 1.3, 1.45, MAPT[2] + 0.9], [MAPT[0] + 1.0, 1.1, MAPT[2] - 0.9], 40, -3, 'eo'),    // "Ang Lipa!": the pin + Ineng
   k(PF(13) - 1, [MAPT[0] + 1.35, 1.45, MAPT[2] + 1.0], [MAPT[0] + 1.0, 1.1, MAPT[2] - 0.9], 39, 1),
   // TOWN — money, mansions, Europe, the karwahe, the decree
   k(PF(13), T(0, 7, -16), T(0, 2, 4), 50, -2),
   k(PF(13) + 30, T(-1, 3.2, -10), T(-4, 1.6, 1.5), 44, 2),
-  k(PF(14), T(-1.5, 1.6, -2.5), T(-9, 2.2, 4.5), 50, 2, 'eo'),
-  k(WF(14, 6) - 8, T(-1.8, 1.6, -2.2), T(-9, 2.2, 4.5), 48, 1),                          // "magagarang bahay na bato" + the dons
-  k(WF(14, 6) + 4, T(0, 1.7, -2), T(4, 0.9, 2.2), 46, -2, 'eo'),                // "...gamit mula Europa": the crates
-  k(PF(15) - 1, T(0.1, 1.7, -2.1), T(4, 0.9, 2.2), 46, 1),
+  k(PF(14), T(-1.2, 1.6, -2.8), T(-9, 2.2, 4.5), 50, 2, 'eo'),
+  k(WF(14, 6) - 8, T(-2.3, 1.7, -1.7), T(-9, 2.4, 4.5), 47, 1, 'lin'),                          // "magagarang bahay na bato" + the dons
+  k(WF(14, 6) + 4, T(0, 1.7, -2), T(4, 0.9, 2.2), 46, -2, 'sm'),                // "...gamit mula Europa": the crates
+  k(PF(15) - 1, T(0.7, 1.5, -1.4), T(3.5, 0.9, 2.3), 44, 1, 'lin'),
   k(PF(15), T(6.4, 1.8, -9.6), T(6.6, 1.2, -2.5), 52, 2),                       // the karwahe arrives
-  k(WF(15, 7) - 1, T(6.4, 1.7, -9.2), T(6.6, 1.2, -2.6), 50, 1),
+  k(WF(15, 7) - 1, T(6.2, 1.5, -7.9), T(6.5, 1.15, -2.8), 48, 1, 'lin'),
   k(WF(15, 7), T(7.1, 1.3, -6.2), T(7.2, 1.15, -4.0), 38, -2),               // "Ala eh, may pambili!"
-  k(PF(16) - 6, T(7.1, 1.28, -6.0), T(7.2, 1.15, -4.0), 37, 1),
+  k(PF(16) - 6, T(6.7, 1.38, -5.5), T(7.2, 1.15, -4.0), 35, 1, 'lin'),
   k(PF(16) + 10, T(0.4, 1.5, -8.6), T(0.3, 1.2, -3.8), 46, 2, 'sm'),                       // the guardia reads the decree
   k(WF(16, 1) + 14, T(0.25, 1.4, -7.2), T(0.2, 1.15, -4.6), 42, -2, 'eo'),               // the scroll unrolls: 1887
-  k(WF(16, 4) - 8, T(0.25, 1.38, -7.0), T(0.2, 1.15, -4.6), 40, 1),               // the scroll unrolls
+  k(WF(16, 4) - 8, T(0.2, 1.4, -6.4), T(0.15, 1.2, -4.6), 38, 1, 'lin'),               // the scroll unrolls
   k(WF(16, 4), T(0, 2.6, -15), T(0, 5.0, -6), 44, 2, 'eo'),                       // the VILLA DE LIPA arch drops in
   k(PF(17) - 1, T(0.3, 2.8, -14.8), T(0.4, 4.6, -6), 46, 1),
   k(PF(17), T(0.2, 1.4, -7.4), T(0.2, 1.15, -3.1), 50, -2),                       // "Ang yaman!" the folk cheer under the coins                          // "Ang yaman!" wide, coins
-  k(PF(18) - 1, T(0.2, 1.55, -8.4), T(0.2, 1.2, -3.1), 52, 1),
+  k(PF(18) - 1, T(0.0, 1.75, -8.9), T(0.2, 1.3, -3.1), 54, 1, 'lin'),
   // TEKA — back at the kapihan: whisper, spores rise from Java, travel to Lipa
   k(PF(18), [1.4, 1.5, 0.9], [0.75, 1.3, -2.5], 40, -2),
   k(PF(19) - 1, [1.3, 1.45, 0.6], [0.75, 1.3, -2.5], 37, 1),
-  k(PF(19), [MAPT[0] - 0.3, 1.5, MAPT[2] + 2.0], [MAPT[0] - 0.2, 0.95, MAPT[2] - 0.5], 44, 2, 'eo'),
-  k(PF(20) - 1, [MAPT[0] - 0.25, 1.48, MAPT[2] + 1.85], [MAPT[0] - 0.2, 0.95, MAPT[2] - 0.5], 43, 1),
+  k(PF(19), [MAPT[0] - 0.3, 1.5, MAPT[2] + 2.0], [MAPT[0] - 0.2, 0.95, MAPT[2] - 0.5], 44, 2, 'sm'),
+  k(PF(20) - 1, [MAPT[0] + 0.25, 1.35, MAPT[2] + 1.4], [MAPT[0] + 0.1, 0.95, MAPT[2] - 0.5], 42, 1, 'lin'),
   k(PF(20), [MAPT[0] + 1.0, 1.25, MAPT[2] + 0.4], [MAPT[0] + 0.95, 1.0, MAPT[2] - 1.3], 40, -2),   // "saan ga ito pupunta?" Ineng close
-  k(PF(21) - 1, [MAPT[0] + 1.0, 1.23, MAPT[2] + 0.25], [MAPT[0] + 0.95, 1.0, MAPT[2] - 1.3], 38, 1),
+  k(PF(21) - 1, [MAPT[0] + 0.85, 1.2, MAPT[2] + 0.05], [MAPT[0] + 0.95, 1.0, MAPT[2] - 1.3], 36, 1, 'lin'),
   // SICK — 1889 on the hills: rust, insects, dry trees, the 1/6 harvest, farmers leave
   k(PF(21), F(0, 3.2, 9.5), F(0, 1.0, -3), 50, -2),
-  k(WF(21, 3) - 1, F(0, 3.0, 9.2), F(0, 1.0, -3), 49, 1),
+  k(WF(21, 3) - 1, F(-0.6, 2.0, 6.5), F(-1.0, 1.0, -1), 46, 1, 'lin'),
   k(WF(21, 3), F(0.2, 1.6, 3.6), F(-2.0, 0.9, -0.6), 44, 2),                // rust spots + the farmer
-  k(PF(22) - 1, F(0.15, 1.58, 3.5), F(-2.0, 0.9, -0.6), 43, -1),
+  k(PF(22) - 1, F(-0.2, 1.45, 3.1), F(-2.0, 0.9, -0.6), 41, -1, 'lin'),
   k(PF(22), F(2.6, 1.5, 3.0), F(1.2, 0.8, -0.6), 44, -2),                 // the insects + the picker
   k(PF(23), F(-0.6, 1.5, 4.2), F(-1.3, 1.0, 0.0), 48, 2, 'sm'),                         // the field dries out
   k(PF(24), F(2.4, 3.3, 12.6), F(3.9, 1.5, 6.2), 52, -2, 'eo'),                   // the ANI chart: 1/6
   k(WF(24, 3), F(2.6, 3.2, 12.0), F(3.9, 1.4, 6.2), 50, 2, 'eo'),
-  k(PF(25) - 1, F(2.65, 3.15, 11.8), F(3.9, 1.4, 6.2), 49, 1),
+  k(PF(25) - 1, F(2.75, 3.25, 12.5), F(3.9, 1.45, 6.2), 51, 1, 'lin'),
   k(PF(25), F(-3.6, 1.6, 6.6), F(-2.0, 1.0, 1.8), 46, -2),                        // farmers leave with other crops
   k(PF(26) - 1, F(-4.2, 1.6, 7.4), F(-3.4, 1.0, 3.0), 48, 1),
   // TWIST — the map: the disease that made Lipa rich, now at Lipa
   k(PF(26), [MAPT[0] + 0.2, 2.1, MAPT[2] + 3.0], [MAPT[0], 1.0, MAPT[2] - 0.6], 48, -2),
-  k(PF(27) - 1, [MAPT[0] + 0.3, 2.0, MAPT[2] + 2.8], [MAPT[0], 1.0, MAPT[2] - 0.6], 47, 1),
+  k(PF(27) - 1, [MAPT[0] + 0.6, 1.7, MAPT[2] + 2.0], [MAPT[0] + 0.3, 1.0, MAPT[2] - 0.6], 45, 1, 'lin'),
   k(PF(27), [MAPT[0] + 1.3, 1.45, MAPT[2] + 0.9], [MAPT[0] + 1.0, 1.1, MAPT[2] - 0.9], 40, 2),     // the pin droops + Ineng
   k(PF(28) - 1, [MAPT[0] + 1.35, 1.45, MAPT[2] + 1.0], [MAPT[0] + 1.0, 1.1, MAPT[2] - 0.9], 39, -1),
   // REPLANT — dawn, the Batangueño replant, barako rises
   k(PF(28), F(-2, 1.8, 9), F(-2, 1.2, 3), 46, 2),
   k(WF(28, 3), F(-3, 1.2, 5.6), F(-3.2, 0.7, 3.4), 36, -2, 'eo'),
-  k(PF(29) - 1, F(-3.05, 1.18, 5.4), F(-3.2, 0.7, 3.4), 35, 1),
+  k(PF(29) - 1, F(-2.8, 1.1, 5.2), F(-3.2, 0.7, 3.4), 34, 1, 'lin'),
   k(PF(29), F(2, 2.6, 10.5), F(0, 1.6, 0), 50, 2),
   k(WF(29, 6), F(0, 2.8, 11), F(0, 2.6, 6.5), 42, -2, 'sm'),                      // KAPENG BARAKO sign drops
   k(PF(30) - 1, F(0.2, 2.8, 11.3), F(0, 2.6, 6.5), 42, 1),
   // END — sunset at the kapihan: the kids sip barako, "matapang!", cheers
   k(PF(30), [0.9, 1.5, 2.6], [0.8, 1.15, -1.8], 42, -2),
-  k(WF(30, 1), [0.55, 1.25, 0.6], [0.25, 1.05, -1.0], 34, 2, 'eo'),              // Utoy's face: matapang!
-  k(PF(31) - 1, [0.5, 1.22, 0.5], [0.25, 1.05, -1.0], 33, -1),
+  k(WF(30, 1), [0.3, 1.25, 0.6], [0.0, 1.05, -1.0], 34, 2, 'eo'),              // Utoy's face: matapang!
+  k(PF(31) - 1, [0.22, 1.2, 0.4], [-0.03, 1.05, -1.0], 32, -1, 'lin'),
   k(PF(31), [2.4, 1.7, 2.4], [0.75, 1.4, -2.5], 40, -2),                    // "parang Batangueño!" Lolo flexes
-  k(PF(32) - 1, [2.3, 1.68, 2.2], [0.75, 1.4, -2.5], 39, 1),
+  k(PF(32) - 1, [1.9, 1.55, 1.6], [0.75, 1.35, -2.5], 38, 1, 'lin'),
   k(PF(32), [0.8, 1.55, 2.4], [0.8, 1.15, -1.6], 48, 2),
-  k(PF(33) - 1, [0.8, 1.5, 2.2], [0.8, 1.15, -1.6], 46, -1),
+  k(PF(33) - 1, [0.6, 1.4, 1.7], [0.8, 1.15, -1.6], 44, -1, 'lin'),
   k(PF(33), [3.2, 2.6, 4.2], [0.6, 1.4, -2.0], 50, -2),                     // final wide: cups up, banderitas, sunset
   k(TOTAL, [3.6, 2.8, 4.8], [0.6, 1.5, -2.0], 52, 1),
 ];
@@ -224,7 +224,7 @@ const EMPH = WORDS.filter((w) => /^(ala|kape!|lipa!|sus|yaman|villa|insekto|bara
 export const EMPH_F = EMPH;
 const hop = (f, h = 0.2, d = 11, trig = EMPH) => { let y = 0; for (const t0 of trig) { const kk = (f - t0) / d; if (kk >= 0 && kk < 1) y = Math.max(y, Math.sin(kk * Math.PI) * h); } return q(y, 3); };
 const landSquash = (f, trig = EMPH) => { for (const t0 of trig) { const d = f - t0 - 11; if (d >= 0 && d < 5) return q(0.07 * (1 - d / 5), 2); } return 0; };
-const C = (who, pos, opts = {}, extra = {}) => { const o = { blink: blinkAt(extra.f ?? 0, who.length * 7 + who.charCodeAt(0)), ...opts }; return { key: who + JSON.stringify(o), draw: (p) => window.__T.drawCastX(p, who, o), x: pos[0], y: pos[1] + (extra.dy || 0), z: pos[2], ground: extra.ground ?? pos[1], flip: extra.flip, order: extra.order, s: extra.s }; };
+const C = (who, pos, opts = {}, extra = {}) => { const o = { blink: blinkAt(extra.f ?? 0, who.length * 7 + who.charCodeAt(0)), ...opts }; return { key: who + JSON.stringify(o), draw: (p) => window.__T.drawCastX(p, who, o), x: pos[0], y: pos[1] + (extra.dy || 0) + 0.012 * Math.sin((extra.f ?? 0) * 0.19 + who.charCodeAt(0) * 1.7) * (pos[1] === 0 ? 1 : 0), z: pos[2], ground: extra.ground ?? pos[1], flip: extra.flip, order: extra.order, s: extra.s }; };
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
 const KIDX = ['beam', 'shock', 'think', 'grin', 'laugh', 'smile', 'nervous'];
 // the storyteller trio, at the kapihan table or around the map
