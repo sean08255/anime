@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:L;src:url(../fonts/LilitaOne.ttf)}body{margin:0;background:transparent}</style></head><body>
+<canvas id="c" width="1800" height="3000"></canvas>
+<script type="module">
+import * as T from './toon.js';
+const q=new URLSearchParams(location.search), expr=q.get('expr')||'wink';
+const c=document.getElementById('c'); const g=c.getContext('2d'); g.scale(3,3); const p=new T.Pen(g);
+await document.fonts.load('40px L');
+T.drawCastX(p,'lolo',{expr,L:'hip',R:'point'});
+window.ready=true;
+</script></body></html>
