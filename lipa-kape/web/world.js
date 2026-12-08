@@ -43,10 +43,11 @@ export function buildWorld(THREE, scene) {
     clay: toon({ color: '#b9653a' }), iron: toon({ color: '#3a3a40' }), tin: toon({ color: '#c9d0d6' }), sack: toon({ color: '#d9c08a' }), beans: texM(beans, 2, 2), church: texM(P.stone(15, 38, 22, 70, 80, 48), 1, 1),
     leaf: toon({ color: '#2f6b2e' }), leaf2: toon({ color: '#3f8a3a' }), cherry: toon({ color: '#d0262f' }), coffee: toon({ color: '#3a2010' }),
   };
+  for (const m of [M.dirt, M.cobble]) { m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -4; }
   const capizM = toon({ color: '#f6efd8' });
 
   // ---------- ground + far hills + mountains ----------
-  const ground = add(new THREE.PlaneGeometry(1200, 1200), M.grass, 0, 0, 0, scene, { cast: false }); ground.rotation.x = -Math.PI / 2;
+  const ground = add(new THREE.PlaneGeometry(1200, 1200), M.grass, 0, -0.03, 0, scene, { cast: false }); ground.rotation.x = -Math.PI / 2;
   for (let i = 0; i < 30; i++) { const a = i / 30 * Math.PI * 2, d = 260 + R() * 120; const h = add(sph(50 + R() * 50, 18, 10), i % 2 ? M.hill : M.hillFar, Math.cos(a) * d, -18, Math.sin(a) * d, scene, { cast: false }); h.scale.y = 0.6 + R() * 0.3; }
   for (const [x, z, s] of [[-60, -330, 1.3], [80, -360, 1.0], [220, -300, 1.1], [-250, -280, 0.9]]) { const g = group(x, -5, z); add(new THREE.ConeGeometry(120 * s, 150 * s, 8), M.mount, 0, 75 * s, 0, g, { cast: false }); }
   const palms = [];
