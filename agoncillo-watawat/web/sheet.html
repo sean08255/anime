@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:L;src:url(../fonts/LilitaOne.ttf)}body{margin:0;background:#e9c15e}canvas{display:block}</style></head><body>
+<canvas id="c" width="2400" height="1300"></canvas>
+<script type="module">
+import * as T from './toon.js';
+const c=document.getElementById('c'),g=c.getContext('2d');g.fillStyle='#e9c15e';g.fillRect(0,0,2400,1300);
+const L=[['marcela','smile',{R:'hold',propR:'needle'}],['lorenza','beam',{R:'wave'}],['delfina','grin',{L:'hip',R:'hold',propR:'needle'}],['aguinaldo','stern',{R:'holdUp'}],['aguinaldo','beam',{R:'hold',propR:'cloth'}],['felipe','smile',{L:'hip'}],['reader','stern',{R:'holdUp',propR:'scroll'}],['utoy','beam',{R:'up',propR:'flag'}],
+ ['ineng','laugh',{L:'up',propL:'flag'}],['lolo','sly',{R:'point'}],['marcela','nervous',{L:'mouth'}],['marcela','sleepy',{R:'chin'}]];
+await document.fonts.load('40px L');
+L.forEach(([w,e,o],i)=>{const cv=document.createElement('canvas');cv.width=600;cv.height=1000;const p=new T.Pen(cv.getContext('2d'));T.drawCastX(p,w,{expr:e,...o});
+ const x=(i%8)*300,y=Math.floor(i/8)*650;g.drawImage(cv,x,y,300,500);g.fillStyle='#2b1f1c';g.font='34px L';g.textAlign='center';g.fillText(w,x+150,y+560);});
+window.ready=true;
+</script></body></html>
