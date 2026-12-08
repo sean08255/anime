@@ -1,7 +1,7 @@
 #!/bin/bash
 # Full render in the cloud: 4 parallel workers -> work/frames, then glow + captions + audio -> renders/<name>.mp4
 # Usage: ./render_all.sh [name]   (RESUME=1 to keep existing frames)
-set -e; cd "$(dirname "$0")"; NAME=${1:-taal-tawilis}; N=3141; W=4; Q="res=1&aa=4"
+set -e; cd "$(dirname "$0")"; NAME=${1:-taal-tawilis}; N=3127; W=4; Q="res=1&aa=4"
 mkdir -p work/frames renders
 for i in $(seq 0 $((W-1))); do a=$((i*N/W)); b=$(( (i+1)*N/W - 1 )); RESUME=1 node render.mjs work/frames "$a-$b" "$Q" > work/render_$i.log 2>&1 & done; wait
 ls work/frames | wc -l

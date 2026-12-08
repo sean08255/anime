@@ -65,7 +65,7 @@ export function buildWorld(THREE, scene) {
   const bedG = new THREE.PlaneGeometry(1400, 400, 70, 40); bedG.rotateX(-Math.PI / 2); { const p = bedG.attributes.position; for (let i = 0; i < p.count; i++) { const z = p.getZ(i) - 200; const x = p.getX(i); p.setY(i, -Math.min(6.5, Math.max(0.4, -z * 0.28)) + Math.sin(x * 0.3) * 0.15 + Math.cos(z * 0.4) * 0.12); } bedG.computeVertexNormals(); }
   const bed = add(bedG, M.lakeBed, 0, 0, -200 + 200, scene, { cast: false }); bed.position.z = 0; bed.geometry.translate(0, 0, -200);
   // seaweed + rocks under the pier
-  const weeds = []; for (let i = 0; i < 70; i++) { const x = (R() - 0.5) * 40, z = -6 - R() * 40; const d = Math.min(6.5, Math.max(0.4, -z * 0.28)); const w = add(new THREE.ConeGeometry(0.12 + R() * 0.1, 1 + R() * 1.6, 5), M.seaweed, x, -d + 0.6, z, scene, { cast: false }); w.userData.ph = R() * 6; weeds.push(w); }
+  const weeds = []; for (let i = 0; i < 70; i++) { const x = (R() - 0.5) * 40, z = -6 - R() * 40; if (x > -2.5 && x < 4 && z > -24 && z < -18) continue; const d = Math.min(6.5, Math.max(0.4, -z * 0.28)); const w = add(new THREE.ConeGeometry(0.12 + R() * 0.1, 1 + R() * 1.6, 5), M.seaweed, x, -d + 0.6, z, scene, { cast: false }); w.userData.ph = R() * 6; weeds.push(w); }
   for (let i = 0; i < 40; i++) { const x = (R() - 0.5) * 40, z = -5 - R() * 40, d = Math.min(6.5, Math.max(0.4, -z * 0.28)); add(new THREE.DodecahedronGeometry(0.3 + R() * 0.6), i % 2 ? M.rockV : M.rockD, x, -d + 0.1, z, scene, { cast: false }).rotation.set(R(), R(), R()); }
 
   // ---------- shore + village ----------

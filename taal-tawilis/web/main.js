@@ -2,6 +2,7 @@
 import * as THREE from './lib/three.module.js';
 import * as T from './toon.js';
 import { buildWorld } from './world.js';
+import { buildLife } from './life.js';
 import { TOTAL, shotAt, camAt, dofAt, lightFor, actorsAt, worldAt, setForce } from './story.js';
 
 const QS = new URLSearchParams(location.search);
@@ -52,6 +53,7 @@ scene.fog = new THREE.Fog('#ffffff', 40, 600);
 
 // ---------- world ----------
 const world = buildWorld(THREE, scene, T);
+const life = buildLife(THREE, scene);
 
 // ---------- cards (2D characters) ----------
 const CW = 1200, CH = 2000, CM = 2.25;
@@ -173,7 +175,7 @@ window.renderFrame = (f0, cap) => {
   applyLight(L);
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.rotateZ(rx(C.roll || 0));
   camera.fov = C.fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-  world.update(worldAt(f), f0, L, camera);
+  const W_ = worldAt(f); world.update(W_, f0, L, camera); life.update(W_, f0);
   placeSun(L, new THREE.Vector3(...(C.shadowAt || C.look)));
   drawActors(actorsAt(f, T), camera);
   sky.position.copy(camera.position);

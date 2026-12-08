@@ -2,7 +2,7 @@
 For each cut c, frames c..c+7 are blended with the outgoing shot rendered past the cut (cap = c-1)."""
 import sys, os
 from PIL import Image
-CUTS = [402, 842, 1269, 1488, 1642, 1826, 2141, 2301, 2385, 2444, 2556, 2621, 2769, 2820, 2899]; N = 8
+CUTS = [337, 792, 1238, 1450, 1596, 1784, 2052, 2124, 2262, 2350, 2408, 2524, 2595, 2736, 2781, 2870]; N = 8
 if sys.argv[1] == 'tokens':
     print(','.join(f'{c + k}:{c - 1}' for c in CUTS for k in range(N)))
 else:
