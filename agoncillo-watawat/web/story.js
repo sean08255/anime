@@ -194,7 +194,7 @@ const camRaw = (f) => {
     const amp = ORBIT * Math.min(dist, 14) * (i % 2 ? 1 : -1) * u; c.pos = c.pos.map((v, j) => v + r[j] * amp); }
   return c;
 };
-let SEG = null; const ORBIT = 0.1;
+let SEG = null, CSET = null; const ORBIT = 0.1;
 export const CUTS = () => { KEYS_ALL = KEYS_ALL || ALLKEYS().sort((a, b) => a.f - b.f); const out = []; for (let i = 1; i < KEYS_ALL.length; i++) if (KEYS_ALL[i].f - KEYS_ALL[i - 1].f === 1) out.push(KEYS_ALL[i].f); return out; };
 const sub = (a, b) => a.map((v, i) => v - b[i]); const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const nrm = (a) => { const l = Math.hypot(...a) || 1; return a.map((v) => v / l); }; const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -206,7 +206,8 @@ export const camAt = (f) => {
   for (const e of EMPH_F) { const d = f - e; if (d >= 0 && d < 14) { const kk = Math.sin(d / 14 * Math.PI); c.fov *= 1 - 0.07 * kk; c.roll += 1.5 * kk * (e % 2 ? 1 : -1); } }
   for (const kk of SHAKE()) { const d = f - kk.f; if (d >= 0 && d < 8) { const s = (d % 2 ? -1 : 1) * kk.a * (1 - d / 8); c.look = [c.look[0], c.look[1] + s * 3, c.look[2] + s * 2]; c.roll += s * 20; } }
   const p = camRaw(f + 1); const jump = Math.hypot(...p.pos.map((v, i) => v - c.pos[i]));
-  if (jump < 1.2) { const d0 = nrm(sub(c.look, c.pos)), d1 = nrm(sub(p.look, p.pos)); const ang = Math.acos(clamp(dot(d0, d1), -1, 1));
+  CSET = CSET || new Set(CUTS());
+  if (jump < 1.2 && !CSET.has(f + 1)) { const d0 = nrm(sub(c.look, c.pos)), d1 = nrm(sub(p.look, p.pos)); const ang = Math.acos(clamp(dot(d0, d1), -1, 1));
     if (ang > 0.012) { const right = nrm(cross(d0, [0, 1, 0])); const k2 = 0.9 / (c.fov * Math.PI / 180); c.whip = [-dot(sub(d1, d0), right) * k2 * 0.6, (d1[1] - d0[1]) * k2 * 0.6]; } }
   c.flash = 0; c.shadowAt = c.look;
   return c;
