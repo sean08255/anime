@@ -188,8 +188,13 @@ const camRaw = (f) => {
   if (f <= K_[0].f) c = { ...K_[0] }; else if (f >= K_[K_.length - 1].f) c = { ...K_[K_.length - 1] };
   else { const i = K_.findIndex((kk, j) => f >= kk.f && f < K_[j + 1].f), a = K_[i], b = K_[i + 1]; const t = b.f - a.f <= 1 ? 0 : EASE[b.ease || 'sm']((f - a.f) / (b.f - a.f));
     c = { pos: lerp3(a.pos, b.pos, t), look: lerp3(a.look, b.look, t), fov: lerp(a.fov, b.fov, t), roll: lerp(a.roll, b.roll, t) }; }
+  // every shot slowly arcs around its subject: the subject holds its place while the world slides behind it (parallax)
+  if (!FORCE) { SEG = SEG || [0, ...CUTS(), TOTAL + 60]; const i = Math.max(0, SEG.findIndex((x, j) => f >= x && f < SEG[j + 1])), s0 = SEG[i], s1 = SEG[i + 1];
+    const u = (f - s0) / Math.max(1, s1 - s0) * 2 - 1, dv = sub(c.look, c.pos), dist = Math.hypot(...dv), r = nrm(cross(nrm(dv), [0, 1, 0]));
+    const amp = ORBIT * Math.min(dist, 14) * (i % 2 ? 1 : -1) * u; c.pos = c.pos.map((v, j) => v + r[j] * amp); }
   return c;
 };
+let SEG = null; const ORBIT = 0.1;
 export const CUTS = () => { KEYS_ALL = KEYS_ALL || ALLKEYS().sort((a, b) => a.f - b.f); const out = []; for (let i = 1; i < KEYS_ALL.length; i++) if (KEYS_ALL[i].f - KEYS_ALL[i - 1].f === 1) out.push(KEYS_ALL[i].f); return out; };
 const sub = (a, b) => a.map((v, i) => v - b[i]); const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const nrm = (a) => { const l = Math.hypot(...a) || 1; return a.map((v) => v / l); }; const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
