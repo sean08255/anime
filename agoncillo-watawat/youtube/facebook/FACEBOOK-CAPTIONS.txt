@@ -1,10 +1,12 @@
 FACEBOOK REELS CAPTIONS — Alam Nyo Ga? Batangas
 Post order: 1) Agoncillo flag  2) Taal tawilis  3) Lipa coffee — 2 to 3 days apart.
 Paste the caption with the Reel. Post the SOURCES text as the first comment right after.
+Covers: reel-cover-*.jpg in this folder (made by make_reel_covers.py from the videos' own frames and cast).
 
 ==================================================================
 1) ANG WATAWAT NA TINAHI NG ISANG BATANGUEÑA  (renders/agoncillo-watawat.mp4)
 ==================================================================
+Cover: reel-cover-1-agoncillo.jpg  (Edit cover → Upload image)
 Alam n'yo ga na ang unang watawat ng Pilipinas ay tinahi ng isang Batangueña? 🇵🇭
 
 Si Doña Marcela Agoncillo, taga-Taal, Batangas. Noong 1898 sa Hong Kong, kasama ang anak niyang si Lorenza at si Delfina Herbosa (pamangkin ni Rizal), tinahi nila sa kamay ang watawat. Seda pa! Ayon sa kuwento, limang araw nila itong tinahi.
@@ -25,6 +27,7 @@ SOURCES (first comment):
 ==================================================================
 2) ANG SARDINAS NA HINDI PA NAKAKAKITA NG DAGAT  (taal-tawilis)
 ==================================================================
+Cover: reel-cover-2-tawilis.jpg  (Edit cover → Upload image)
 May sardinas sa Batangas na ni minsan ay hindi pa nakakakita ng dagat. 🐟🌋
 
 Noong 1754, sumabog ang Bulkang Taal nang mahigit 200 araw. Ayon sa karaniwang kuwento, natabunan ng abo ang ilog na nagdudugtong sa lawa at sa dagat. Unti-unting tumabang ang Lawa ng Taal, at ang mga sardinas na naiwan ay natutong mabuhay sa tubig-tabang.
@@ -45,6 +48,7 @@ SOURCES (first comment):
 ==================================================================
 3) ANG KAPENG NAGPAYAMAN AT NAGPABAGSAK SA LIPA  (lipa-kape)
 ==================================================================
+Cover: reel-cover-3-lipa.jpg  (Edit cover → Upload image)
 Alam n'yo ga na ang Lipa ay dating isa sa pinakamayamang bayan sa buong Pilipinas... dahil laang sa kape? ☕
 
 Nang patayin ng sakit ang mga kapihan sa Java at Ceylon, ang Batangas ang hinanapan ng kape ng buong mundo. Bumuhos ang pera sa Lipa! Nagsulputan ang magagarang bahay na bato, at noong 1887, ginawa pa itong "Villa de Lipa" ng Reyna Regente ng Espanya.
