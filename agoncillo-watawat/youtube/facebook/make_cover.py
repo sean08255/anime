@@ -1,4 +1,4 @@
-"""Facebook Page cover (1640x924): gold sun rays, banderitas, tagline, and the cast drawn by the kit.
+"""Facebook Page cover (1640x924): gold sun rays, banderitas, "ALAM NYO GA?" + Philippines tagline, and the cast drawn by the kit.
 Cast cutouts come from web/pfp.html (transparent PNGs). Usage: python3 make_cover.py <cutout_dir> <out.png>"""
 import sys, math
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
@@ -33,11 +33,18 @@ def text(t, x, y, size, fill=(255, 255, 255), stroke=(43, 31, 28), sw=None):
     f = ImageFont.truetype(F, size * S); sw = sw or max(6, size // 9) * S
     sh = Image.new('RGBA', (w, h), (0, 0, 0, 0)); ImageDraw.Draw(sh).text((x * S + 6 * S, y * S + 8 * S), t, font=f, fill=(0, 0, 0, 90), stroke_width=sw, stroke_fill=(0, 0, 0, 90)); sh = sh.filter(ImageFilter.GaussianBlur(6))
     bg.alpha_composite(sh); ImageDraw.Draw(bg).text((x * S, y * S), t, font=f, fill=fill, stroke_width=sw, stroke_fill=stroke)
-text('Mga kuwento ng', 80, 262, 84)
-text('BATANGAS', 70, 352, 170, fill=(31, 63, 154), stroke=(255, 255, 255), sw=12 * S)
-text('ginawang animation!', 80, 540, 84)
-f = ImageFont.truetype(F, 40 * S); t = 'Bagong kuwento kada ilang araw  •  Ala eh!'
-tb = ImageDraw.Draw(bg).textbbox((0, 0), t, font=f); pw = tb[2] - tb[0] + 56 * S; ph = tb[3] - tb[1] + 30 * S; px, py = 84 * S, 660 * S
+def fit(t, size, maxw):
+    while ImageDraw.Draw(bg).textlength(t, font=ImageFont.truetype(F, size * S)) > maxw * S: size -= 2
+    return size
+def star(x, y, r, rot=0):
+    pts = [(x * S + (r if i % 2 == 0 else r * 0.42) * S * math.cos(math.radians(rot - 90 + i * 36)), y * S + (r if i % 2 == 0 else r * 0.42) * S * math.sin(math.radians(rot - 90 + i * 36))) for i in range(10)]
+    ImageDraw.Draw(bg).polygon(pts, fill=(255, 210, 63), outline=(43, 31, 28), width=4 * S)
+text('ALAM NYO GA?', 70, 205, fit('ALAM NYO GA?', 168, 860), fill=(31, 63, 154), stroke=(255, 255, 255), sw=12 * S)
+text('Mga fun facts ng', 84, 405, 74)
+text('PILIPINAS!', 74, 478, fit('PILIPINAS!', 150, 760), fill=(255, 210, 63))
+star(668, 452, 22, 12); star(738, 424, 28, -8); star(810, 452, 22, 18)
+f = ImageFont.truetype(F, 34 * S); t = 'Kasaysayan • Lugar • Pagkain  —  ginawang animation!'
+tb = ImageDraw.Draw(bg).textbbox((0, 0), t, font=f); pw = tb[2] - tb[0] + 56 * S; ph = tb[3] - tb[1] + 30 * S; px, py = 84 * S, 668 * S
 ImageDraw.Draw(bg).rounded_rectangle([px, py, px + pw, py + ph], radius=ph // 2, fill=(43, 31, 28, 235))
 ImageDraw.Draw(bg).text((px + 28 * S, py + 11 * S - tb[1]), t, font=f, fill=(255, 244, 200))
 bg.convert('RGB').resize((W, H), Image.LANCZOS).save(out_path); print(out_path)
